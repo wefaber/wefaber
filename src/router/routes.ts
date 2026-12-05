@@ -1,0 +1,29 @@
+/** Every public route. Each one is prerendered to its own static HTML file. */
+export const ROUTES = ['/', '/values', '/tech'] as const
+
+export type Route = (typeof ROUTES)[number]
+
+export function isRoute(value: string): value is Route {
+  return (ROUTES as readonly string[]).includes(value)
+}
+
+/** '/values/' and '/values' are the same page. Anything unknown returns null. */
+export function resolveRoute(pathname: string): Route | null {
+  const normalized =
+    pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  return isRoute(normalized) ? normalized : null
+}
+
+export interface Location {
+  readonly pathname: string
+  /** Includes the leading '#', or is empty. */
+  readonly hash: string
+}
+
+/** Splits an internal href such as '/#products' into pathname and hash. */
+export function splitHref(href: string): Location {
+  const at = href.indexOf('#')
+  const pathname = at === -1 ? href : href.slice(0, at)
+  const hash = at === -1 ? '' : href.slice(at)
+  return { pathname: pathname || '/', hash }
+}

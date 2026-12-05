@@ -9,6 +9,27 @@ export interface Block {
   readonly body: string
 }
 
+export interface NavLink {
+  /** Route path, or a route plus an anchor (`/#products`). */
+  readonly href: string
+  readonly label: string
+}
+
+export interface PageCopy {
+  readonly title: string
+  readonly description: string
+  /** The one kicker a page may carry. Labels the page, not a section. */
+  readonly eyebrow: string
+  readonly heading: string
+  readonly lede: string
+}
+
+export interface TeaserCard {
+  readonly title: string
+  readonly body: string
+  readonly cta: string
+}
+
 export interface Copy {
   readonly meta: {
     readonly title: string
@@ -16,60 +37,67 @@ export interface Copy {
     readonly ogLocale: string
   }
   readonly nav: {
-    readonly links: readonly { readonly href: string; readonly label: string }[]
+    readonly label: string
+    readonly links: readonly NavLink[]
     readonly contact: string
     readonly switchTo: string
     readonly switchToLabel: string
     readonly skipToContent: string
   }
   readonly hero: {
-    readonly eyebrow: string
-    readonly headlineLead: string
-    readonly headlineRest: string
-    readonly subline: string
+    /** The h1: what we make and for whom. */
+    readonly headline: string
+    readonly lede: string
     readonly ctaPrimary: string
     readonly ctaSecondary: string
-    readonly location: string
   }
-  readonly whatWeDo: {
-    readonly index: string
-    readonly kicker: string
+  readonly products: {
     readonly heading: string
     readonly intro: string
-    readonly blocks: readonly Block[]
+    readonly jobit: {
+      /** What JobIt does today, one concrete fact per line. */
+      readonly facts: readonly string[]
+    }
+    readonly toolsHeading: string
+    readonly open: string
+    readonly newTab: string
+    readonly status: Readonly<Record<'live' | 'beta', string>>
+  }
+  readonly teaser: {
+    readonly values: TeaserCard
+    readonly tech: TeaserCard
   }
   readonly theName: {
-    readonly index: string
-    readonly kicker: string
-    readonly heading: string
     readonly translation: string
     readonly lead: string
     readonly body: string
-    readonly outputs: readonly string[]
     readonly outputsLabel: string
+    readonly outputs: readonly string[]
     /** The wordmark, the verb it derives from, and the stem they share. */
     readonly mark: string
     readonly derived: string
     readonly stem: string
   }
-  readonly stack: {
-    readonly index: string
-    readonly kicker: string
+  readonly mission: {
     readonly heading: string
-    readonly intro: string
-    readonly tech: readonly string[]
-    readonly techLabel: string
-    readonly pillars: readonly Block[]
+    readonly body: string
   }
   readonly values: {
-    readonly index: string
-    readonly kicker: string
     readonly heading: string
     readonly items: readonly Block[]
   }
+  readonly techPage: {
+    readonly avoidHeading: string
+    readonly avoidIntro: string
+  }
+  readonly pages: Readonly<Record<'/values' | '/tech', PageCopy>>
+  readonly notFound: {
+    readonly title: string
+    readonly heading: string
+    readonly body: string
+    readonly cta: string
+  }
   readonly contact: {
-    readonly index: string
-    readonly kicker: string
     readonly heading: string
     readonly body: string
     readonly emailLabel: string
@@ -80,23 +108,28 @@ export interface Copy {
     readonly tagline: string
     readonly rights: string
     readonly formerly: string
+    readonly sitemapLabel: string
+    readonly groups: readonly {
+      readonly label: string
+      readonly links: readonly NavLink[]
+    }[]
   }
 }
 
 const en: Copy = {
   meta: {
-    title: 'WeFaber: Software and Applied AI, Built to Be Used',
+    title: 'WeFaber: software and applied AI from Montevideo',
     // Kept inside the 150-160 character window search engines display.
     description:
-      'WeFaber builds software and applied AI from Uruguay: platforms, tools and digital products people actually use. AI that solves real problems, not hype.',
+      'WeFaber builds JobIt, LearnIt and MyChecklist from Montevideo. JobIt helps people in Uruguay find a first job without creating an account.',
     ogLocale: 'en_US',
   },
   nav: {
+    label: 'Main navigation',
     links: [
-      { href: '#what-we-do', label: 'What we do' },
-      { href: '#the-name', label: 'The name' },
-      { href: '#stack', label: 'Stack' },
-      { href: '#values', label: 'Values' },
+      { href: '/#products', label: 'Products' },
+      { href: '/values', label: 'Values' },
+      { href: '/tech', label: 'Tech' },
     ],
     contact: 'Contact',
     switchTo: 'ES',
@@ -104,116 +137,143 @@ const en: Copy = {
     skipToContent: 'Skip to content',
   },
   hero: {
-    eyebrow: 'Software · Applied AI · R&D',
-    headlineLead: 'We fabricate.',
-    headlineRest: 'Real software, real AI.',
-    subline:
-      'The name is not decoration: it comes from “we fabricate”. We make real things: platforms, tools and digital products people actually use.',
-    ctaPrimary: 'Reach out',
-    ctaSecondary: 'See what we do',
-    location: 'Founded in Uruguay · Working globally',
+    headline: 'We build JobIt, LearnIt and MyChecklist.',
+    lede: 'A software studio in Montevideo. JobIt helps people in Uruguay find their first job without creating an account. LearnIt teaches languages with exercises generated for your level. MyChecklist links a team’s task lists to its GitHub issues.',
+    ctaPrimary: 'Open JobIt',
+    ctaSecondary: 'How we build',
   },
-  whatWeDo: {
-    index: '01',
-    kicker: 'What we do',
-    heading: 'Three practices, one workshop.',
+  products: {
+    heading: 'What people use today.',
     intro:
-      'We combine software development with applied AI and R&D. We design experiences, build architectures and ship products focused on the visual, the practical and the strategic.',
-    blocks: [
-      {
-        title: 'Software development',
-        body: 'Platforms, tools and digital products, end to end. Architecture that holds up, interfaces people understand without a manual.',
-      },
-      {
-        title: 'Applied AI',
-        body: 'AI that solves concrete problems, not hype. We start from the problem, not the model, and we ship only what measurably earns its place.',
-      },
-      {
-        title: 'Research & development',
-        body: 'We prototype to learn. Short cycles, honest results, and a clear answer on whether an idea deserves to become a product.',
-      },
-    ],
+      'Live products and betas, each at its own address. Projects in private testing are not listed.',
+    jobit: {
+      facts: [
+        'Search without creating an account.',
+        'Filter by field, location, schedule and entry-level.',
+        'Includes the calls published by the State through Uruguay Concursa.',
+        'Saved and discarded offers stay in your browser.',
+      ],
+    },
+    toolsHeading: 'Tools we build and run',
+    open: 'Open',
+    newTab: '(opens in a new tab)',
+    status: {
+      live: 'Live',
+      beta: 'Beta',
+    },
+  },
+  teaser: {
+    values: {
+      title: 'Values',
+      body: 'Open source and privacy, and how they apply to our products.',
+      cta: 'Read the values',
+    },
+    tech: {
+      title: 'Technology',
+      body: 'The stack behind each product, and the reason for each choice.',
+      cta: 'See the stack',
+    },
   },
   theName: {
-    index: '02',
-    kicker: 'The name',
-    heading: 'We fabricate.',
     translation: 'WeFaber · from “we fabricate”',
-    lead: 'We make real things.',
-    body: 'The name is not decoration. It is a commitment we can be held to: what leaves this workshop is finished, running and in someone’s hands. Not a deck, not a demo. A product with users.',
-    outputsLabel: 'What comes out',
+    lead: 'We ship products people use.',
+    body: 'The name is a commitment we can be held to: what leaves the studio runs, and someone uses it. A prototype nobody uses stays a prototype.',
+    outputsLabel: 'What we make',
     outputs: ['Platforms', 'Tools', 'Digital products'],
     mark: 'WEFABER',
     derived: 'WE FABRICATE',
     stem: 'FAB',
   },
-  stack: {
-    index: '03',
-    kicker: 'Stack & approach',
-    heading: 'The JavaScript ecosystem, used deliberately.',
-    intro:
-      'We work across the JavaScript ecosystem. One language across the stack means less translation, faster iteration and fewer places for things to break.',
-    techLabel: 'Core stack',
-    tech: ['React', 'TypeScript', 'Node.js'],
-    pillars: [
-      {
-        title: 'Visual',
-        body: 'Interfaces with a point of view. Design is how the product works, not a layer applied at the end.',
-      },
-      {
-        title: 'Practical',
-        body: 'We ship. Scope stays honest, decisions get made, and the thing goes live where people can use it.',
-      },
-      {
-        title: 'Strategic',
-        body: 'We build for where you are going. Architecture that absorbs the next three changes instead of resisting them.',
-      },
-    ],
+  mission: {
+    heading: 'Software and applied AI from Montevideo.',
+    body: 'JobIt helps people in Uruguay find a first job. LearnIt is for learning a language. MyChecklist keeps a team’s tasks next to its GitHub issues. We measure each product by whether people keep using it.',
   },
   values: {
-    index: '04',
-    kicker: 'Values',
-    heading: 'Two things we do not trade away.',
+    heading: 'Two principles in every product.',
     items: [
       {
-        title: 'Open source as a common good',
-        body: 'We build on work others gave away, and we give back. Shared tooling makes everyone’s software better. That is not charity, it is how the ecosystem stays alive.',
+        title: 'Open source',
+        body: 'We build on open-source packages and publish what we can. Shared tooling is how a small studio keeps up with larger ones.',
       },
       {
-        title: 'Privacy as a right, not a feature',
-        body: 'Your data is not the price of using something we made. We collect what the product genuinely needs and nothing else, by default and without being asked.',
+        title: 'Privacy by default',
+        body: 'We collect what a product needs to work. Anything beyond that needs your explicit choice.',
       },
     ],
   },
+  techPage: {
+    avoidHeading: 'What we avoid, and why',
+    avoidIntro:
+      'Choices we decided against. Changing one needs a reason better than habit.',
+  },
+  pages: {
+    '/values': {
+      title: 'Values: why WeFaber exists | WeFaber',
+      description:
+        'Why WeFaber exists, where the name comes from, and the two principles behind our products: open source and privacy.',
+      eyebrow: 'Values',
+      heading: 'Why WeFaber exists',
+      lede: 'Where the name comes from, what we build, and the two principles every product follows.',
+    },
+    '/tech': {
+      title: 'Technology: what we build with, and why | WeFaber',
+      description:
+        'The languages, frameworks and infrastructure WeFaber uses for its products, the reason for each choice, and what we avoid.',
+      eyebrow: 'Technology',
+      heading: 'What we build with, and why.',
+      lede: 'The stack we use for our products, the reason for each choice, and the options we ruled out.',
+    },
+  },
+  notFound: {
+    title: 'Page not found | WeFaber',
+    heading: 'This page does not exist.',
+    body: 'The link may be old, or the address has a typo.',
+    cta: 'Go to the home page',
+  },
   contact: {
-    index: '05',
-    kicker: 'Contact',
-    heading: 'Reach out. We’re always open to collaborating.',
-    body: 'Clients, collaborators, people looking for somewhere to build: the inbox is open, and a real person reads it.',
-    emailLabel: 'Write to us',
+    heading: 'Write to hola@wefaber.net',
+    body: 'For a project, a collaboration, or a question about one of our products.',
+    emailLabel: 'Email',
     githubLabel: 'GitHub',
     linkedinLabel: 'LinkedIn',
   },
   footer: {
-    tagline: 'We make real things.',
+    tagline: 'Software and applied AI from Montevideo.',
     rights: 'All rights reserved.',
     formerly: `formerly ${site.formerName}`,
+    sitemapLabel: 'Site map',
+    groups: [
+      {
+        label: 'Explore',
+        links: [
+          { href: '/#products', label: 'Products' },
+          { href: '/tech', label: 'Tech' },
+        ],
+      },
+      {
+        label: 'Company',
+        links: [
+          { href: '/values', label: 'Values' },
+          { href: '/#contact', label: 'Contact' },
+        ],
+      },
+    ],
   },
 }
 
 const es: Copy = {
   meta: {
-    title: 'WeFaber: Software e IA aplicada, hechos para usarse',
+    title: 'WeFaber: software e IA aplicada desde Montevideo',
     description:
-      'En WeFaber fabricamos software e IA aplicada desde Uruguay: plataformas, herramientas y productos digitales que la gente usa todos los días. IA sin hype.',
+      'WeFaber construye JobIt, LearnIt y MyChecklist desde Montevideo. JobIt ayuda a encontrar el primer trabajo en Uruguay sin crear una cuenta.',
     ogLocale: 'es_UY',
   },
   nav: {
+    label: 'Navegación principal',
     links: [
-      { href: '#what-we-do', label: 'Qué hacemos' },
-      { href: '#the-name', label: 'El nombre' },
-      { href: '#stack', label: 'Stack' },
-      { href: '#values', label: 'Valores' },
+      { href: '/#products', label: 'Productos' },
+      { href: '/values', label: 'Valores' },
+      { href: '/tech', label: 'Tecnología' },
     ],
     contact: 'Contacto',
     switchTo: 'EN',
@@ -221,100 +281,127 @@ const es: Copy = {
     skipToContent: 'Ir al contenido',
   },
   hero: {
-    eyebrow: 'Software · IA aplicada · I+D',
-    headlineLead: 'Fabricamos.',
-    headlineRest: 'Software real, IA real.',
-    subline:
-      'El nombre no es decorativo: viene del inglés “we fabricate”. Fabricamos cosas reales: plataformas, herramientas y productos digitales que la gente usa todos los días.',
-    ctaPrimary: 'Escribinos',
-    ctaSecondary: 'Ver qué hacemos',
-    location: 'Fundada en Uruguay · Trabajamos en todo el mundo',
+    headline: 'Hacemos JobIt, LearnIt y MyChecklist.',
+    lede: 'Un estudio de software en Montevideo. JobIt ayuda a encontrar el primer trabajo en Uruguay sin crear una cuenta. LearnIt enseña idiomas con ejercicios generados para tu nivel. MyChecklist conecta las listas de tareas de un equipo con sus issues de GitHub.',
+    ctaPrimary: 'Abrir JobIt',
+    ctaSecondary: 'Cómo construimos',
   },
-  whatWeDo: {
-    index: '01',
-    kicker: 'Qué hacemos',
-    heading: 'Tres prácticas, un mismo taller.',
+  products: {
+    heading: 'Lo que la gente usa hoy.',
     intro:
-      'Unimos desarrollo de software con IA aplicada e investigación. Diseñamos experiencias, construimos arquitecturas y lanzamos productos con foco en lo visual, lo práctico y lo estratégico.',
-    blocks: [
-      {
-        title: 'Desarrollo de software',
-        body: 'Plataformas, herramientas y productos digitales, de punta a punta. Arquitecturas que aguantan e interfaces que se entienden sin manual.',
-      },
-      {
-        title: 'IA aplicada',
-        body: 'IA que resuelve problemas concretos, no hype. Arrancamos por el problema y no por el modelo, y sólo dejamos lo que se gana su lugar.',
-      },
-      {
-        title: 'Investigación y desarrollo',
-        body: 'Prototipamos para aprender. Ciclos cortos, resultados honestos y una respuesta clara sobre si una idea merece ser producto.',
-      },
-    ],
+      'Productos en vivo y en beta, cada uno en su propia dirección. Los proyectos en pruebas privadas no aparecen acá.',
+    jobit: {
+      facts: [
+        'Buscar sin crear una cuenta.',
+        'Filtrar por área, ubicación, horario y nivel de entrada.',
+        'Incluye los llamados que publica el Estado a través de Uruguay Concursa.',
+        'Las ofertas guardadas y descartadas quedan en tu navegador.',
+      ],
+    },
+    toolsHeading: 'Herramientas que construimos y usamos',
+    open: 'Abrir',
+    newTab: '(se abre en una pestaña nueva)',
+    status: {
+      live: 'En vivo',
+      beta: 'Beta',
+    },
+  },
+  teaser: {
+    values: {
+      title: 'Valores',
+      body: 'Código abierto y privacidad, y cómo se aplican a nuestros productos.',
+      cta: 'Leer los valores',
+    },
+    tech: {
+      title: 'Tecnología',
+      body: 'El stack de cada producto y el motivo de cada elección.',
+      cta: 'Ver el stack',
+    },
   },
   theName: {
-    index: '02',
-    kicker: 'El nombre',
-    heading: 'Fabricamos.',
     translation: 'WeFaber · del inglés “we fabricate”',
-    lead: 'Fabricamos cosas reales.',
-    body: 'El nombre no es decorativo. Es un compromiso que se nos puede reclamar: lo que sale de este taller está terminado, andando y en manos de alguien. No es un pitch ni una demo. Es un producto con usuarios.',
-    outputsLabel: 'Qué sale de acá',
+    lead: 'Sacamos productos que la gente usa.',
+    body: 'El nombre es un compromiso que se nos puede reclamar: lo que sale del estudio funciona y alguien lo usa. Un prototipo que nadie usa sigue siendo un prototipo.',
+    outputsLabel: 'Lo que hacemos',
     outputs: ['Plataformas', 'Herramientas', 'Productos digitales'],
     mark: 'WEFABER',
     derived: 'FABRICAMOS',
     stem: 'FAB',
   },
-  stack: {
-    index: '03',
-    kicker: 'Stack y enfoque',
-    heading: 'El ecosistema JavaScript, usado con criterio.',
-    intro:
-      'Trabajamos con el ecosistema JavaScript. Un mismo lenguaje en todo el stack significa menos traducción, iteración más rápida y menos lugares donde algo se rompa.',
-    techLabel: 'Stack principal',
-    tech: ['React', 'TypeScript', 'Node.js'],
-    pillars: [
-      {
-        title: 'Visual',
-        body: 'Interfaces con una postura. El diseño es cómo funciona el producto, no una capa que se aplica al final.',
-      },
-      {
-        title: 'Práctico',
-        body: 'Lanzamos. El alcance se mantiene honesto, las decisiones se toman y la cosa sale a donde la gente pueda usarla.',
-      },
-      {
-        title: 'Estratégico',
-        body: 'Construimos para dónde vas. Arquitecturas que absorben los próximos tres cambios en vez de resistirlos.',
-      },
-    ],
+  mission: {
+    heading: 'Software e IA aplicada desde Montevideo.',
+    body: 'JobIt ayuda a encontrar un primer trabajo en Uruguay. LearnIt sirve para aprender un idioma. MyChecklist mantiene las tareas de un equipo junto a sus issues de GitHub. Medimos cada producto por si la gente sigue usándolo.',
   },
   values: {
-    index: '04',
-    kicker: 'Valores',
-    heading: 'Dos cosas que no negociamos.',
+    heading: 'Dos principios en todos los productos.',
     items: [
       {
-        title: 'El código abierto como bien común',
-        body: 'Construimos sobre trabajo que otros regalaron, y devolvemos. Las herramientas compartidas mejoran el software de todos: no es caridad, es cómo el ecosistema sigue vivo.',
+        title: 'Código abierto',
+        body: 'Construimos sobre paquetes de código abierto y publicamos lo que podemos. Las herramientas compartidas son la forma en que un estudio chico se mantiene al día.',
       },
       {
-        title: 'La privacidad como derecho, no como feature',
-        body: 'Tus datos no son el precio de usar algo que hicimos. Recolectamos lo que el producto realmente necesita y nada más, por defecto y sin que haya que pedirlo.',
+        title: 'Privacidad por defecto',
+        body: 'Recolectamos lo que un producto necesita para funcionar. Cualquier cosa más requiere que vos lo elijas.',
       },
     ],
   },
+  techPage: {
+    avoidHeading: 'Lo que evitamos, y por qué',
+    avoidIntro:
+      'Elecciones que descartamos. Cambiar una pide un motivo mejor que la costumbre.',
+  },
+  pages: {
+    '/values': {
+      title: 'Valores: por qué existe WeFaber | WeFaber',
+      description:
+        'Por qué existe WeFaber, de dónde viene el nombre y los dos principios detrás de nuestros productos: código abierto y privacidad.',
+      eyebrow: 'Valores',
+      heading: 'Por qué existe WeFaber',
+      lede: 'De dónde viene el nombre, qué construimos y los dos principios que siguen todos nuestros productos.',
+    },
+    '/tech': {
+      title: 'Tecnología: con qué construimos, y por qué | WeFaber',
+      description:
+        'Los lenguajes, frameworks e infraestructura que WeFaber usa en sus productos, el motivo de cada elección y lo que evitamos.',
+      eyebrow: 'Tecnología',
+      heading: 'Con qué construimos, y por qué.',
+      lede: 'El stack que usamos en nuestros productos, el motivo de cada elección y las opciones que descartamos.',
+    },
+  },
+  notFound: {
+    title: 'Página no encontrada | WeFaber',
+    heading: 'Esta página no existe.',
+    body: 'El enlace puede ser viejo o la dirección tener un error.',
+    cta: 'Ir a la página de inicio',
+  },
   contact: {
-    index: '05',
-    kicker: 'Contacto',
-    heading: 'Escribinos. Siempre estamos abiertos a colaborar.',
-    body: 'Clientes, colaboradores, gente buscando dónde construir: la casilla está abierta y la lee una persona de verdad.',
-    emailLabel: 'Escribinos',
+    heading: 'Escribinos a hola@wefaber.net',
+    body: 'Para un proyecto, una colaboración o una duda sobre alguno de nuestros productos.',
+    emailLabel: 'Correo',
     githubLabel: 'GitHub',
     linkedinLabel: 'LinkedIn',
   },
   footer: {
-    tagline: 'Fabricamos cosas reales.',
+    tagline: 'Software e IA aplicada desde Montevideo.',
     rights: 'Todos los derechos reservados.',
     formerly: `antes ${site.formerName}`,
+    sitemapLabel: 'Mapa del sitio',
+    groups: [
+      {
+        label: 'Explorar',
+        links: [
+          { href: '/#products', label: 'Productos' },
+          { href: '/tech', label: 'Tecnología' },
+        ],
+      },
+      {
+        label: 'Empresa',
+        links: [
+          { href: '/values', label: 'Valores' },
+          { href: '/#contact', label: 'Contacto' },
+        ],
+      },
+    ],
   },
 }
 

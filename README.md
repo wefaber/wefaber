@@ -16,16 +16,16 @@ WeFaber builds software, applied AI and R&D products ("we fabricate" — the nam
 
 ## Tech Stack
 
-| Layer       | Technology                                   |
-| ----------- | -------------------------------------------- |
-| Runtime     | [Bun](https://bun.sh)                        |
-| Frontend    | React 19 + TypeScript + Vite 8               |
-| Styling     | Tailwind CSS v4 (via `@tailwindcss/vite`)    |
-| Animation   | [Motion](https://motion.dev)                 |
-| Icons       | lucide-react                                 |
-| SEO         | react-helmet-async + build-time tag injection|
-| Linting     | Oxlint (`.oxlintrc.json`)                    |
-| CI/CD       | GitHub Actions on self-hosted runners        |
+| Layer     | Technology                                    |
+| --------- | --------------------------------------------- |
+| Runtime   | [Bun](https://bun.sh)                         |
+| Frontend  | React 19 + TypeScript + Vite 8                |
+| Styling   | Tailwind CSS v4 (via `@tailwindcss/vite`)     |
+| Animation | [Motion](https://motion.dev)                  |
+| Icons     | lucide-react                                  |
+| SEO       | react-helmet-async + build-time tag injection |
+| Linting   | Oxlint (`.oxlintrc.json`)                     |
+| CI/CD     | GitHub Actions on self-hosted runners         |
 
 ## Getting Started
 

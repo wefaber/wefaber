@@ -14,7 +14,7 @@ export function Logo({ className = '' }: { className?: string }) {
         width={site.logoImageSize}
         height={site.logoImageSize}
         decoding="async"
-        className="shrink-0 rounded-[7px]"
+        className="shrink-0 rounded-site"
         style={{ width: site.logoImageSize, height: site.logoImageSize }}
       />
       <span className="font-display text-[0.95rem] font-[900] tracking-[-0.01em] uppercase">

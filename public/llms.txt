@@ -1,12 +1,12 @@
 # WeFaber
 
-> Software and applied AI studio based in Montevideo, Uruguay. "We fabricate" —
-> the name comes from the Latin *faber*, the artisan: the one who makes, not the
-> one who describes what he would make.
+> Software and applied AI studio in Montevideo, Uruguay. It builds JobIt,
+> LearnIt and MyChecklist. The name comes from "we fabricate" (Latin *faber*,
+> the maker).
 
-WeFaber builds software, applied AI and R&D products. The site presents the
-studio's three practices — software development, applied AI, and research and
-development — plus the story behind the name, the stack and the values.
+The site lists the products that are live or in public beta, the values and
+mission and the technology preferences. Proofs of concept are not
+listed.
 
 The name is the public face of the Itica-to-WeFaber rebrand; the previous
 corporate site lives on at https://itica.eternum.lat (legacy, Spanish only).
@@ -16,14 +16,32 @@ corporate site lives on at https://itica.eternum.lat (legacy, Spanish only).
 - **JobIt** (https://jobit.wefaber.net, app at https://jobs.wefaber.net): job
   offers from Uruguay's portals and the State's public calls in one board,
   first-job oriented, no account needed.
-- **LearnIt** (https://learnit.wefaber.net): builds a learning path for any
-  subject and goal, writes the exercises and explains when you are stuck.
-- **WeGraph** (https://graph.wefaber.net): Idea Graph MCP server that gives each
-  AI agent only the organisation's rules and decisions its task needs.
+- **LearnIt** (https://learnit.wefaber.net, beta): language learning with
+  exercises generated for your level.
+- **MyChecklist** (https://checklist.wefaber.net): Markdown task lists linked
+  to a team's GitHub issues and pull requests.
+
+## Tools we build with
+
+- **WeGraph** (https://graph.wefaber.net, beta): memory for coding agents over
+  MCP: design system, decisions and recurring errors.
+- **WeFaber Kit** (https://kit.wefaber.net): shared design tokens, themes and
+  components.
+- **Ether** (https://ether.wefaber.net), **CDN** (https://cdn.wefaber.net),
+  **Status** (https://status.wefaber.net).
+
+## Other lines
+
 - **OhMy** (https://ohmy.lat): suite of local-first productivity tools.
 - **Talentum** (https://talentum.live): talent agency and creative studio for
   streamers and content creators.
 - **Lux** (https://lux.eternum.lat): institutional project, SGRSI for UTU.
+
+## Pages
+
+- Home, the studio and its products: https://wefaber.net/
+- Values, mission and the story behind the name: https://wefaber.net/values
+- Technology preferences, with the reason for each and what we avoid: https://wefaber.net/tech
 
 ## Founder
 
