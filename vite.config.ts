@@ -20,7 +20,7 @@ const tokens: Record<string, string> = {
   OG_IMAGE: absoluteUrl(site.ogImage),
   OG_IMAGE_WIDTH: String(site.ogImageWidth),
   OG_IMAGE_HEIGHT: String(site.ogImageHeight),
-  OG_IMAGE_ALT: `${site.name} — ${en.hero.headlineLead} ${en.hero.headlineRest}`,
+  OG_IMAGE_ALT: `${site.name} — ${en.hero.headline}`,
 }
 
 function escapeHtml(value: string): string {
@@ -32,8 +32,9 @@ function escapeHtml(value: string): string {
 }
 
 /**
- * Keeps index.html, robots.txt and sitemap.xml derived from src/config/site.ts
- * so the domain only ever has to be changed in one place.
+ * Keeps index.html and robots.txt derived from src/config/site.ts so the domain
+ * only ever has to be changed in one place. sitemap.xml is written by
+ * scripts/prerender.ts, which knows every route.
  */
 function seoHtml(): Plugin {
   return {
@@ -44,24 +45,11 @@ function seoHtml(): Plugin {
       )
     },
     async closeBundle() {
-      const today = new Date().toISOString().slice(0, 10)
-
-      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${site.url}/</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>
-`
       const robots = `User-agent: *
 Allow: /
 
 Sitemap: ${site.url}/sitemap.xml
 `
-      await writeFile('dist/sitemap.xml', sitemap, 'utf8')
       await writeFile('dist/robots.txt', robots, 'utf8')
     },
   }

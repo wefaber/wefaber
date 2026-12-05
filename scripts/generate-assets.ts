@@ -17,7 +17,10 @@ async function main(): Promise<void> {
   // Open Graph: the declared og:image:width/height must match the real file, so
   // this is cropped to exactly the dimensions site.ts advertises.
   await sharp(SOURCE_OG)
-    .resize(site.ogImageWidth, site.ogImageHeight, { fit: 'cover', position: 'centre' })
+    .resize(site.ogImageWidth, site.ogImageHeight, {
+      fit: 'cover',
+      position: 'centre',
+    })
     .png({ compressionLevel: 9, palette: true })
     .toFile('public/og-image.png')
 
@@ -38,7 +41,9 @@ async function main(): Promise<void> {
 
   for (const [out] of squares) {
     const { width, height, size } = await sharp(out).metadata()
-    console.log(`${out}  ${width}x${height}  ${Math.round((size ?? 0) / 1024)}KB`)
+    console.log(
+      `${out}  ${width}x${height}  ${Math.round((size ?? 0) / 1024)}KB`,
+    )
   }
   const og = await sharp('public/og-image.png').metadata()
   console.log(

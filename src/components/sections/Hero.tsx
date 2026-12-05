@@ -1,13 +1,15 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../../i18n/language-context'
-import { site } from '../../config/site'
+import { products } from '../../content/products'
+import { Link } from '../../router/Link'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
 export function Hero() {
   const { t } = useLanguage()
   const reduced = useReducedMotion()
+  const jobit = products.find((p) => p.slug === 'jobit')
 
   /** One orchestrated load sequence; every element derives its delay from here. */
   const rise = (delay: number) => ({
@@ -19,87 +21,59 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative mx-auto max-w-6xl px-5 pt-32 pb-16 sm:px-6 sm:pt-40 sm:pb-24"
+      className="mx-auto max-w-6xl px-5 pt-32 pb-16 sm:px-6 sm:pt-40 sm:pb-24"
     >
-      <motion.p {...rise(0.15)} className="label-mono text-ink-500">
-        {t.hero.eyebrow}
-      </motion.p>
-
-      <h1 className="mt-6 sm:mt-8">
-        <motion.span
-          {...rise(0.25)}
-          // Druk Text Wide runs far wider per character than a normal face, so
-          // the lower bound is set by the longest headline ("We fabricate.")
-          // at 375px, not by what looks right on desktop.
-          className="display-tight block text-ink"
-          style={{ fontSize: 'clamp(1.5rem, 7vw, 7rem)' }}
-        >
-          {t.hero.headlineLead}
-        </motion.span>
-        <motion.span
-          {...rise(0.35)}
-          className="display-tight mt-2 block text-ink-500 sm:mt-3"
-          style={{ fontSize: 'clamp(0.95rem, 3.9vw, 3.25rem)' }}
-        >
-          {t.hero.headlineRest}
-        </motion.span>
-      </h1>
+      {/*
+        Druk Text Wide is far wider per character than a normal face. The h1 is
+        a full sentence now, so its size is set by the vw term: 20px floor keeps
+        the longest word ("MYCHECKLIST.") inside 375px, and 5.25rem caps it on
+        wide screens. text-wrap: balance avoids a single word left on its line.
+      */}
+      <motion.h1
+        {...rise(0.15)}
+        className="display-tight max-w-5xl text-ink"
+        style={{ fontSize: 'clamp(1.5rem, 7vw, 5.25rem)', textWrap: 'balance' }}
+      >
+        {t.hero.headline}
+      </motion.h1>
 
       <div className="mt-10 flex flex-col gap-8 sm:mt-14 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
         <motion.p
-          {...rise(0.48)}
+          {...rise(0.3)}
           className="max-w-xl text-base leading-relaxed text-ink-700 sm:text-lg"
         >
-          {t.hero.subline}
+          {t.hero.lede}
         </motion.p>
 
         <motion.div
-          {...rise(0.58)}
+          {...rise(0.4)}
           className="flex shrink-0 flex-wrap items-center gap-3"
         >
-          <a
-            href="#contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-cream transition-colors hover:bg-ink-700"
-          >
-            {t.hero.ctaPrimary}
-            <ArrowUpRight
-              size={17}
-              strokeWidth={2.2}
-              aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </a>
-          <a
-            href="#what-we-do"
-            className="group inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/40 px-6 py-3.5 text-sm font-semibold text-ink backdrop-blur-sm transition-colors hover:border-ink/30 hover:bg-white/70"
+          {jobit && (
+            <a
+              href={jobit.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-site bg-ink px-6 py-3.5 text-sm font-semibold text-cream transition-colors hover:bg-ink-700"
+            >
+              {t.hero.ctaPrimary}
+              <span className="sr-only"> {t.products.newTab}</span>
+              <ArrowUpRight
+                size={17}
+                strokeWidth={2.2}
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+          )}
+          <Link
+            to="/tech"
+            className="inline-flex items-center gap-2 rounded-site border border-ink/15 px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink/35 hover:bg-ink/5"
           >
             {t.hero.ctaSecondary}
-            <ArrowDown
-              size={17}
-              strokeWidth={2.2}
-              aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-y-0.5"
-            />
-          </a>
+          </Link>
         </motion.div>
       </div>
-
-      <motion.div
-        {...rise(0.7)}
-        className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ink/10 pt-6 sm:mt-20"
-      >
-        <span className="label-mono flex items-center gap-2 text-ink-500">
-          <MapPin size={13} strokeWidth={2} aria-hidden="true" />
-          {t.hero.location}
-        </span>
-        <span
-          aria-hidden="true"
-          className="hidden h-1 w-1 rounded-full bg-lime-800 sm:block"
-        />
-        <span className="label-mono text-ink-400">
-          {site.name}, {t.footer.formerly}
-        </span>
-      </motion.div>
     </section>
   )
 }

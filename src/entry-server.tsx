@@ -3,14 +3,18 @@ import { renderToString } from 'react-dom/server'
 import { HelmetProvider } from 'react-helmet-async'
 import App from './App.tsx'
 import { LanguageProvider } from './i18n/LanguageProvider.tsx'
+import { RouterProvider } from './router/RouterProvider.tsx'
+import type { Route } from './router/routes'
 
-/** Build-time render: crawlers that run no JavaScript (most AI ones) get the real page. */
-export function render(): string {
+/** Build-time render of one route. Crawlers that run no JavaScript read this markup. */
+export function render(path: Route): string {
   return renderToString(
     <StrictMode>
       <HelmetProvider>
         <LanguageProvider>
-          <App />
+          <RouterProvider initialHref={path}>
+            <App />
+          </RouterProvider>
         </LanguageProvider>
       </HelmetProvider>
     </StrictMode>,

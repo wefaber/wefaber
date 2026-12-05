@@ -58,6 +58,9 @@
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* The one corner radius of the site: buttons, chips, nav, panels, fields. */
+  --radius-site: 6px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -132,35 +135,4 @@
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-}
-
-/* Frosted surface used for every card on the page. */
-@utility glass {
-  background-color: color-mix(in srgb, #ffffff 55%, transparent);
-  backdrop-filter: blur(16px) saturate(1.4);
-  border: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--color-ink) 4%, transparent),
-    0 12px 32px -12px color-mix(in srgb, var(--color-ink) 10%, transparent);
-}
-
-@utility glass-ink {
-  background-color: color-mix(in srgb, #ffffff 5%, transparent);
-  backdrop-filter: blur(16px) saturate(1.2);
-  border: 1px solid color-mix(in srgb, #ffffff 10%, transparent);
-}
-
-/* Film grain. Kept as an inline SVG turbulence so it costs no extra request. */
-@utility grain {
-  position: relative;
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.4;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
-  }
 }

@@ -83,7 +83,11 @@ export function RevealItem({
     hidden: reduced ? {} : { opacity: 0, y: 20 },
     show: reduced
       ? {}
-      : { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_OUT_EXPO } },
+      : {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.7, ease: EASE_OUT_EXPO },
+        },
   }
 
   return (
