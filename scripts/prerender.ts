@@ -12,7 +12,7 @@ import { dirname, resolve } from 'node:path'
 import { createServer } from 'vite'
 import { absoluteUrl, site } from '../src/config/site.ts'
 import { copy } from '../src/content/copy.ts'
-import { ROUTES, type Route } from '../src/router/routes.ts'
+import { ROUTES, canonicalPath, type Route } from '../src/router/routes.ts'
 import {
   organizationSchema,
   pageMeta,
@@ -126,7 +126,7 @@ try {
   const urls = ROUTES.map((route) => {
     const priority = route === '/' ? '1.0' : '0.8'
     return `  <url>
-    <loc>${absoluteUrl(route)}</loc>
+    <loc>${absoluteUrl(canonicalPath(route))}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${priority}</priority>
