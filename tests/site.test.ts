@@ -1,7 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 import { copy } from '../src/content/copy.ts'
 import { products } from '../src/content/products.ts'
-import { ROUTES, resolveRoute, splitHref } from '../src/router/routes.ts'
+import {
+  ROUTES,
+  canonicalPath,
+  resolveRoute,
+  splitHref,
+} from '../src/router/routes.ts'
 import { pageMeta } from '../src/seo/meta.ts'
 
 describe('routes', () => {
@@ -37,6 +42,15 @@ describe('meta', () => {
       expect(titles.size).toBe(ROUTES.length)
     })
   }
+
+  test('canonical uses the served path: trailing slash on every route but the root', () => {
+    expect(canonicalPath('/')).toBe('/')
+    expect(canonicalPath('/values')).toBe('/values/')
+    for (const route of ROUTES) {
+      const url = pageMeta(route, 'en').canonical
+      expect(url).toBe(`https://wefaber.net${canonicalPath(route)}`)
+    }
+  })
 
   test('nav only links to existing routes', () => {
     for (const lang of ['en', 'es'] as const) {

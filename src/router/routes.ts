@@ -7,6 +7,15 @@ export function isRoute(value: string): value is Route {
   return (ROUTES as readonly string[]).includes(value)
 }
 
+/**
+ * Path the server actually serves: every route lives in `<route>/index.html`,
+ * so nginx answers '/values' with a 301 to '/values/'. Canonical and sitemap
+ * must use this form, or Google reports the listed URL as "Page with redirect".
+ */
+export function canonicalPath(route: Route): string {
+  return route === '/' ? route : `${route}/`
+}
+
 /** '/values/' and '/values' are the same page. Anything unknown returns null. */
 export function resolveRoute(pathname: string): Route | null {
   const normalized =

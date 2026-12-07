@@ -1,6 +1,6 @@
 import { absoluteUrl, site } from '../config/site.ts'
 import { copy, type Language } from '../content/copy.ts'
-import type { Route } from '../router/routes.ts'
+import { canonicalPath, type Route } from '../router/routes.ts'
 
 export interface PageMeta {
   readonly title: string
@@ -40,7 +40,7 @@ export function pageMeta(route: Route | null, lang: Language): PageMeta {
   return {
     title: page.title,
     description: page.description,
-    canonical: absoluteUrl(route),
+    canonical: absoluteUrl(canonicalPath(route)),
     robots: INDEXABLE,
   }
 }
