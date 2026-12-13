@@ -44,6 +44,11 @@
      the same hue at half value, which clears AA at 4.72:1, and is the only lime
      allowed for text or icons on a light surface. */
   --color-lime-800: #5b7a00;
+  /* Bosque: the logo's mark. The old cream mark on lime-600 read 1.54:1; bosque
+     on lime-600 reads 8.66:1 (10.76:1 on lime, 13.38:1 on cream). Logo
+     variants: bosque on lime-600 (primary), lime-600 on bosque (inverted),
+     bosque on cream (light). Not a text color for the page: that stays ink. */
+  --color-bosque: #123214;
 
   /* Ink: near-black carrying a trace of the lime hue so the palette reads as one family. */
   --color-ink: #0d0f06;
