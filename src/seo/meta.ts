@@ -45,48 +45,82 @@ export function pageMeta(route: Route | null, lang: Language): PageMeta {
   }
 }
 
-/** Organization JSON-LD. Same for every route; the page's own url is the canonical. */
-export function organizationSchema(lang: Language) {
+const ORGANIZATION_ID = `${site.url}/#organization`
+const WEBSITE_ID = `${site.url}/#website`
+const PERSON_ID = `${site.url}/#person`
+const FOUNDER_URL = 'https://facupresa.com'
+/** The founder's public profiles, as published on his own site. */
+const FOUNDER_PROFILES = [
+  'https://github.com/fakusys',
+  'https://linkedin.com/in/fakusys',
+  'https://x.com/faku_sys',
+]
+
+/**
+ * Schema.org graph shared by every indexable route: the studio (Organization),
+ * the site (WebSite) and its founder (Person). The page's own URL is the
+ * canonical link; nothing here is route-specific.
+ */
+export function siteGraph(lang: Language) {
   const t = copy[lang]
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: site.name,
-    legalName: site.legalName,
-    alternateName: site.formerName,
-    url: site.url,
-    logo: absoluteUrl('/favicon.svg'),
-    image: absoluteUrl(site.ogImage),
-    email: site.email,
-    description: t.meta.description,
-    foundingLocation: {
-      '@type': 'Place',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: site.foundingLocation,
-        addressCountry: site.foundingCountry,
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': ORGANIZATION_ID,
+        name: site.name,
+        legalName: site.legalName,
+        alternateName: site.formerName,
+        url: site.url,
+        logo: absoluteUrl('/favicon.png'),
+        image: absoluteUrl(site.ogImage),
+        email: site.email,
+        description: t.meta.description,
+        foundingLocation: {
+          '@type': 'Place',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: site.foundingLocation,
+            addressCountry: site.foundingCountry,
+          },
+        },
+        knowsAbout: [
+          'Software development',
+          'Applied artificial intelligence',
+          'Research and development',
+          'React',
+          'TypeScript',
+          'Node.js',
+        ],
+        sameAs: [site.social.github, site.social.linkedin],
+        founder: { '@id': PERSON_ID },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'business enquiries',
+          email: site.email,
+          availableLanguage: ['English', 'Spanish'],
+        },
       },
-    },
-    knowsAbout: [
-      'Software development',
-      'Applied artificial intelligence',
-      'Research and development',
-      'React',
-      'TypeScript',
-      'Node.js',
+      {
+        '@type': 'WebSite',
+        '@id': WEBSITE_ID,
+        url: `${site.url}/`,
+        name: site.name,
+        description: t.meta.description,
+        inLanguage: ['en', 'es'],
+        publisher: { '@id': ORGANIZATION_ID },
+      },
+      {
+        '@type': 'Person',
+        '@id': PERSON_ID,
+        name: 'Facundo Presa',
+        url: FOUNDER_URL,
+        jobTitle: 'Founder',
+        sameAs: FOUNDER_PROFILES,
+        worksFor: { '@id': ORGANIZATION_ID },
+      },
     ],
-    sameAs: [site.social.github, site.social.linkedin],
-    founder: {
-      '@type': 'Person',
-      name: 'Facundo Presa',
-      url: 'https://facupresa.com',
-    },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'business enquiries',
-      email: site.email,
-      availableLanguage: ['English', 'Spanish'],
-    },
   }
 }
 

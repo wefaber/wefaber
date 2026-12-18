@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import { absoluteUrl, site } from '../config/site'
 import { useLanguage } from '../i18n/language-context'
 import { useRouter } from '../router/router-context'
-import { organizationSchema, pageMeta, serializeJsonLd } from '../seo/meta'
+import { pageMeta, serializeJsonLd, siteGraph } from '../seo/meta'
 import { copy } from '../content/copy'
 
 export function SEO() {
@@ -41,6 +41,7 @@ export function SEO() {
       <meta property="og:locale" content={copy[lang].meta.ogLocale} />
       <meta property="og:locale:alternate" content={alternateLocale} />
       <meta property="og:image" content={ogImage} />
+      <meta property="og:image:type" content={site.ogImageType} />
       <meta property="og:image:width" content={String(site.ogImageWidth)} />
       <meta property="og:image:height" content={String(site.ogImageHeight)} />
       <meta
@@ -52,9 +53,13 @@ export function SEO() {
       <meta name="twitter:title" content={meta.title} />
       <meta name="twitter:description" content={meta.description} />
       <meta name="twitter:image" content={ogImage} />
+      <meta
+        name="twitter:image:alt"
+        content={`${site.name}. ${copy[lang].hero.headline}`}
+      />
 
       <script type="application/ld+json">
-        {serializeJsonLd(organizationSchema(lang))}
+        {serializeJsonLd(siteGraph(lang))}
       </script>
     </Helmet>
   )

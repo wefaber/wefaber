@@ -14,6 +14,7 @@ export interface SiteConfig {
   readonly foundingCountry: string
   /** Path under /public. Combined with `url` to produce an absolute og:image. */
   readonly ogImage: string
+  readonly ogImageType: string
   readonly ogImageWidth: number
   readonly ogImageHeight: number
   /** Square brand mark for the nav. Rendered at `logoImageSize` CSS pixels. */
@@ -34,6 +35,7 @@ export const site: SiteConfig = {
   foundingLocation: 'Montevideo',
   foundingCountry: 'UY',
   ogImage: '/og-image.png',
+  ogImageType: 'image/png',
   ogImageWidth: 1200,
   ogImageHeight: 630,
   // 128px source rather than favicon.png (512px): same art, a sixth of the bytes

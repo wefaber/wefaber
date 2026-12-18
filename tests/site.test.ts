@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { site } from '../src/config/site.ts'
 import { copy } from '../src/content/copy.ts'
 import { products } from '../src/content/products.ts'
 import {
@@ -7,7 +8,8 @@ import {
   resolveRoute,
   splitHref,
 } from '../src/router/routes.ts'
-import { pageMeta } from '../src/seo/meta.ts'
+import { buildLlmsFull } from '../src/seo/llms-full.ts'
+import { pageMeta, siteGraph } from '../src/seo/meta.ts'
 
 describe('routes', () => {
   test('trailing slash resolves to the same route', () => {
@@ -58,6 +60,37 @@ describe('meta', () => {
         expect(resolveRoute(splitHref(link.href).pathname)).not.toBeNull()
       }
     }
+  })
+})
+
+describe('structured data', () => {
+  test('graph declares Organization, WebSite and Person', () => {
+    for (const lang of ['en', 'es'] as const) {
+      const graph = siteGraph(lang)
+      expect(graph['@context']).toBe('https://schema.org')
+      const nodes = graph['@graph']
+      const byType = (type: string) =>
+        nodes.find((node) => node['@type'] === type)
+      const website = byType('WebSite')
+      const person = byType('Person')
+      expect(byType('Organization')).toBeDefined()
+      expect(website?.url).toBe(`${site.url}/`)
+      expect(website?.publisher).toBeDefined()
+      expect(person?.name).toBe('Facundo Presa')
+      const sameAs = person?.sameAs
+      expect(Array.isArray(sameAs)).toBe(true)
+      expect(Array.isArray(sameAs) ? sameAs.length : 0).toBeGreaterThan(0)
+    }
+  })
+
+  test('llms-full.txt is a complete reference on the canonical origin', () => {
+    const text = buildLlmsFull()
+    expect(text.startsWith('# ')).toBe(true)
+    expect(text.length).toBeGreaterThanOrEqual(2000)
+    expect(
+      text.split(/\r?\n/).filter((line) => line.startsWith('## ')).length,
+    ).toBeGreaterThanOrEqual(2)
+    expect(text).toContain(site.url)
   })
 })
 

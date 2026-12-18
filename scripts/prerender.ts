@@ -13,11 +13,8 @@ import { createServer } from 'vite'
 import { absoluteUrl, site } from '../src/config/site.ts'
 import { copy } from '../src/content/copy.ts'
 import { ROUTES, canonicalPath, type Route } from '../src/router/routes.ts'
-import {
-  organizationSchema,
-  pageMeta,
-  serializeJsonLd,
-} from '../src/seo/meta.ts'
+import { buildLlmsFull } from '../src/seo/llms-full.ts'
+import { pageMeta, serializeJsonLd, siteGraph } from '../src/seo/meta.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const dist = resolve(root, 'dist')
@@ -61,6 +58,7 @@ function headTags(route: Route): string {
     `<meta ${mark} property="og:locale" content="${escapeAttr(copy[LANG].meta.ogLocale)}" />`,
     `<meta ${mark} property="og:locale:alternate" content="${escapeAttr(alternate)}" />`,
     `<meta ${mark} property="og:image" content="${ogImage}" />`,
+    `<meta ${mark} property="og:image:type" content="${site.ogImageType}" />`,
     `<meta ${mark} property="og:image:width" content="${site.ogImageWidth}" />`,
     `<meta ${mark} property="og:image:height" content="${site.ogImageHeight}" />`,
     `<meta ${mark} property="og:image:alt" content="${escapeAttr(`${site.name}. ${copy[LANG].hero.headline}`)}" />`,
@@ -68,7 +66,8 @@ function headTags(route: Route): string {
     `<meta ${mark} name="twitter:title" content="${escapeAttr(meta.title)}" />`,
     `<meta ${mark} name="twitter:description" content="${escapeAttr(meta.description)}" />`,
     `<meta ${mark} name="twitter:image" content="${ogImage}" />`,
-    `<script ${mark} type="application/ld+json">${serializeJsonLd(organizationSchema(LANG))}</script>`,
+    `<meta ${mark} name="twitter:image:alt" content="${escapeAttr(`${site.name}. ${copy[LANG].hero.headline}`)}" />`,
+    `<script ${mark} type="application/ld+json">${serializeJsonLd(siteGraph(LANG))}</script>`,
   ]
   return tags.filter(Boolean).join('\n    ')
 }
@@ -142,6 +141,10 @@ ${urls}
     'utf8',
   )
   console.log(`sitemap.xml: ${ROUTES.length} urls`)
+
+  const llmsFull = buildLlmsFull()
+  await writeFile(resolve(dist, 'llms-full.txt'), llmsFull, 'utf8')
+  console.log(`llms-full.txt: ${llmsFull.length} chars`)
 } finally {
   await vite.close()
 }
