@@ -18,6 +18,7 @@ const tokens: Record<string, string> = {
   OG_LOCALE: en.meta.ogLocale,
   OG_LOCALE_ALT: copy.es.meta.ogLocale,
   OG_IMAGE: absoluteUrl(site.ogImage),
+  OG_IMAGE_TYPE: site.ogImageType,
   OG_IMAGE_WIDTH: String(site.ogImageWidth),
   OG_IMAGE_HEIGHT: String(site.ogImageHeight),
   OG_IMAGE_ALT: `${site.name} — ${en.hero.headline}`,
@@ -45,8 +46,31 @@ function seoHtml(): Plugin {
       )
     },
     async closeBundle() {
-      const robots = `User-agent: *
+      // The named groups are declarative: they make the policy explicit per
+      // crawler, so it survives if the wildcard rule is ever tightened.
+      const crawlers = [
+        'GPTBot',
+        'OAI-SearchBot',
+        'ChatGPT-User',
+        'ClaudeBot',
+        'Claude-SearchBot',
+        'Claude-User',
+        'PerplexityBot',
+        'Perplexity-User',
+        'Google-Extended',
+        'Applebot',
+        'Applebot-Extended',
+        'CCBot',
+      ]
+      const crawlerGroups = crawlers
+        .map((agent) => `User-agent: ${agent}\nAllow: /`)
+        .join('\n\n')
+      const robots = `# Everything is public and meant to be found, by search engines
+# and by AI answer engines. The wildcard group covers the rest.
+User-agent: *
 Allow: /
+
+${crawlerGroups}
 
 Sitemap: ${site.url}/sitemap.xml
 `

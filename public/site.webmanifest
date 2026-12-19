@@ -1,0 +1,21 @@
+{
+  "name": "WeFaber",
+  "short_name": "WeFaber",
+  "description": "Software and applied AI from Montevideo.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fffadc",
+  "theme_color": "#fffadc",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
