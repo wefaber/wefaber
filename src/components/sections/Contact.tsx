@@ -1,19 +1,15 @@
-import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../../i18n/language-context'
 import { site } from '../../config/site'
-import { Reveal, RevealGroup, RevealItem } from '../motion/Reveal'
+import { ArrowUpRightIcon } from '../Brand'
 
-interface Channel {
-  readonly label: string
-  readonly value: string
-  readonly href: string
-  readonly external: boolean
+/** Strips protocol and www so the row shows the same address the mockup uses. */
+function displayUrl(url: string): string {
+  return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 }
 
 export function Contact() {
   const { t } = useLanguage()
-
-  const channels: readonly Channel[] = [
+  const rows = [
     {
       label: t.contact.emailLabel,
       value: site.email,
@@ -22,13 +18,13 @@ export function Contact() {
     },
     {
       label: t.contact.githubLabel,
-      value: site.social.github.replace('https://', ''),
+      value: displayUrl(site.social.github),
       href: site.social.github,
       external: true,
     },
     {
       label: t.contact.linkedinLabel,
-      value: site.social.linkedin.replace('https://www.', ''),
+      value: displayUrl(site.social.linkedin),
       href: site.social.linkedin,
       external: true,
     },
@@ -37,44 +33,35 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-6 sm:py-28"
+      className="mx-auto max-w-[1240px] scroll-mt-24 px-5 sm:px-8 lg:pt-6 lg:pb-16"
     >
-      <Reveal>
-        <h2 className="max-w-3xl text-3xl leading-[1.1] font-bold tracking-[-0.025em] text-ink sm:text-4xl md:text-[2.75rem]">
-          {t.contact.heading}
-        </h2>
-      </Reveal>
-
-      <Reveal delay={0.08}>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-700 sm:text-lg">
-          {t.contact.body}
-        </p>
-      </Reveal>
-
-      <RevealGroup as="ul" className="mt-12 border-t border-ink/10 sm:mt-14">
-        {channels.map(({ label, value, href, external }) => (
-          <RevealItem as="li" key={label} className="border-b border-ink/10">
+      <div className="mt-8 rounded-tile bg-ink p-6 text-cream lg:mt-0 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:rounded-sheet lg:px-12 lg:py-14">
+        <div className="lg:col-span-6">
+          <h2 className="text-title-lg leading-[1.1] font-extrabold tracking-[-0.03em] text-cream lg:text-display-sm lg:leading-[1.08]">
+            {t.contact.heading}
+          </h2>
+          <p className="mt-3 text-copy-sm leading-relaxed text-cream/70 lg:mt-4 lg:max-w-[400px] lg:text-lg">
+            {t.contact.body}
+          </p>
+        </div>
+        <div className="mt-6 flex flex-col gap-2 lg:col-span-6 lg:mt-0 lg:gap-2.5">
+          {rows.map((row) => (
             <a
-              href={href}
-              {...(external
-                ? { target: '_blank', rel: 'noopener noreferrer' }
-                : {})}
-              className="group flex items-center justify-between gap-6 py-5 transition-colors"
+              key={row.label}
+              href={row.href}
+              target={row.external ? '_blank' : undefined}
+              rel={row.external ? 'noopener noreferrer' : undefined}
+              className="group flex flex-col gap-1 rounded-nav-sm border border-cream/12 bg-cream/[0.045] px-4 py-3.5 transition-colors duration-200 hover:bg-cream/10 lg:flex-row lg:items-center lg:justify-between lg:rounded-nav lg:px-6 lg:py-4"
             >
-              <span className="label-mono text-ink-500">{label}</span>
-              <span className="flex min-w-0 items-center gap-2 font-medium break-all text-ink">
-                {value}
-                <ArrowUpRight
-                  size={16}
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                  className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
+              <span className="label-mono text-cream/55">{row.label}</span>
+              <span className="flex items-center justify-between gap-2 text-sm font-medium text-cream lg:justify-start lg:text-base">
+                {row.value}
+                <ArrowUpRightIcon size={14} />
               </span>
             </a>
-          </RevealItem>
-        ))}
-      </RevealGroup>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }

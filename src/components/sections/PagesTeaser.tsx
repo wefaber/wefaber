@@ -1,44 +1,41 @@
-import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../../i18n/language-context'
 import { Link } from '../../router/Link'
-import { RevealGroup, RevealItem } from '../motion/Reveal'
+import { ArrowUpRightIcon } from '../Brand'
 
-/** Short pointers from the home page to the two deeper pages: a hairline list, not cards. */
 export function PagesTeaser() {
   const { t } = useLanguage()
-  const rows = [
-    { to: '/values', card: t.teaser.values },
-    { to: '/tech', card: t.teaser.tech },
+  const cards = [
+    { id: 'values', to: '/values', card: t.teaser.values },
+    { id: 'tech', to: '/tech', card: t.teaser.tech },
   ] as const
 
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-4 sm:px-6">
-      <RevealGroup as="ul" className="border-t border-ink/10">
-        {rows.map(({ to, card }) => (
-          <RevealItem as="li" key={to} className="border-b border-ink/10">
+    <section className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:pb-10">
+      <div className="mt-10 border-t border-ink/10 pt-2 lg:grid lg:grid-cols-2 lg:gap-16 lg:pt-10">
+        {cards.map(({ id, to, card }, index) => (
+          <div
+            key={to}
+            id={id}
+            className={`scroll-mt-28 py-6 lg:py-0 ${
+              index === 0 ? 'border-b border-ink/10 lg:border-b-0' : ''
+            }`}
+          >
+            <h2 className="text-2xl font-bold tracking-[-0.025em] text-ink lg:text-3xl lg:leading-tight">
+              {card.title}
+            </h2>
+            <p className="mt-2 text-copy-sm leading-relaxed text-ink-700 lg:mt-3 lg:max-w-[420px] lg:text-lead-sm">
+              {card.body}
+            </p>
             <Link
               to={to}
-              className="group grid gap-2 py-6 transition-colors sm:grid-cols-[13rem_1fr_auto] sm:items-baseline sm:gap-8"
+              className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-lime-800 lg:mt-6 lg:text-small"
             >
-              <span className="text-xl font-bold tracking-[-0.02em] text-ink">
-                {card.title}
-              </span>
-              <span className="text-[0.95rem] leading-relaxed text-ink-700 sm:text-base">
-                {card.body}
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-lime-800 group-hover:text-ink">
-                {card.cta}
-                <ArrowUpRight
-                  size={16}
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </span>
+              {card.cta}
+              <ArrowUpRightIcon size={16} />
             </Link>
-          </RevealItem>
+          </div>
         ))}
-      </RevealGroup>
+      </div>
     </section>
   )
 }

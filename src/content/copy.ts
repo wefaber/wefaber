@@ -1,7 +1,3 @@
-// Explicit extension: this module is also read by vite.config.ts, which is
-// type-checked under nodenext resolution.
-import { site } from '../config/site.ts'
-
 export type Language = 'en' | 'es'
 
 export interface Block {
@@ -42,6 +38,8 @@ export interface Copy {
     readonly contact: string
     readonly switchTo: string
     readonly switchToLabel: string
+    readonly menu: string
+    readonly closeMenu: string
     readonly skipToContent: string
   }
   readonly hero: {
@@ -107,7 +105,6 @@ export interface Copy {
   readonly footer: {
     readonly tagline: string
     readonly rights: string
-    readonly formerly: string
     readonly sitemapLabel: string
     readonly groups: readonly {
       readonly label: string
@@ -134,6 +131,8 @@ const en: Copy = {
     contact: 'Contact',
     switchTo: 'ES',
     switchToLabel: 'Cambiar a español',
+    menu: 'Open menu',
+    closeMenu: 'Close menu',
     skipToContent: 'Skip to content',
   },
   hero: {
@@ -240,7 +239,6 @@ const en: Copy = {
   footer: {
     tagline: 'Software and applied AI from Montevideo.',
     rights: 'All rights reserved.',
-    formerly: `formerly ${site.formerName}`,
     sitemapLabel: 'Site map',
     groups: [
       {
@@ -278,6 +276,8 @@ const es: Copy = {
     contact: 'Contacto',
     switchTo: 'EN',
     switchToLabel: 'Switch to English',
+    menu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
     skipToContent: 'Ir al contenido',
   },
   hero: {
@@ -384,7 +384,6 @@ const es: Copy = {
   footer: {
     tagline: 'Software e IA aplicada desde Montevideo.',
     rights: 'Todos los derechos reservados.',
-    formerly: `antes ${site.formerName}`,
     sitemapLabel: 'Mapa del sitio',
     groups: [
       {

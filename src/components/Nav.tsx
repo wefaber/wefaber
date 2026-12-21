@@ -1,46 +1,54 @@
-import { useState } from 'react'
-import { motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { ArrowUpRight, Languages } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Earth, Menu, X } from 'runeicons-react'
 import { useLanguage } from '../i18n/language-context'
 import { Link } from '../router/Link'
 import { resolveRoute, splitHref } from '../router/routes'
 import { useRouter } from '../router/router-context'
+import { ArrowUpRightIcon } from './Brand'
 import { Logo } from './Logo'
 
+/**
+ * Floating nav. One solid cream surface with a hairline border, no glass:
+ * full on desktop, compact with a menu panel below lg.
+ */
 export function Nav() {
   const { t, toggle } = useLanguage()
-  const { route } = useRouter()
-  const [scrolled, setScrolled] = useState(false)
-  const { scrollY } = useScroll()
+  const { route, pathname, hash } = useRouter()
+  const [open, setOpen] = useState(false)
 
-  useMotionValueEvent(scrollY, 'change', (value) => {
-    setScrolled(value > 24)
-  })
+  // Closing on navigation keeps the panel from covering the new page.
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname, hash])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-      // Solid cream and one hairline once the page scrolls under it. At the top it sits on the page.
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled
-          ? 'border-b border-ink/10 bg-cream'
-          : 'border-b border-transparent bg-transparent'
-      }`}
-    >
+    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -bottom-5 backdrop-blur-[10px] [mask-image:linear-gradient(to_bottom,black_72%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black_72%,transparent)] lg:hidden"
+      />
       <nav
         aria-label={t.nav.label}
-        className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-6"
+        className="relative mx-auto flex h-14 max-w-[1240px] items-center justify-between rounded-nav-sm border border-ink/10 bg-cream pr-1.5 pl-3 shadow-[0_12px_30px_-24px_rgba(13,15,6,0.45)] sm:h-[62px] sm:rounded-nav sm:pr-3 sm:pl-4"
       >
         <Link
           to="/"
-          className="rounded-site px-1 py-0.5 transition-opacity hover:opacity-70"
+          onClick={() => setOpen(false)}
+          className="flex min-h-11 items-center gap-2.5 rounded-full"
         >
           <Logo />
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex">
           {t.nav.links.map((link) => {
             const target = splitHref(link.href)
             // Anchors on the home page are not a page of their own.
@@ -53,8 +61,10 @@ export function Nav() {
                 <Link
                   to={link.href}
                   aria-current={current ? 'page' : undefined}
-                  className={`rounded-site px-3 py-2 text-sm font-medium transition-colors hover:bg-ink/5 hover:text-ink ${
-                    current ? 'bg-ink/5 text-ink' : 'text-ink-700'
+                  className={`inline-flex h-10 items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-200 ${
+                    current
+                      ? 'bg-ink/[0.06] text-ink'
+                      : 'text-ink-700 hover:bg-ink/[0.06] hover:text-ink'
                   }`}
                 >
                   {link.label}
@@ -64,31 +74,80 @@ export function Nav() {
           })}
         </ul>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={toggle}
             aria-label={t.nav.switchToLabel}
-            className="flex items-center gap-1.5 rounded-site px-2.5 py-2 text-ink-700 transition-colors hover:bg-ink/5 hover:text-ink"
+            className="hidden h-10 items-center gap-1.5 rounded-full px-3 text-ink-700 transition-colors duration-200 hover:bg-ink/[0.06] hover:text-ink lg:flex"
           >
-            <Languages size={15} strokeWidth={2} aria-hidden="true" />
-            <span className="label-mono text-[0.7rem]">{t.nav.switchTo}</span>
+            <span aria-hidden="true" className="inline-flex">
+              <Earth size={16} />
+            </span>
+            <span className="label-mono">{t.nav.switchTo}</span>
           </button>
 
           <Link
             to="/#contact"
-            className="group flex items-center gap-1 rounded-site bg-ink px-3.5 py-2 text-sm font-semibold text-cream transition-colors hover:bg-ink-700"
+            className="group inline-flex h-11 items-center gap-1.5 rounded-full bg-ink px-4 text-meta leading-none font-semibold text-cream transition-colors duration-200 hover:bg-ink-700 sm:h-10 sm:px-5 sm:text-sm"
           >
             {t.nav.contact}
-            <ArrowUpRight
-              size={15}
-              strokeWidth={2.2}
-              aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
+            <span className="hidden sm:inline-flex">
+              <ArrowUpRightIcon size={15} />
+            </span>
           </Link>
+
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? t.nav.closeMenu : t.nav.menu}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="flex size-11 items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-ink/[0.06] lg:hidden"
+          >
+            <span aria-hidden="true" className="inline-flex">
+              {open ? <X size={20} /> : <Menu size={20} />}
+            </span>
+          </button>
         </div>
       </nav>
-    </motion.header>
+
+      {open && (
+        <div
+          id="mobile-menu"
+          className="relative mx-auto mt-2 max-w-[1240px] rounded-nav-sm border border-ink/10 bg-cream p-2 shadow-[0_12px_30px_-24px_rgba(13,15,6,0.45)] lg:hidden"
+        >
+          <ul className="flex flex-col">
+            {t.nav.links.map((link) => (
+              <li key={link.href}>
+                <Link
+                  to={link.href}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-11 items-center rounded-full px-3.5 text-small font-medium text-ink-700 transition-colors duration-200 hover:bg-ink/[0.06] hover:text-ink"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-1 border-t border-ink/10 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                toggle()
+                setOpen(false)
+              }}
+              aria-label={t.nav.switchToLabel}
+              className="flex min-h-11 w-full items-center gap-2 rounded-full px-3.5 text-small font-medium text-ink-700 transition-colors duration-200 hover:bg-ink/[0.06] hover:text-ink"
+            >
+              <span aria-hidden="true" className="inline-flex">
+                <Earth size={16} />
+              </span>
+              <span className="label-mono">{t.nav.switchTo}</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </header>
   )
 }

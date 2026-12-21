@@ -62,10 +62,34 @@
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
+  /* Type scale for the home page (Direction A). Tailwind's own steps cover
+     14/16/18/24/30 px; these fill the gaps the approved mockup uses. */
+  --text-tag: 12.5px;
+  --text-meta: 13px;
+  --text-fine: 14.5px;
+  --text-small: 15px;
+  --text-copy-sm: 15.5px;
+  --text-lead-sm: 17px;
+  --text-lead: 19px;
+  --text-title-sm: 22px;
+  --text-hero-sm: 26.5px;
+  --text-title-lg: 28px;
+  --text-title-xl: 34px;
+  --text-display-sm: 40px;
+  --text-display: 44px;
+
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* The one corner radius of the site: buttons, chips, nav, panels, fields. */
+  /* Corner radius ladder: small controls plus the concentric panel scale of
+     the home mockup (nav -> cards -> panels). */
   --radius-site: 6px;
+  --radius-nav-sm: 18px;
+  --radius-nav: 20px;
+  --radius-card-sm: 24px;
+  --radius-card: 28px;
+  --radius-tile: 32px;
+  --radius-panel: 36px;
+  --radius-sheet: 40px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -140,4 +164,37 @@
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+@utility wordmark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 15.2px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+@utility heading-l {
+  font-weight: 700;
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+/* Entrance used once on load by the hero blocks; off under reduced motion. */
+@utility rise {
+  animation: rise 0.85s var(--ease-out-expo) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
