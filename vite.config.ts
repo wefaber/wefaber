@@ -13,6 +13,7 @@ const tokens: Record<string, string> = {
   SITE_URL: site.url,
   SITE_NAME: site.name,
   SITE_EMAIL: site.email,
+  THEME_COLOR: site.themeColor,
   META_TITLE: en.meta.title,
   META_DESCRIPTION: en.meta.description,
   OG_LOCALE: en.meta.ogLocale,

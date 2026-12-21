@@ -29,6 +29,31 @@ export interface TeaserCard {
   readonly cta: string
 }
 
+/** Labels of the JobIt search screen drawn in the Products section. */
+export interface JobItFrame {
+  readonly url: string
+  readonly title: string
+  readonly searchPlaceholder: string
+  readonly search: string
+  readonly filters: readonly string[]
+  readonly jobs: readonly {
+    readonly role: string
+    readonly place: string
+    readonly tag: string
+  }[]
+  readonly save: string
+  readonly discard: string
+  readonly saved: string
+}
+
+/** A statement for the word-highlight moment: plain lead, one strong word, plain tail. */
+export interface Statement {
+  readonly label: string
+  readonly before: string
+  readonly strong: string
+  readonly after: string
+}
+
 export interface Copy {
   readonly meta: {
     readonly title: string
@@ -42,13 +67,18 @@ export interface Copy {
     readonly switchTo: string
     readonly switchToLabel: string
     readonly skipToContent: string
+    readonly menu: string
   }
   readonly hero: {
-    /** The h1: what we make and for whom. */
+    /** The h1: what is sold and where, 2 to 8 words. */
     readonly headline: string
     readonly lede: string
     readonly ctaPrimary: string
     readonly ctaSecondary: string
+    readonly facts: readonly {
+      readonly label: string
+      readonly value: string
+    }[]
   }
   readonly products: {
     readonly heading: string
@@ -56,15 +86,35 @@ export interface Copy {
     readonly jobit: {
       /** What JobIt does today, one concrete fact per line. */
       readonly facts: readonly string[]
+      readonly frame: JobItFrame
     }
     readonly toolsHeading: string
     readonly open: string
     readonly newTab: string
     readonly status: Readonly<Record<'live' | 'beta', string>>
   }
+  readonly more: {
+    readonly heading: string
+    readonly intro: string
+  }
+  readonly tools: {
+    readonly heading: string
+    readonly intro: string
+    readonly lines: Readonly<Record<string, string>>
+  }
+  readonly statement: Statement
   readonly teaser: {
     readonly values: TeaserCard
     readonly tech: TeaserCard
+  }
+  readonly techHome: {
+    readonly heading: string
+    readonly summary: string
+    readonly groups: readonly string[]
+  }
+  readonly hive: {
+    readonly pause: string
+    readonly play: string
   }
   readonly theName: {
     readonly translation: string
@@ -116,10 +166,10 @@ export interface Copy {
 
 const en: Copy = {
   meta: {
-    title: 'WeFaber: software and applied AI from Montevideo',
+    title: 'WeFaber: software studio in Montevideo',
     // Kept inside the 150-160 character window search engines display.
     description:
-      'WeFaber builds JobIt, LearnIt and MyChecklist from Montevideo. JobIt helps people in Uruguay find a first job without creating an account.',
+      'WeFaber is a software studio in Montevideo. It builds JobIt, LearnIt and MyChecklist; JobIt helps people in Uruguay find a first job without an account.',
     ogLocale: 'en_US',
   },
   nav: {
@@ -127,30 +177,63 @@ const en: Copy = {
     links: [
       { href: '/#products', label: 'Products' },
       { href: '/values', label: 'Values' },
-      { href: '/tech', label: 'Tech' },
+      { href: '/tech', label: 'Technology' },
     ],
     contact: 'Contact',
     switchTo: 'ES',
     switchToLabel: 'Cambiar a español',
     skipToContent: 'Skip to content',
+    menu: 'Menu',
   },
   hero: {
-    headline: 'We build JobIt, LearnIt and MyChecklist.',
-    lede: 'A software studio in Montevideo. JobIt helps people in Uruguay find their first job without creating an account. LearnIt teaches languages with exercises generated for your level. MyChecklist links a team’s task lists to its GitHub issues.',
+    headline: 'A software studio in Montevideo.',
+    lede: 'We build JobIt, LearnIt and MyChecklist. JobIt helps people in Uruguay find their first job without creating an account.',
     ctaPrimary: 'Open JobIt',
-    ctaSecondary: 'How we build',
+    ctaSecondary: 'See the stack',
+    facts: [
+      { label: 'Studio', value: 'Montevideo, Uruguay' },
+      { label: 'Live today', value: 'JobIt, MyChecklist' },
+      { label: 'In beta', value: 'LearnIt, WeGraph' },
+    ],
   },
   products: {
-    heading: 'What people use today.',
+    heading: 'Products people use today.',
     intro:
       'Live products and betas, each at its own address. Projects in private testing are not listed.',
     jobit: {
       facts: [
         'Search without creating an account.',
-        'Filter by field, location, schedule and entry-level.',
-        'Includes the calls published by the State through Uruguay Concursa.',
+        'Filter by field, location, schedule and entry level.',
+        'Includes the calls the State publishes through Uruguay Concursa.',
         'Saved and discarded offers stay in your browser.',
       ],
+      frame: {
+        url: 'jobs.wefaber.net',
+        title: 'JobIt · Search',
+        searchPlaceholder: 'Role, field or company',
+        search: 'Search jobs',
+        filters: ['Administration', 'Montevideo', 'Day shift', 'Entry level'],
+        jobs: [
+          {
+            role: 'Administrative assistant',
+            place: 'Montevideo · Full time',
+            tag: 'No experience needed',
+          },
+          {
+            role: 'Junior developer',
+            place: 'Montevideo · Full time',
+            tag: 'Entry level',
+          },
+          {
+            role: 'Warehouse operator',
+            place: 'Canelones · Shift work',
+            tag: 'No experience needed',
+          },
+        ],
+        save: 'Save',
+        discard: 'Discard',
+        saved: 'Saved in this browser',
+      },
     },
     toolsHeading: 'Tools we build and run',
     open: 'Open',
@@ -159,6 +242,28 @@ const en: Copy = {
       live: 'Live',
       beta: 'Beta',
     },
+  },
+  more: {
+    heading: 'LearnIt and MyChecklist.',
+    intro: 'LearnIt is in beta; MyChecklist is live on GitHub issues.',
+  },
+  tools: {
+    heading: 'Tools behind our products.',
+    intro: 'Five tools we run every day, each at its own address.',
+    lines: {
+      wegraph: 'Memory for coding agents over MCP.',
+      kit: 'Shared design tokens and components.',
+      ether: 'Operations agent for deploys and CI.',
+      cdn: 'Asset hosting with a CLI and search.',
+      status: 'Uptime for every WeFaber service.',
+    },
+  },
+  statement: {
+    label: 'How we measure the work',
+    before:
+      'We build JobIt, LearnIt and MyChecklist in Montevideo, and measure each one by whether people keep using it. ',
+    strong: 'Open source',
+    after: ' and privacy by default, in every product we ship.',
   },
   teaser: {
     values: {
@@ -171,6 +276,23 @@ const en: Copy = {
       body: 'The stack behind each product, and the reason for each choice.',
       cta: 'See the stack',
     },
+  },
+  techHome: {
+    heading: 'The technology behind each product.',
+    summary:
+      'TypeScript and Bun on the server, React and Vite in the browser, rootless Podman on a Linux VPS.',
+    groups: [
+      'Language & runtime',
+      'Frontend',
+      'API',
+      'Tooling',
+      'Infrastructure',
+      'AI and agents',
+    ],
+  },
+  hive: {
+    pause: 'Pause animation',
+    play: 'Play animation',
   },
   theName: {
     translation: 'WeFaber · from “we fabricate”',
@@ -187,10 +309,10 @@ const en: Copy = {
     body: 'JobIt helps people in Uruguay find a first job. LearnIt is for learning a language. MyChecklist keeps a team’s tasks next to its GitHub issues. We measure each product by whether people keep using it.',
   },
   values: {
-    heading: 'Two principles in every product.',
+    heading: 'The values behind every product.',
     items: [
       {
-        title: 'Open source',
+        title: 'Software in the open.',
         body: 'We build on open-source packages and publish what we can. Shared tooling is how a small studio keeps up with larger ones.',
       },
       {
@@ -229,8 +351,8 @@ const en: Copy = {
     cta: 'Go to the home page',
   },
   contact: {
-    heading: 'Write to hola@wefaber.net',
-    body: 'For a project, a collaboration, or a question about one of our products.',
+    heading: 'Open JobIt, or write to us.',
+    body: 'For a project or a collaboration, write to hola@wefaber.net.',
     emailLabel: 'Email',
     githubLabel: 'GitHub',
     linkedinLabel: 'LinkedIn',
@@ -244,7 +366,7 @@ const en: Copy = {
         label: 'Explore',
         links: [
           { href: '/#products', label: 'Products' },
-          { href: '/tech', label: 'Tech' },
+          { href: '/tech', label: 'Technology' },
         ],
       },
       {
@@ -260,9 +382,9 @@ const en: Copy = {
 
 const es: Copy = {
   meta: {
-    title: 'WeFaber: software e IA aplicada desde Montevideo',
+    title: 'WeFaber: estudio de software en Montevideo',
     description:
-      'WeFaber construye JobIt, LearnIt y MyChecklist desde Montevideo. JobIt ayuda a encontrar el primer trabajo en Uruguay sin crear una cuenta.',
+      'WeFaber es un estudio de software en Montevideo. Construye JobIt, LearnIt y MyChecklist; JobIt ayuda a encontrar el primer trabajo en Uruguay sin crear una cuenta.',
     ogLocale: 'es_UY',
   },
   nav: {
@@ -276,15 +398,21 @@ const es: Copy = {
     switchTo: 'EN',
     switchToLabel: 'Switch to English',
     skipToContent: 'Ir al contenido',
+    menu: 'Menú',
   },
   hero: {
-    headline: 'Hacemos JobIt, LearnIt y MyChecklist.',
-    lede: 'Un estudio de software en Montevideo. JobIt ayuda a encontrar el primer trabajo en Uruguay sin crear una cuenta. LearnIt enseña idiomas con ejercicios generados para tu nivel. MyChecklist conecta las listas de tareas de un equipo con sus issues de GitHub.',
+    headline: 'Un estudio de software en Montevideo.',
+    lede: 'Hacemos JobIt, LearnIt y MyChecklist. JobIt ayuda a encontrar el primer trabajo en Uruguay sin crear una cuenta.',
     ctaPrimary: 'Abrir JobIt',
-    ctaSecondary: 'Cómo construimos',
+    ctaSecondary: 'Ver el stack',
+    facts: [
+      { label: 'Estudio', value: 'Montevideo, Uruguay' },
+      { label: 'En vivo', value: 'JobIt, MyChecklist' },
+      { label: 'En beta', value: 'LearnIt, WeGraph' },
+    ],
   },
   products: {
-    heading: 'Lo que la gente usa hoy.',
+    heading: 'Productos que la gente usa hoy.',
     intro:
       'Productos en vivo y en beta, cada uno en su propia dirección. Los proyectos en pruebas privadas no aparecen acá.',
     jobit: {
@@ -294,6 +422,38 @@ const es: Copy = {
         'Incluye los llamados que publica el Estado a través de Uruguay Concursa.',
         'Las ofertas guardadas y descartadas quedan en tu navegador.',
       ],
+      frame: {
+        url: 'jobs.wefaber.net',
+        title: 'JobIt · Búsqueda',
+        searchPlaceholder: 'Puesto, área o empresa',
+        search: 'Buscar empleos',
+        filters: [
+          'Administración',
+          'Montevideo',
+          'Horario diurno',
+          'Primer empleo',
+        ],
+        jobs: [
+          {
+            role: 'Asistente administrativo',
+            place: 'Montevideo · Tiempo completo',
+            tag: 'Sin experiencia',
+          },
+          {
+            role: 'Desarrollador junior',
+            place: 'Montevideo · Tiempo completo',
+            tag: 'Nivel de entrada',
+          },
+          {
+            role: 'Operario de depósito',
+            place: 'Canelones · Turnos',
+            tag: 'Sin experiencia',
+          },
+        ],
+        save: 'Guardar',
+        discard: 'Descartar',
+        saved: 'Guardado en este navegador',
+      },
     },
     toolsHeading: 'Herramientas que construimos y usamos',
     open: 'Abrir',
@@ -302,6 +462,30 @@ const es: Copy = {
       live: 'En vivo',
       beta: 'Beta',
     },
+  },
+  more: {
+    heading: 'LearnIt y MyChecklist.',
+    intro:
+      'LearnIt está en beta y genera ejercicios de idiomas para tu nivel. MyChecklist está en vivo y conecta las listas de tareas de un equipo con sus issues de GitHub.',
+  },
+  tools: {
+    heading: 'Herramientas detrás de nuestros productos.',
+    intro:
+      'Cinco herramientas que usamos todos los días, cada una en su dirección.',
+    lines: {
+      wegraph: 'Memoria para agentes de código por MCP.',
+      kit: 'Tokens de diseño y componentes compartidos.',
+      ether: 'Agente de operaciones para deploys y CI.',
+      cdn: 'Hosting de assets con CLI y búsqueda.',
+      status: 'Disponibilidad de cada servicio WeFaber.',
+    },
+  },
+  statement: {
+    label: 'Cómo medimos el trabajo',
+    before:
+      'Construimos JobIt, LearnIt y MyChecklist en Montevideo, y medimos cada uno por si la gente sigue usándolo. ',
+    strong: 'Código abierto',
+    after: ' y privacidad por defecto, en cada producto que sale.',
   },
   teaser: {
     values: {
@@ -314,6 +498,23 @@ const es: Copy = {
       body: 'El stack de cada producto y el motivo de cada elección.',
       cta: 'Ver el stack',
     },
+  },
+  techHome: {
+    heading: 'La tecnología detrás de cada producto.',
+    summary:
+      'TypeScript y Bun en el servidor, React y Vite en el navegador, Podman rootless sobre un VPS Linux.',
+    groups: [
+      'Lenguaje y runtime',
+      'Frontend',
+      'API',
+      'Herramientas',
+      'Infraestructura',
+      'IA y agentes',
+    ],
+  },
+  hive: {
+    pause: 'Pausar animación',
+    play: 'Reanudar animación',
   },
   theName: {
     translation: 'WeFaber · del inglés “we fabricate”',
@@ -330,10 +531,10 @@ const es: Copy = {
     body: 'JobIt ayuda a encontrar un primer trabajo en Uruguay. LearnIt sirve para aprender un idioma. MyChecklist mantiene las tareas de un equipo junto a sus issues de GitHub. Medimos cada producto por si la gente sigue usándolo.',
   },
   values: {
-    heading: 'Dos principios en todos los productos.',
+    heading: 'Los valores detrás de cada producto.',
     items: [
       {
-        title: 'Código abierto',
+        title: 'Software abierto',
         body: 'Construimos sobre paquetes de código abierto y publicamos lo que podemos. Las herramientas compartidas son la forma en que un estudio chico se mantiene al día.',
       },
       {
@@ -372,8 +573,8 @@ const es: Copy = {
     cta: 'Ir a la página de inicio',
   },
   contact: {
-    heading: 'Escribinos a hola@wefaber.net',
-    body: 'Para un proyecto, una colaboración o una duda sobre alguno de nuestros productos.',
+    heading: 'Abrí JobIt o escribinos.',
+    body: 'Para un proyecto o una colaboración, escribinos a hola@wefaber.net.',
     emailLabel: 'Correo',
     githubLabel: 'GitHub',
     linkedinLabel: 'LinkedIn',

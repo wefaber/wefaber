@@ -156,15 +156,20 @@ export function mountHive(
     t0 = performance.now()
     if (reduce) paint(anims[state.anim].still())
   }
-  // Reduced motion paints once, so it has to repaint when the canvas gets a size.
-  const ro = new ResizeObserver(
-    () => reduce && paint(anims[state.anim].still()),
-  )
+  // Reduced motion paints once, so it has to repaint when the canvas gets a size. A paused strip
+  // repaints its held frame so a resize never leaves it blank.
+  const ro = new ResizeObserver(() => {
+    if (reduce) paint(anims[state.anim].still())
+    else if (paused) paint(Math.max(0, (pauseStartedAt - t0) / 1000))
+  })
   ro.observe(canvas)
 
   applyGround()
   container.append(canvas)
   restart()
+  // First frame straight away: a strip that starts frozen (off screen or user-paused) is never
+  // an empty canvas.
+  if (!reduce) paint(0)
   if (!reduce) {
     const loop = (now: number) => {
       if (!alive) return

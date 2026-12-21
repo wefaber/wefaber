@@ -17,7 +17,7 @@ export function ValuesPage() {
       />
       <Mission />
       <TheName />
-      <Values />
+      <Values auto />
     </>
   )
 }
