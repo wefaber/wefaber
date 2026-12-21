@@ -37,7 +37,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-6 sm:py-28"
+      className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-12 pb-20 sm:px-6 sm:pb-28"
     >
       <Reveal>
         <h2 className="max-w-3xl text-3xl leading-[1.1] font-bold tracking-[-0.025em] text-ink sm:text-4xl md:text-[2.75rem]">

@@ -1,6 +1,5 @@
 // Explicit extension: this module is also read by vite.config.ts, which is
 // type-checked under nodenext resolution.
-import { site } from '../config/site.ts'
 
 export type Language = 'en' | 'es'
 
@@ -107,7 +106,6 @@ export interface Copy {
   readonly footer: {
     readonly tagline: string
     readonly rights: string
-    readonly formerly: string
     readonly sitemapLabel: string
     readonly groups: readonly {
       readonly label: string
@@ -240,7 +238,6 @@ const en: Copy = {
   footer: {
     tagline: 'Software and applied AI from Montevideo.',
     rights: 'All rights reserved.',
-    formerly: `formerly ${site.formerName}`,
     sitemapLabel: 'Site map',
     groups: [
       {
@@ -384,7 +381,6 @@ const es: Copy = {
   footer: {
     tagline: 'Software e IA aplicada desde Montevideo.',
     rights: 'Todos los derechos reservados.',
-    formerly: `antes ${site.formerName}`,
     sitemapLabel: 'Mapa del sitio',
     groups: [
       {

@@ -3,6 +3,8 @@ import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../../i18n/language-context'
 import { products } from '../../content/products'
 import { Link } from '../../router/Link'
+import { HiveStrip } from '../hive/HiveStrip'
+import { LAB } from '../../hive'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -19,10 +21,7 @@ export function Hero() {
   })
 
   return (
-    <section
-      id="top"
-      className="mx-auto max-w-6xl px-5 pt-32 pb-16 sm:px-6 sm:pt-40 sm:pb-24"
-    >
+    <section id="top" className="mx-auto max-w-6xl px-5 pt-32 sm:px-6 sm:pt-40">
       {/*
         Druk Text Wide is far wider per character than a normal face. The h1 is
         a full sentence now, so its size is set by the vw term: 20px floor keeps
@@ -73,6 +72,11 @@ export function Hero() {
             {t.hero.ctaSecondary}
           </Link>
         </motion.div>
+      </div>
+
+      {/* Hero band ("En wefaber.net" lab): the real 80-day hive in pulse, under the CTAs. */}
+      <div className="mt-5">
+        <HiveStrip lattice={LAB} anim="pulse" seed={1} />
       </div>
     </section>
   )

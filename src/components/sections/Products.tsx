@@ -3,6 +3,8 @@ import { useLanguage } from '../../i18n/language-context'
 import { products, type Product } from '../../content/products'
 import { SectionHeader } from '../SectionHeader'
 import { Reveal, RevealGroup, RevealItem } from '../motion/Reveal'
+import { HiveStrip } from '../hive/HiveStrip'
+import { DIVIDER } from '../hive/lattices'
 
 type Visible = Product & { readonly status: 'live' | 'beta' }
 
@@ -92,7 +94,7 @@ export function Products() {
   return (
     <section
       id="products"
-      className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-6 sm:py-28"
+      className="mx-auto max-w-6xl scroll-mt-24 px-5 sm:px-6"
     >
       <SectionHeader heading={t.products.heading} intro={t.products.intro} />
 
@@ -140,8 +142,17 @@ export function Products() {
         </RevealGroup>
       )}
 
+      {others.length > 0 && tools.length > 0 && (
+        <HiveStrip
+          lattice={DIVIDER}
+          anim="row"
+          seed={11}
+          className="my-4 sm:my-1"
+        />
+      )}
+
       {tools.length > 0 && (
-        <div className="mt-16 sm:mt-20">
+        <div className={others.length > 0 ? '' : 'mt-16 sm:mt-20'}>
           <h3 className="text-lg font-bold tracking-[-0.015em] text-ink">
             {t.products.toolsHeading}
           </h3>
