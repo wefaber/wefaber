@@ -10,6 +10,8 @@ export interface SiteConfig {
   readonly legalName: string
   readonly formerName: string
   readonly email: string
+  /** Browser chrome colour; matches --p-bg (cream). */
+  readonly themeColor: string
   readonly foundingLocation: string
   readonly foundingCountry: string
   /** Path under /public. Combined with `url` to produce an absolute og:image. */
@@ -32,6 +34,7 @@ export const site: SiteConfig = {
   legalName: 'WeFaber',
   formerName: 'Itica',
   email: 'hola@wefaber.net',
+  themeColor: '#fffadc',
   foundingLocation: 'Montevideo',
   foundingCountry: 'UY',
   ogImage: '/og-image.png',

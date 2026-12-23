@@ -1,33 +1,29 @@
 import { useLanguage } from '../../i18n/language-context'
-import { SectionHeader } from '../SectionHeader'
-import { RevealGroup, RevealItem } from '../motion/Reveal'
 
+/** The two principles, on /values. */
 export function Values() {
   const { t } = useLanguage()
 
   return (
     <section
+      className="section page-auto"
       id="values"
-      className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-6 sm:py-28"
+      aria-labelledby="values-h"
     >
-      <SectionHeader heading={t.values.heading} />
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="values-h">{t.values.heading}</h2>
+        </div>
 
-      <RevealGroup as="ul" className="mt-12 sm:mt-14">
-        {t.values.items.map((item) => (
-          <RevealItem
-            as="li"
-            key={item.title}
-            className="grid gap-3 border-t border-ink/10 py-8 last:border-b md:grid-cols-[16rem_1fr] md:gap-12"
-          >
-            <h3 className="text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
-              {item.title}
-            </h3>
-            <p className="max-w-2xl text-base leading-relaxed text-ink-700">
-              {item.body}
-            </p>
-          </RevealItem>
-        ))}
-      </RevealGroup>
+        <div className="duo">
+          {t.values.items.map((item) => (
+            <div key={item.title}>
+              <h3>{item.title}</h3>
+              <p className="t-body item-body">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }
