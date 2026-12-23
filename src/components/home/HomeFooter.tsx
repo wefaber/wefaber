@@ -12,7 +12,8 @@ const SECTIONS = [
   ['#ether', 'Ether'],
 ] as const
 
-const ABOUT = ['#about', '#values', '#name', '#investors', '#contact'] as const
+/** Home screens. Investors and contact have their own pages, linked below. */
+const ABOUT = ['#about', '#values', '#name'] as const
 
 /** Variable weight by distance to the pointer, letter by letter. */
 function useLetterWeight() {
@@ -66,6 +67,9 @@ export function HomeFooter({ onGo }: { onGo: (screen: number) => void }) {
         <div>
           <h2>{t.home.footerGroups[1]}</h2>
           {ABOUT.map((hash, i) => link(hash, t.home.tabs[i]!))}
+          <a href="/investors/">{t.pages['/investors'].eyebrow}</a>
+          <a href="/contacto/">{t.pages['/contacto'].eyebrow}</a>
+          <a href="/press/">{t.pages['/press'].eyebrow}</a>
         </div>
         <div>
           <h2>{t.home.footerGroups[2]}</h2>
@@ -85,6 +89,7 @@ export function HomeFooter({ onGo }: { onGo: (screen: number) => void }) {
             LinkedIn
           </a>
           <a href="/tech/">{t.home.tech}</a>
+          <a href="/design/">{t.pages['/design'].eyebrow}</a>
           <span>
             © {new Date().getFullYear()} {site.legalName}
           </span>

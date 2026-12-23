@@ -7,6 +7,10 @@ import { Footer } from './components/sections/Footer'
 import { HomePage } from './pages/HomePage'
 import { ValuesPage } from './pages/ValuesPage'
 import { TechPage } from './pages/TechPage'
+import { DesignPage } from './pages/DesignPage'
+import { PressPage } from './pages/PressPage'
+import { InvestorsPage } from './pages/InvestorsPage'
+import { ContactPage } from './pages/ContactPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
 function renderPage(route: Exclude<Route, '/'> | null): ReactNode {
@@ -15,6 +19,14 @@ function renderPage(route: Exclude<Route, '/'> | null): ReactNode {
       return <ValuesPage />
     case '/tech':
       return <TechPage />
+    case '/design':
+      return <DesignPage />
+    case '/press':
+      return <PressPage />
+    case '/investors':
+      return <InvestorsPage />
+    case '/contacto':
+      return <ContactPage />
     case null:
       return <NotFoundPage />
   }

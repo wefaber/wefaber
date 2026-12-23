@@ -2,6 +2,7 @@ import { site } from '../config/site.ts'
 import { copy } from '../content/copy.ts'
 import { products } from '../content/products.ts'
 import { techAvoid, techGroups } from '../content/tech.ts'
+import { BRAND_ROUTES, canonicalPath } from '../router/routes.ts'
 
 const LISTED_STATUSES = new Set(['live', 'beta'])
 
@@ -19,7 +20,7 @@ export function buildLlmsFull(): string {
   lines.push(`> ${en.meta.description}`, '')
   lines.push(`Canonical origin: ${site.url}/`)
   lines.push(
-    `${en.footer.tagline} This file mirrors the public pages of ${site.name} in plain text: home, values and technology.`,
+    `${en.footer.tagline} This file mirrors the public pages of ${site.name} in plain text: home, values and technology, and links the brand pages.`,
     '',
   )
 
@@ -74,6 +75,10 @@ export function buildLlmsFull(): string {
   lines.push(`- Home: ${site.url}/`)
   lines.push(`- Values: ${site.url}/values/`)
   lines.push(`- Technology: ${site.url}/tech/`)
+  for (const route of BRAND_ROUTES)
+    lines.push(
+      `- ${en.pages[route].eyebrow}: ${site.url}${canonicalPath(route)}`,
+    )
   lines.push(
     'Each page is also available in Spanish from the language switcher.',
     '',

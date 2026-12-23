@@ -1,9 +1,18 @@
 /** Every public route. Each one is prerendered to its own static HTML file. */
-export const ROUTES = ['/', '/values', '/tech'] as const
+export const BRAND_ROUTES = [
+  '/design',
+  '/press',
+  '/investors',
+  '/contacto',
+] as const
+
+export type BrandRoute = (typeof BRAND_ROUTES)[number]
+
+export const ROUTES = ['/', '/values', '/tech', ...BRAND_ROUTES] as const
 
 export type Route = (typeof ROUTES)[number]
 
-export function isRoute(value: string): value is Route {
+function isRoute(value: string): value is Route {
   return (ROUTES as readonly string[]).includes(value)
 }
 

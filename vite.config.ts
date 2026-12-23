@@ -5,6 +5,7 @@ import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 import { site, absoluteUrl } from './src/config/site.ts'
 import { copy } from './src/content/copy.ts'
+import { readTokens } from './scripts/read-tokens.ts'
 
 const en = copy.en
 
@@ -80,6 +81,18 @@ Sitemap: ${site.url}/sitemap.xml
   }
 }
 
+/** `virtual:tokens`: the CSS tokens /design prints. A CSS edit needs a dev restart. */
+function cssTokens(): Plugin {
+  return {
+    name: 'wefaber-tokens',
+    resolveId: (id) => (id === 'virtual:tokens' ? '\0virtual:tokens' : null),
+    load: (id) =>
+      id === '\0virtual:tokens'
+        ? `export default ${JSON.stringify(readTokens())}`
+        : null,
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(async ({ command, isPreview }) => ({
   plugins: [
@@ -92,6 +105,7 @@ export default defineConfig(async ({ command, isPreview }) => ({
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
     seoHtml(),
+    cssTokens(),
   ],
   build: {
     target: 'es2022',
