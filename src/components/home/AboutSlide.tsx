@@ -1,9 +1,13 @@
 /** Section 6: the studio, one tab at a time. The scroll position walks through the tabs. */
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { site } from '../../config/site'
+import { products } from '../../content/products'
 import { useLanguage } from '../../i18n/language-context'
 
 const KEYS = ['mission', 'values', 'name', 'investors', 'contact'] as const
+
+const names = (category: 'product' | 'tool') =>
+  products.filter((p) => p.category === category)
 
 function Mail() {
   return <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -36,6 +40,21 @@ function usePanels(): readonly ReactNode[] {
     </>,
     <>
       <h4>{t.home.investorsHeading}</h4>
+      <p>{t.home.investorsStudio}</p>
+      {(['product', 'tool'] as const).map((category) => (
+        <p key={category}>
+          <strong>
+            {names(category).length} {t.home.investorsCounts[category]}
+          </strong>{' '}
+          {names(category)
+            .map(
+              (p) =>
+                `${p.name} (${t.products.status[p.status as 'live' | 'beta']})`,
+            )
+            .join(', ')}
+          .
+        </p>
+      ))}
       <p>
         {t.home.investorsLead} <Mail />
       </p>

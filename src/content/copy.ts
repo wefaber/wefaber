@@ -72,6 +72,8 @@ export interface Copy {
     readonly tabs: readonly string[]
     readonly aboutLabel: string
     readonly investorsHeading: string
+    readonly investorsStudio: string
+    readonly investorsCounts: Readonly<Record<'product' | 'tool', string>>
     readonly investorsLead: string
     readonly contactHeading: string
     readonly contactLead: string
@@ -195,8 +197,11 @@ const en: Copy = {
     },
     tabs: ['Mission', 'Values', 'The name', 'Investors', 'Contact'],
     aboutLabel: 'About WeFaber',
-    investorsHeading: 'In preparation',
-    investorsLead: 'Enquiries:',
+    investorsHeading: 'Where we are',
+    investorsStudio:
+      'A software studio in Montevideo, Uruguay. We build our own products and the tools behind them.',
+    investorsCounts: { product: 'products online:', tool: 'tools of our own:' },
+    investorsLead: 'Investor enquiries:',
     contactHeading: 'Write to us',
     contactLead: 'For a project or a collaboration:',
     tech: 'Technology',
@@ -355,8 +360,14 @@ const es: Copy = {
     },
     tabs: ['Misión', 'Valores', 'El nombre', 'Inversores', 'Contacto'],
     aboutLabel: 'Sobre WeFaber',
-    investorsHeading: 'En preparación',
-    investorsLead: 'Consultas:',
+    investorsHeading: 'Dónde estamos',
+    investorsStudio:
+      'Un estudio de software en Montevideo, Uruguay. Hacemos nuestros propios productos y las herramientas que los sostienen.',
+    investorsCounts: {
+      product: 'productos en línea:',
+      tool: 'herramientas propias:',
+    },
+    investorsLead: 'Consultas de inversión:',
     contactHeading: 'Escribinos',
     contactLead: 'Para un proyecto o una colaboración:',
     tech: 'Tecnología',

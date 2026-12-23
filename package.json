@@ -1,14 +1,14 @@
 {
   "name": "wefaber",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.4.1",
   "type": "module",
   "scripts": {
     "dev": "bunx --bun vite",
-    "build": "tsc -b && vite build && bun scripts/prerender.ts",
+    "build": "tsc -b && bun --bun vite build && bun scripts/prerender.ts",
     "typecheck": "bun check --no-script",
     "lint": "oxlint",
-    "preview": "vite preview",
+    "preview": "bun --bun vite preview",
     "assets": "bun run scripts/generate-assets.ts",
     "format": "oxfmt",
     "format:check": "oxfmt --check",

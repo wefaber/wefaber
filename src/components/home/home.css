@@ -43,6 +43,15 @@
   scroll-snap-align: start;
 }
 
+/* Stacking order, lowest first. */
+:where(.mh) {
+  --z-figure: 1;
+  --z-panel: 2;
+  --z-header: 3;
+  --z-nav: 4;
+  --z-jump: 5;
+}
+
 .mh[data-theme='dark'] {
   color-scheme: dark;
   --bg: #0d0f06;
@@ -60,6 +69,11 @@
 :where(.mh, .mh *) {
   box-sizing: border-box;
   margin: 0;
+}
+
+/* Quick taps on a control must each count, not zoom the page. */
+:where(.mh) button {
+  touch-action: manipulation;
 }
 
 .mh :focus-visible {
@@ -86,7 +100,7 @@
 
 .mh-jump {
   position: fixed;
-  z-index: 5;
+  z-index: var(--z-jump);
   left: 12px;
   top: -100px;
   padding: 8px 16px;
@@ -103,7 +117,7 @@
   position: fixed;
   inset: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   max-width: none;
 }
 
@@ -113,7 +127,7 @@
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 3;
+  z-index: var(--z-header);
   white-space: nowrap;
   font-weight: 700;
   transform-origin: 0 0;
@@ -125,7 +139,7 @@
   position: fixed;
   left: 0;
   right: 0;
-  z-index: 1;
+  z-index: var(--z-figure);
   padding-inline: 16px;
   text-align: center;
   pointer-events: none;
@@ -139,7 +153,7 @@
 
 .mh .mh-tagline {
   position: fixed;
-  z-index: 3;
+  z-index: var(--z-header);
   translate: 0 -50%;
   white-space: nowrap;
   font-family: var(--display);
@@ -161,7 +175,7 @@
 
 .mh-nav {
   position: fixed;
-  z-index: 3;
+  z-index: var(--z-header);
   display: flex;
   gap: 12px;
   align-items: center;
@@ -245,7 +259,7 @@
 
 .mh-skip {
   position: fixed;
-  z-index: 4;
+  z-index: var(--z-nav);
   right: 16px;
   bottom: 16px;
   padding: 8px;
@@ -260,30 +274,11 @@
 
 .mh-panel {
   position: fixed;
-  z-index: 2;
+  z-index: var(--z-panel);
   overflow: hidden;
   background: var(--node);
   opacity: 0;
   visibility: hidden;
-}
-
-.mh-panel::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--fade, 0px);
-  background: linear-gradient(
-    to top,
-    var(--node),
-    color-mix(in srgb, var(--node) 78%, transparent) 22%,
-    color-mix(in srgb, var(--node) 42%, transparent) 48%,
-    color-mix(in srgb, var(--node) 12%, transparent) 74%,
-    transparent
-  );
-  opacity: var(--foot, 0);
-  pointer-events: none;
 }
 
 .mh-slide {
@@ -373,7 +368,8 @@
   --tnode: #a4dd00;
 }
 
-.mh-slide--about {
+.mh-slide--about,
+.mh-join {
   --base: #f7f0cc;
   --fg: #0d0f06;
   --m1: #b6f50055;
@@ -381,7 +377,8 @@
   --m3: #fffadc;
 }
 
-.mh[data-theme='dark'] .mh-slide--about {
+.mh[data-theme='dark'] .mh-slide--about,
+.mh[data-theme='dark'] .mh-join {
   --base: #191c0f;
   --fg: #fffadc;
   --m1: #5b7a0066;
@@ -622,6 +619,8 @@
 /* ---- about tabs ---- */
 
 .mh .mh-slide--about h3 {
+  /* Clipped as it shrinks, so it never runs over the text moving up. */
+  overflow: clip;
   max-height: calc(90px * (1 - var(--foot, 0)));
   opacity: calc(1 - var(--foot, 0));
 }
@@ -740,7 +739,7 @@
 
 .mh .mh-footer {
   position: fixed;
-  z-index: 2;
+  z-index: var(--z-panel);
   left: 0;
   right: 0;
   bottom: 0;
@@ -750,41 +749,14 @@
   color: var(--on-node);
 }
 
-/* Inverted corners that join the footer to the panel, fading out like the panel fades in. */
-.mh-footer::before,
-.mh-footer::after {
-  content: '';
+/* The join over the panel's foot and both inverted corners, drawn by join.ts. */
+.mh-join {
   position: absolute;
-  bottom: 100%;
-  width: var(--r, 0px);
-  height: var(--r, 0px);
-  opacity: var(--foot, 0);
-  mask-image: linear-gradient(
-    to top,
-    #000,
-    rgb(0 0 0 / 0.78) calc(var(--fade, 0px) * 0.22),
-    rgb(0 0 0 / 0.42) calc(var(--fade, 0px) * 0.48),
-    rgb(0 0 0 / 0.12) calc(var(--fade, 0px) * 0.74),
-    transparent var(--fade, 0px)
-  );
-}
-
-.mh-footer::before {
-  left: calc(var(--px) - var(--r));
-  background: radial-gradient(
-    circle at 0 0,
-    transparent calc(var(--r) - 0.5px),
-    var(--node) var(--r)
-  );
-}
-
-.mh-footer::after {
-  right: calc(var(--px) - var(--r));
-  background: radial-gradient(
-    circle at 100% 0,
-    transparent calc(var(--r) - 0.5px),
-    var(--node) var(--r)
-  );
+  left: 0;
+  width: 100%;
+  /* Half a pixel over the footer, or a seam shows at fractional sizes. */
+  bottom: calc(100% - 0.5px);
+  pointer-events: none;
 }
 
 .mh-footer__links {
@@ -840,6 +812,18 @@
 
 .mh-footer__water span {
   transition: font-weight 0.25s ease;
+}
+
+/* Blurring what is behind a full panel on every frame is too slow on a phone; the rest stays. */
+@media (pointer: coarse) {
+  .mh .mh-seam--soft {
+    display: none;
+  }
+
+  .mh .mh-seam--wave {
+    backdrop-filter: none;
+    opacity: 0.45;
+  }
 }
 
 /* ---- phone ---- */

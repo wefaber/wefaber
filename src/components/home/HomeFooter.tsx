@@ -56,6 +56,7 @@ export function HomeFooter({ onGo }: { onGo: (screen: number) => void }) {
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
+      <canvas className="mh-join" data-mh="join" aria-hidden="true" />
       <nav className="mh-footer__links" aria-label={t.footer.sitemapLabel}>
         <div>
           <h2>{t.home.footerGroups[0]}</h2>

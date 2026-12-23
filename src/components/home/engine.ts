@@ -4,7 +4,8 @@
  */
 import { isFrozen } from './freeze'
 import { drawHeader, placeNav, type HeaderElements } from './header'
-import { clamp, follow } from './math'
+import { clamp, follow, SCREEN_SECONDS, TOUCH_SCREEN_SECONDS } from './math'
+import { createJoin } from './join'
 import { drawPanel, panelTop } from './panel'
 import {
   ABOUT,
@@ -15,7 +16,7 @@ import {
   TOOLS,
   TOOLS_AT,
 } from './screens'
-import { createShape, INTRO_END, type Layout } from './shape'
+import { createShape, INTRO_END, type Layout, type Palette } from './shape'
 import { createTransitions } from './transitions'
 
 /** Once per page load: coming back from another page of the site does not replay it. */
@@ -56,6 +57,9 @@ function measure(els: {
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
   canvas.width = w * dpr
   canvas.height = h * dpr
+  // Exactly what was measured: on iOS 100vh is taller than the window, which stretches the drawing.
+  canvas.style.width = `${w}px`
+  canvas.style.height = `${h}px`
   mark.style.fontSize = '100px'
   const layout: Layout = {
     w,
@@ -65,7 +69,6 @@ function measure(els: {
     ky,
     k,
     header: portrait ? 132 : 201 * ky,
-    orb: 72 * k * (portrait ? 0.6 : 1),
     band: 102 * k,
     circle: Math.min(308 * k, w * 0.44),
     px: portrait ? 10 : 207 * kx,
@@ -76,8 +79,8 @@ function measure(els: {
   return { layout, mark: { w: mark.offsetWidth, h: mark.offsetHeight } }
 }
 
-function readColor(root: HTMLElement): [number, number, number] {
-  const hex = getComputedStyle(root).getPropertyValue('--node').trim()
+function readColor(root: HTMLElement, name: string): [number, number, number] {
+  const hex = getComputedStyle(root).getPropertyValue(name).trim()
   const channel = (i: number) => parseInt(hex.slice(i, i + 2), 16) / 255
   return [channel(1), channel(3), channel(5)]
 }
@@ -89,6 +92,9 @@ function introPlays(reduced: boolean) {
 
 export function startMorph(root: HTMLElement, events: MorphEvents) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // Touch screens get the short catch-up.
+  const touch = window.matchMedia('(pointer: coarse)').matches
+  const screenSeconds = touch ? TOUCH_SCREEN_SECONDS : SCREEN_SECONDS
   const canvas = find<HTMLCanvasElement>(root, 'canvas')
   const els: HeaderElements = {
     mark: find(root, 'mark'),
@@ -100,6 +106,8 @@ export function startMorph(root: HTMLElement, events: MorphEvents) {
   const panel = find(root, 'panel')
   const footer = find(root, 'footer')
   const skip = find(root, 'skip')
+  const join = find<HTMLCanvasElement>(root, 'join')
+  const drawJoin = createJoin(join)
   const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')]
   const drawShape = createShape(canvas)
   const drawSections = createTransitions(root, slides, reduced)
@@ -108,7 +116,9 @@ export function startMorph(root: HTMLElement, events: MorphEvents) {
   let skipped = !introPlays(reduced)
   let start = performance.now()
   let measured: ReturnType<typeof measure>
-  let color: [number, number, number]
+  let palette: Palette
+  /** The panel's colour under the footer. */
+  let base: Palette[0]
   let drawn = ''
   let raf = 0
   let tab = 0
@@ -126,7 +136,8 @@ export function startMorph(root: HTMLElement, events: MorphEvents) {
     root.style.setProperty('--vh', `${window.innerHeight}px`)
     measured = measure({ mark: els.mark, canvas, footer })
     placeNav(els.nav, measured.layout)
-    color = readColor(root)
+    palette = [readColor(root, '--node'), readColor(root, '--on-node')]
+    base = readColor(join, '--base')
     drawn = ''
     shown = null
   }
@@ -152,7 +163,7 @@ export function startMorph(root: HTMLElement, events: MorphEvents) {
     shown =
       shown === null || reduced || !done
         ? target
-        : follow(shown, target, seconds)
+        : follow(shown, target, seconds, screenSeconds)
     const s = shown
     const key = `${t}|${s}`
     if (key === drawn) return
@@ -161,10 +172,12 @@ export function startMorph(root: HTMLElement, events: MorphEvents) {
     skip.hidden = done
     if (done) introSeen = true
     // The canvas only shows until the panel takes over; no crossfade between them.
-    if (s <= 0.002) drawShape(t, m, color)
+    if (s <= 0.002) drawShape(t, m, palette)
     canvas.style.opacity = done && s > 0.002 ? '0' : '1'
     drawHeader(els, m, measured.mark, t, s)
-    drawPanel(panel, footer, m, s)
+    drawPanel(panel, footer, m, s, (shape, width) =>
+      drawJoin(shape, width, palette[0], base),
+    )
     const { current, pos } = drawSections(m, sectionScroll(s), panelTop(m, s))
     report(current, pos, s)
   }
@@ -179,11 +192,24 @@ export function startMorph(root: HTMLElement, events: MorphEvents) {
     draw(time(now), Math.min(0.05, elapsed / 1000))
   }
 
+  /**
+   * A phone's URL bar resizes the window while it scrolls. Measuring again then moves the snap
+   * stops under the finger, so a change of height alone is ignored there.
+   */
+  function resize() {
+    const m = measured?.layout
+    const urlBar =
+      touch &&
+      m?.w === window.innerWidth &&
+      Math.abs(window.innerHeight - m.h) < 160
+    if (!urlBar) remeasure()
+  }
+
   function goto(screen: number, smooth = false) {
     skipped = true
     if (!smooth) shown = null
     window.scrollTo({
-      top: screen * window.innerHeight,
+      top: screen * (measured?.layout.h ?? window.innerHeight),
       behavior: smooth && !reduced ? 'smooth' : 'instant',
     })
   }
@@ -208,7 +234,7 @@ export function startMorph(root: HTMLElement, events: MorphEvents) {
   const listen = { signal: stops.signal, passive: true }
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown'])
     window.addEventListener(type, skipIntro, listen)
-  window.addEventListener('resize', remeasure, listen)
+  window.addEventListener('resize', resize, listen)
   window.addEventListener('hashchange', gotoHash, listen)
   const restoration = window.history.scrollRestoration
   window.history.scrollRestoration = 'manual'
