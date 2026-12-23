@@ -4,16 +4,13 @@ import type { Route } from './router/routes'
 import { SEO } from './components/SEO'
 import { Nav } from './components/Nav'
 import { Footer } from './components/sections/Footer'
-import { HiveIntro } from './components/hive/HiveIntro'
 import { HomePage } from './pages/HomePage'
 import { ValuesPage } from './pages/ValuesPage'
 import { TechPage } from './pages/TechPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
-function renderPage(route: Route | null): ReactNode {
+function renderPage(route: Exclude<Route, '/'> | null): ReactNode {
   switch (route) {
-    case '/':
-      return <HomePage />
     case '/values':
       return <ValuesPage />
     case '/tech':
@@ -48,9 +45,19 @@ function loadKit() {
 export default function App() {
   const { route } = useRouter()
 
+  // The home is its own shell; the kit only drives the inner pages.
+  const home = route === '/'
   useEffect(() => {
-    loadKit()
-  }, [])
+    if (!home) loadKit()
+  }, [home])
+
+  if (home)
+    return (
+      <>
+        <SEO />
+        <HomePage />
+      </>
+    )
 
   return (
     <>
@@ -63,7 +70,6 @@ export default function App() {
       </main>
 
       <Footer />
-      {route === '/' && <HiveIntro />}
     </>
   )
 }

@@ -1,0 +1,900 @@
+/*
+ * The home's own stylesheet. The taste-skill kit linked from index.html also loads here, so
+ * every rule is scoped to .mh and names are prefixed.
+ */
+@import '@fontsource-variable/special-gothic/standard.css';
+
+:root:has(.mh) {
+  scrollbar-width: none;
+  scroll-snap-type: y mandatory;
+}
+
+.mh {
+  color-scheme: light;
+  --bg: #fffadc;
+  --text: #0d0f06;
+  --muted: #5b6047;
+  --node: #123214;
+  --on-node: #fffadc;
+  --display: 'Special Gothic Variable', 'Plus Jakarta Sans', sans-serif;
+  --snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+  position: relative;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    16px/1.55 'Plus Jakarta Sans',
+    system-ui,
+    sans-serif;
+}
+
+/* Display text and controls do not select; reading text and the address do. */
+.mh :is(.mh-slide p, .mh-about__body, a[href^='mailto:']) {
+  user-select: text;
+}
+
+.mh-stop {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  scroll-snap-align: start;
+}
+
+.mh[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d0f06;
+  --text: #fffadc;
+  --muted: #b9b79f;
+  --node: #a4dd00;
+  --on-node: #0d0f06;
+}
+
+/* Nothing shows until the engine has measured and placed it. */
+.mh:not([data-ready]) > :not(.mh-canvas) {
+  visibility: hidden;
+}
+
+:where(.mh, .mh *) {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.mh :focus-visible {
+  outline: 3px solid #98cd00;
+  outline-offset: 2px;
+}
+
+.mh :is(h1, h2, h3, h4) {
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: normal;
+}
+
+.mh-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mh-jump {
+  position: fixed;
+  z-index: 5;
+  left: 12px;
+  top: -100px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--node);
+  color: var(--on-node);
+}
+
+.mh-jump:focus-visible {
+  top: 12px;
+}
+
+.mh-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+}
+
+/* ---- wordmark, slogan, nav ---- */
+
+.mh .mh-mark {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  white-space: nowrap;
+  font-weight: 700;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.mh .mh-slogan,
+.mh .mh-heading {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  padding-inline: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.mh .mh-slogan {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.mh .mh-tagline {
+  position: fixed;
+  z-index: 3;
+  translate: 0 -50%;
+  white-space: nowrap;
+  font-family: var(--display);
+  font-stretch: 125%;
+  opacity: 0;
+  visibility: hidden;
+}
+
+:is(.mh-slogan, .mh-tagline) span {
+  transition:
+    font-weight 0.45s ease,
+    letter-spacing 0.45s ease;
+}
+
+:is(.mh-slogan, .mh-tagline) span:hover {
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+
+.mh-nav {
+  position: fixed;
+  z-index: 3;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  visibility: hidden;
+}
+
+.mh-nav button {
+  height: var(--nh);
+  border: 0;
+  border-radius: 999px;
+  background: var(--node);
+  color: var(--on-node);
+  cursor: pointer;
+  font:
+    600 16px 'Plus Jakarta Sans',
+    sans-serif;
+}
+
+.mh-nav .mh-round {
+  width: var(--nh);
+  padding: 0;
+}
+
+.mh-nav .mh-round--lang {
+  font-size: 13px;
+}
+
+.mh-strand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--sw);
+  height: var(--nh);
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--node);
+}
+
+.mh-strand::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--on-node);
+  opacity: 0.35;
+}
+
+.mh-nav .mh-strand button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+}
+
+.mh-strand button::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--on-node);
+  transition:
+    width 0.25s,
+    height 0.25s,
+    box-shadow 0.25s;
+}
+
+.mh-strand button[aria-current='true']::before {
+  width: 14px;
+  height: 14px;
+  box-shadow:
+    0 0 0 3px var(--node),
+    0 0 0 5px var(--on-node);
+}
+
+.mh-skip {
+  position: fixed;
+  z-index: 4;
+  right: 16px;
+  bottom: 16px;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ---- the panel and its sections ---- */
+
+.mh-panel {
+  position: fixed;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--node);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.mh-panel::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--fade, 0px);
+  background: linear-gradient(
+    to top,
+    var(--node),
+    color-mix(in srgb, var(--node) 78%, transparent) 22%,
+    color-mix(in srgb, var(--node) 42%, transparent) 48%,
+    color-mix(in srgb, var(--node) 12%, transparent) 74%,
+    transparent
+  );
+  opacity: var(--foot, 0);
+  pointer-events: none;
+}
+
+.mh-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(20px, 4vh, 48px) 20px 0;
+  text-align: center;
+  color: var(--fg);
+  background: var(--base);
+}
+
+.mh-slide::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(40% 45% at 22% 28%, var(--m1), transparent 70%),
+    radial-gradient(38% 42% at 80% 22%, var(--m2), transparent 70%),
+    radial-gradient(50% 50% at 60% 88%, var(--m3), transparent 70%);
+  animation: mh-drift 14s ease-in-out infinite alternate paused;
+}
+
+.mh-slide[data-live]::before {
+  animation-play-state: running;
+}
+
+.mh-slide > * {
+  position: relative;
+}
+
+@keyframes mh-drift {
+  to {
+    transform: translate(6%, -5%) rotate(12deg) scale(1.08);
+  }
+}
+
+.mh-slide--jobit {
+  --base: #0b1224;
+  --fg: #eaf2ff;
+  --m1: #0d4aa0;
+  --m2: #2b7fd6aa;
+  --m3: #123a7a;
+}
+
+.mh-slide--learnit {
+  --base: #001c30;
+  --fg: #dafffb;
+  --m1: #176b87;
+  --m2: #64ccc577;
+  --m3: #053b50;
+}
+
+.mh-slide--mychecklist {
+  --base: #0c2610;
+  --fg: #f2fbe8;
+  --m1: #2f6b22;
+  --m2: #9acd4e66;
+  --m3: #123214;
+}
+
+.mh-slide--ether {
+  --base: #121018;
+  --fg: #f4f0ff;
+  --m1: #3b2c6b;
+  --m2: #1f6f5c99;
+  --m3: #6b2f4a;
+}
+
+.mh-slide--tools {
+  --base: #fffadc;
+  --fg: #0d0f06;
+  --m1: #b6f500aa;
+  --m2: #98cd0077;
+  --m3: #f7f0cc;
+}
+
+.mh[data-theme='dark'] .mh-slide--tools {
+  --base: #191c0f;
+  --fg: #fffadc;
+  --m1: #5b7a0099;
+  --m2: #12321499;
+  --m3: #2b2f1d;
+  --tnode: #a4dd00;
+}
+
+.mh-slide--about {
+  --base: #f7f0cc;
+  --fg: #0d0f06;
+  --m1: #b6f50055;
+  --m2: #98cd0044;
+  --m3: #fffadc;
+}
+
+.mh[data-theme='dark'] .mh-slide--about {
+  --base: #191c0f;
+  --fg: #fffadc;
+  --m1: #5b7a0066;
+  --m2: #12321488;
+  --m3: #2b2f1d;
+}
+
+.mh .mh-slide h3 {
+  font-size: clamp(30px, 4.4vw, 68px);
+}
+
+.mh .mh-slide > p {
+  max-width: 46ch;
+  font-size: clamp(15px, 1.3vw, 19px);
+  text-wrap: balance;
+}
+
+.mh-slide a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.mh-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.mh-chip {
+  padding: 2px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.mh .mh-shot {
+  flex: 1;
+  min-height: 0;
+  width: min(100%, 1040px);
+  margin-top: clamp(8px, 2vh, 24px);
+  overflow: hidden;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
+  translate: 0 var(--lift, 0);
+}
+
+.mh .mh-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.mh-ether {
+  display: grid;
+  flex: 1;
+  place-items: center;
+}
+
+.mh-ether__stage {
+  display: grid;
+  place-items: center;
+}
+
+.mh-ether__stage > * {
+  grid-area: 1 / 1;
+}
+
+/* The hit area sits on Ether's resting place, so the rest of the stage still scrolls on touch. */
+.mh-ether__button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.mh-ether__button:active {
+  cursor: grabbing;
+}
+
+.mh-hint {
+  padding-bottom: 16px;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+/* ---- tools ---- */
+
+.mh .mh-net {
+  --d: 80px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 900px);
+  margin-top: clamp(16px, 7vh, 80px);
+}
+
+.mh-net {
+  --travel: 0.7s;
+}
+
+.mh-net::before {
+  content: '';
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: calc(var(--d) * 0.425);
+  height: calc(var(--d) * 0.15);
+  background: var(--tnode, #123214);
+}
+
+.mh-net button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font:
+    600 15px 'Plus Jakarta Sans',
+    sans-serif;
+}
+
+.mh-net svg {
+  width: calc(var(--d) * 1.4);
+  height: var(--d);
+  overflow: visible;
+  fill: var(--tnode, #123214);
+}
+
+.mh-net button span {
+  opacity: 0.6;
+  transition:
+    opacity 0.3s,
+    scale 0.5s var(--snap);
+}
+
+.mh-net button[aria-selected='true'] span {
+  opacity: 1;
+  scale: 1.2;
+}
+
+/* The ring that travels from node to node, inside the rail. */
+.mh-net__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 25%;
+  height: var(--d);
+  pointer-events: none;
+  translate: calc(var(--i) * 100%) 0;
+  /* No overshoot: the ring must stop on its node. */
+  transition: translate var(--travel) cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.mh-net__marker > * {
+  grid-area: 1 / 1;
+}
+
+/* The rail swelling around the ring while it passes; hidden at rest. */
+.mh-net__marker svg {
+  opacity: 0;
+  animation: mh-swell var(--travel) ease-in-out;
+}
+
+@keyframes mh-swell {
+  10%,
+  90% {
+    opacity: 1;
+  }
+
+  30%,
+  70% {
+    scale: 0.6;
+  }
+}
+
+@keyframes mh-shrink {
+  30%,
+  70% {
+    scale: 0.6;
+  }
+}
+
+.mh-net__marker b {
+  animation: mh-shrink var(--travel) ease-in-out;
+  width: calc(var(--d) * 0.64);
+  height: calc(var(--d) * 0.64);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    var(--tnode, #123214) 40%,
+    var(--base) 44% 98%,
+    transparent
+  );
+}
+
+.mh-tool {
+  margin-top: clamp(20px, 5vh, 56px);
+  padding-inline: 8px;
+}
+
+.mh .mh-tool h4 {
+  margin-bottom: 8px;
+  font-size: clamp(22px, 2.4vw, 34px);
+}
+
+.mh .mh-tool p {
+  max-width: 46ch;
+  margin: 0 auto 12px;
+  font-size: clamp(15px, 1.3vw, 19px);
+  text-wrap: balance;
+}
+
+:is(.mh-tool, .mh-about__body) [role='tabpanel']:not([hidden]) {
+  animation: mh-appear 0.45s var(--snap);
+}
+
+@keyframes mh-appear {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+/* ---- about tabs ---- */
+
+.mh .mh-slide--about h3 {
+  max-height: calc(90px * (1 - var(--foot, 0)));
+  opacity: calc(1 - var(--foot, 0));
+}
+
+.mh .mh-about {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 560px);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+  margin-top: calc(clamp(16px, 6vh, 64px) * (1 - var(--foot, 0)));
+  text-align: left;
+}
+
+.mh-about__menu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mh-about__menu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w, 0px);
+  height: var(--h, 0px);
+  border-radius: 999px;
+  background: var(--fg);
+  translate: var(--x, 0) var(--y, 0);
+  transition:
+    translate 0.5s var(--snap),
+    width 0.5s var(--snap);
+}
+
+.mh-about__menu button {
+  position: relative;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.25s;
+  font:
+    600 16px 'Plus Jakarta Sans',
+    sans-serif;
+}
+
+.mh-about__menu button[aria-selected='true'] {
+  color: var(--base);
+}
+
+.mh-about__menu:not([data-highlight]) button[aria-selected='true'] {
+  background: var(--fg);
+}
+
+.mh .mh-about__body h4 {
+  margin-bottom: 8px;
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.2;
+}
+
+.mh .mh-about__body p {
+  margin-bottom: 20px;
+  text-wrap: pretty;
+}
+
+/* ---- seams: the soft edge of a section while it opens ---- */
+
+.mh-seam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.mh-seam--wave {
+  opacity: 0.65;
+  backdrop-filter: blur(14px);
+  background: linear-gradient(
+    100deg,
+    var(--old),
+    var(--new),
+    var(--old),
+    var(--new)
+  );
+}
+
+.mh-seam--soft {
+  backdrop-filter: blur(22px) saturate(1.5);
+}
+
+.mh-fx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.mh-seam--tint {
+  mix-blend-mode: screen;
+  background: conic-gradient(
+    from 40deg,
+    var(--new),
+    var(--old),
+    var(--new),
+    var(--old),
+    var(--new)
+  );
+}
+
+/* ---- footer ---- */
+
+.mh .mh-footer {
+  position: fixed;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  visibility: hidden;
+  padding: 22px clamp(16px, 11vw, 220px) 8px;
+  background: var(--node);
+  color: var(--on-node);
+}
+
+/* Inverted corners that join the footer to the panel, fading out like the panel fades in. */
+.mh-footer::before,
+.mh-footer::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: var(--r, 0px);
+  height: var(--r, 0px);
+  opacity: var(--foot, 0);
+  mask-image: linear-gradient(
+    to top,
+    #000,
+    rgb(0 0 0 / 0.78) calc(var(--fade, 0px) * 0.22),
+    rgb(0 0 0 / 0.42) calc(var(--fade, 0px) * 0.48),
+    rgb(0 0 0 / 0.12) calc(var(--fade, 0px) * 0.74),
+    transparent var(--fade, 0px)
+  );
+}
+
+.mh-footer::before {
+  left: calc(var(--px) - var(--r));
+  background: radial-gradient(
+    circle at 0 0,
+    transparent calc(var(--r) - 0.5px),
+    var(--node) var(--r)
+  );
+}
+
+.mh-footer::after {
+  right: calc(var(--px) - var(--r));
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent calc(var(--r) - 0.5px),
+    var(--node) var(--r)
+  );
+}
+
+.mh-footer__links {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mh-footer__links > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mh .mh-footer h2 {
+  margin-bottom: 6px;
+  color: inherit;
+  font:
+    700 13px/1.4 'Plus Jakarta Sans',
+    sans-serif;
+  opacity: 0.65;
+}
+
+.mh-footer__links span {
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.mh-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mh-footer a:hover {
+  text-decoration: underline;
+}
+
+.mh .mh-footer__water p {
+  margin-top: 8px;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  font: 700 clamp(56px, 8vw, 140px) / 1.05 var(--display);
+  font-stretch: 125%;
+}
+
+.mh-footer__water span {
+  transition: font-weight 0.25s ease;
+}
+
+/* ---- phone ---- */
+
+@media (max-width: 700px) {
+  .mh .mh-shot {
+    width: min(100%, 320px);
+  }
+
+  .mh .mh-net {
+    --d: 48px;
+    width: 100%;
+  }
+
+  .mh .mh-about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+
+  .mh-about__menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .mh-about__menu button {
+    padding: 8px 11px;
+    font-size: 14px;
+  }
+
+  .mh-footer__links {
+    grid-template-columns: repeat(3, minmax(0, auto));
+    gap: 10px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.mh-slogan, .mh-tagline, .mh-footer__water, .mh-net button) span,
+  .mh-net__marker,
+  .mh-about__menu::before {
+    transition: none;
+  }
+
+  .mh-net__marker > * {
+    animation: none;
+  }
+
+  :is(.mh-tool, .mh-about__body) [role='tabpanel'] {
+    animation: none !important;
+  }
+
+  .mh-slide::before {
+    animation: none;
+  }
+}

@@ -6,7 +6,16 @@ import { Link } from '../../router/Link'
 import { Logo } from '../Logo'
 import { HiveStrip } from '../hive/HiveStrip'
 import { DIVIDER } from '../hive/lattices'
-import { PrimaryArrow } from './Hero'
+
+/** "Open JobIt": the page's main action, drawn as the primary button with the kit's arrow. */
+function PrimaryArrow() {
+  return (
+    <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+      <path className="m-arrow__stem" d="M1 6h8" />
+      <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+    </svg>
+  )
+}
 
 /**
  * The close and the footer in one section (footer.closing): row 1 the closing call with the

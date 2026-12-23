@@ -81,8 +81,13 @@ Sitemap: ${site.url}/sitemap.xml
 }
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(async ({ command, isPreview }) => ({
   plugins: [
+    // Dev only, and imported here: the package ships TypeScript, which Node cannot load, and the
+    // build runs on Node. Hence `bunx --bun vite` in the dev script.
+    command === 'serve' &&
+      !isPreview &&
+      (await import('@wefaber/annotate')).annotate(),
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
@@ -91,4 +96,4 @@ export default defineConfig({
   build: {
     target: 'es2022',
   },
-})
+}))
