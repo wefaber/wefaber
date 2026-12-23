@@ -3,12 +3,6 @@
   "plugins": ["react", "typescript", "oxc"],
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": [
-      "warn",
-      {
-        "allowConstantExport": true
-      }
-    ]
-  },
-  "ignorePatterns": ["public/assets/**", "dist/**", ".taste-skill/**"]
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
 }

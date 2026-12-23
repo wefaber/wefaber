@@ -1,4 +1,5 @@
-import { useEffect, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { useLanguage } from './i18n/language-context'
 import { useRouter } from './router/router-context'
 import type { Route } from './router/routes'
 import { SEO } from './components/SEO'
@@ -9,8 +10,10 @@ import { ValuesPage } from './pages/ValuesPage'
 import { TechPage } from './pages/TechPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
-function renderPage(route: Exclude<Route, '/'> | null): ReactNode {
+function renderPage(route: Route | null): ReactNode {
   switch (route) {
+    case '/':
+      return <HomePage />
     case '/values':
       return <ValuesPage />
     case '/tech':
@@ -20,52 +23,25 @@ function renderPage(route: Exclude<Route, '/'> | null): ReactNode {
   }
 }
 
-/**
- * The page behaviour kit (public/assets, taste-skill): system.js wires the phone menu, the
- * moments and the ready flag; motion.js runs the hero entrance and the hover layer. Injected as
- * plain module scripts once the shell is in the document, so no bundler touches the kit files.
- */
-let kitLoaded = false
-
-function injectModule(src: string) {
-  const script = document.createElement('script')
-  script.type = 'module'
-  script.src = src
-  script.dataset.kit = 'true'
-  document.body.appendChild(script)
-}
-
-function loadKit() {
-  if (kitLoaded) return
-  kitLoaded = true
-  injectModule('/assets/system.js')
-  injectModule('/assets/motion/motion.js')
-}
-
 export default function App() {
+  const { t } = useLanguage()
   const { route } = useRouter()
-
-  // The home is its own shell; the kit only drives the inner pages.
-  const home = route === '/'
-  useEffect(() => {
-    if (!home) loadKit()
-  }, [home])
-
-  if (home)
-    return (
-      <>
-        <SEO />
-        <HomePage />
-      </>
-    )
 
   return (
     <>
       <SEO />
+
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-site focus:bg-ink focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-cream"
+      >
+        {t.nav.skipToContent}
+      </a>
+
       <Nav />
 
       {/* tabIndex -1: the router moves focus here on every page change. */}
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         {renderPage(route)}
       </main>
 

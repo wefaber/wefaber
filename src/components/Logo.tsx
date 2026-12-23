@@ -1,22 +1,25 @@
 import { site } from '../config/site'
-import { MONOGRAM_SRC } from './hive/monogram'
 
 /**
- * Brand lockup: the orb monogram from the Hive lab beside the name in the display face. The
- * image carries an empty alt because the wordmark beside it already names the link. Giving both
+ * Brand mark paired with the name in the display face. The image carries an
+ * empty alt because the wordmark beside it already names the link; giving both
  * the same text would announce "WeFaber" twice.
  */
 export function Logo({ className = '' }: { className?: string }) {
   return (
-    <span className={`logo-lockup ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <img
-        src={MONOGRAM_SRC}
+        src={site.logoImage}
         alt=""
         width={site.logoImageSize}
         height={site.logoImageSize}
         decoding="async"
+        className="shrink-0 rounded-site"
+        style={{ width: site.logoImageSize, height: site.logoImageSize }}
       />
-      <span className="logo-lockup__name">{site.name}</span>
+      <span className="font-display text-[0.95rem] font-[900] tracking-[-0.01em] uppercase">
+        {site.name}
+      </span>
     </span>
   )
 }
