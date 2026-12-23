@@ -1,138 +1,83 @@
 import { Braces, BriefcaseBusiness } from 'lucide-react'
 import { useLanguage } from '../../i18n/language-context'
-import { products } from '../../content/products'
 import { site } from '../../config/site'
 import { Link } from '../../router/Link'
 import { Logo } from '../Logo'
-import { HiveStrip } from '../hive/HiveStrip'
-import { DIVIDER } from '../hive/lattices'
 
-/** "Open JobIt": the page's main action, drawn as the primary button with the kit's arrow. */
-function PrimaryArrow() {
-  return (
-    <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-      <path className="m-arrow__stem" d="M1 6h8" />
-      <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-    </svg>
-  )
-}
-
-/**
- * The close and the footer in one section (footer.closing): row 1 the closing call with the
- * main action across the wrap, row 2 the site map, the Hive strip and the legal row.
- */
 export function Footer() {
   const { t } = useLanguage()
   const year = new Date().getFullYear()
-  const jobit = products.find((p) => p.slug === 'jobit')
 
   return (
-    <footer className="footer closing" id="contact" aria-labelledby="close-h">
-      <div className="wrap">
-        <div className="closing__cta close--type">
-          <div className="section-head">
-            <h2 id="close-h">{t.contact.heading}</h2>
-            <p>{t.contact.body}</p>
-          </div>
-          {jobit && (
+    <footer className="mx-auto max-w-6xl px-5 pb-12 sm:px-6">
+      <div className="flex flex-col gap-10 border-t border-ink/10 pt-10 md:flex-row md:items-start md:justify-between">
+        <div>
+          <Link
+            to="/"
+            className="rounded-site transition-opacity hover:opacity-70"
+          >
+            <Logo />
+          </Link>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-500">
+            {t.footer.tagline}
+          </p>
+
+          <div className="mt-6 flex items-center gap-2">
             <a
-              className="btn btn--primary btn--xl btn--wide"
-              href={jobit.url}
+              href={site.social.github}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${site.name} on GitHub`}
+              className="rounded-site border border-ink/10 p-2.5 text-ink-700 transition-colors hover:border-ink/30 hover:text-ink"
             >
-              {t.hero.ctaPrimary}
-              <PrimaryArrow />
+              <Braces size={17} strokeWidth={1.9} aria-hidden="true" />
             </a>
-          )}
+            <a
+              href={site.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${site.name} on LinkedIn`}
+              className="rounded-site border border-ink/10 p-2.5 text-ink-700 transition-colors hover:border-ink/30 hover:text-ink"
+            >
+              <BriefcaseBusiness
+                size={17}
+                strokeWidth={1.9}
+                aria-hidden="true"
+              />
+            </a>
+          </div>
         </div>
 
-        <div className="closing__links">
-          <div className="grid">
-            <div className="span-4 stack-4">
-              <Link to="/" className="nav__logo">
-                <Logo />
-              </Link>
-              <p className="footer__lede">{t.footer.tagline}</p>
-            </div>
-            {t.footer.groups.map((group) => (
-              <div className="span-2 footer__col" key={group.label}>
-                <h3>{group.label}</h3>
-                <ul>
-                  {group.links.map((link) => (
-                    <li key={link.href}>
-                      <Link to={link.href}>{link.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <div className="span-4 footer__col footer__contact">
-              <h3>{t.contact.emailLabel}</h3>
-              <ul>
-                <li>
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
-                </li>
-                <li>
-                  <a
-                    href={site.social.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={site.social.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    LinkedIn
-                  </a>
-                </li>
+        {/* Grouped route links. The header hides its links on mobile, so this is the full map there. */}
+        <nav
+          aria-label={t.footer.sitemapLabel}
+          className="grid grid-cols-2 gap-8 sm:flex sm:gap-16"
+        >
+          {t.footer.groups.map((group) => (
+            <div key={group.label}>
+              <h2 className="label-mono text-ink-400">{group.label}</h2>
+              <ul className="mt-3 flex flex-col gap-2.5">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="rounded-site text-sm text-ink-700 transition-colors hover:text-ink"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
-          </div>
+          ))}
+        </nav>
+      </div>
 
-          <div className="footer-strip">
-            <HiveStrip
-              lattice={DIVIDER}
-              anim="row"
-              seed={23}
-              pauseLabel={t.hive.pause}
-              playLabel={t.hive.play}
-            />
-          </div>
-
-          <div className="footer__legal">
-            <span>
-              © {year} {site.legalName}. {t.footer.rights}
-            </span>
-            <div className="socials">
-              <a
-                href={site.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${site.name} on GitHub`}
-              >
-                <Braces size={16} strokeWidth={1.9} aria-hidden="true" />
-              </a>
-              <a
-                href={site.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${site.name} on LinkedIn`}
-              >
-                <BriefcaseBusiness
-                  size={16}
-                  strokeWidth={1.9}
-                  aria-hidden="true"
-                />
-              </a>
-            </div>
-          </div>
-        </div>
+      <div className="mt-10 flex flex-col gap-2 border-t border-ink/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="label-mono text-ink-400">
+          © {year} {site.legalName}. {t.footer.rights}
+        </p>
+        <p className="label-mono text-ink-400">{t.footer.formerly}</p>
       </div>
     </footer>
   )

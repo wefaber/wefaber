@@ -53,15 +53,6 @@ export function RouterProvider({
     const next = splitHref(href)
     const changedPage = window.location.pathname !== next.pathname
 
-    // The home and the inner pages are different shells with different scripts: load anew.
-    if (
-      changedPage &&
-      [window.location.pathname, next.pathname].includes('/')
-    ) {
-      window.location.assign(href)
-      return
-    }
-
     window.history.pushState(null, '', href)
     setLocation(next)
 

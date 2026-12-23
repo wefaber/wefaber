@@ -6,10 +6,5 @@
   "tabWidth": 2,
   "trailingComma": "all",
   "sortPackageJson": false,
-  "ignorePatterns": [
-    ".claude/**",
-    "dist/**",
-    "public/assets/**",
-    ".taste-skill/**"
-  ]
+  "ignorePatterns": [".claude/**", "dist/**"]
 }
