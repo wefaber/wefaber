@@ -15,7 +15,8 @@ const SECTIONS = [
   ['#ether', 'Ether'],
 ] as const
 
-const ABOUT = ['#about', '#values', '#name', '#investors', '#contact'] as const
+/** Home screens. Investors and contact have their own pages, linked below. */
+const ABOUT = ['#about', '#values', '#name'] as const
 
 /** Variable weight by distance to the pointer, letter by letter. */
 function useLetterWeight() {
@@ -43,12 +44,11 @@ export function HomeFooter({ onGo }: { onGo?: (screen: number) => void }) {
   const { water, onPointerMove, onPointerLeave } = useLetterWeight()
 
   const jump = (hash: string) => (e: MouseEvent) => {
-    if (!onGo) return
     e.preventDefault()
-    onGo(hashScreen(hash)!)
+    onGo!(hashScreen(hash)!)
   }
   const link = (hash: string, label: string) => (
-    <a key={hash} href={onGo ? hash : `/${hash}`} onClick={jump(hash)}>
+    <a key={hash} href={onGo ? hash : `/${hash}`} onClick={onGo && jump(hash)}>
       {label}
     </a>
   )
@@ -70,6 +70,9 @@ export function HomeFooter({ onGo }: { onGo?: (screen: number) => void }) {
         <div>
           <h2>{t.home.footerGroups[1]}</h2>
           {ABOUT.map((hash, i) => link(hash, t.home.tabs[i]!))}
+          <a href="/investors/">{t.pages['/investors'].eyebrow}</a>
+          <a href="/contacto/">{t.pages['/contacto'].eyebrow}</a>
+          <a href="/press/">{t.pages['/press'].eyebrow}</a>
         </div>
         <div>
           <h2>{t.home.footerGroups[2]}</h2>
@@ -89,6 +92,8 @@ export function HomeFooter({ onGo }: { onGo?: (screen: number) => void }) {
             LinkedIn
           </a>
           <a href="/tech/">{t.home.tech}</a>
+          <a href="/design/">{t.pages['/design'].eyebrow}</a>
+          <a href="/changelog/">{t.pages['/changelog'].eyebrow}</a>
           <span>
             © {new Date().getFullYear()} {site.legalName}
           </span>

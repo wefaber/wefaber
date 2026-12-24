@@ -1,8 +1,9 @@
 /** Section 6: the studio, one tab at a time. The scroll position walks through the tabs. */
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { site } from '../../config/site'
 import { products } from '../../content/products'
 import { useLanguage } from '../../i18n/language-context'
+import { useHighlight } from './highlight'
 
 const KEYS = ['mission', 'values', 'name', 'investors', 'contact'] as const
 
@@ -79,27 +80,6 @@ function usePanels(): readonly ReactNode[] {
       </p>
     </>,
   ]
-}
-
-/** Puts the menu's highlight under the selected tab, so it slides there. */
-function useHighlight(tab: number, lang: string) {
-  const menu = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    const el = menu.current!
-    const place = () => {
-      const button = el.children[tab] as HTMLElement
-      el.style.setProperty('--x', `${button.offsetLeft}px`)
-      el.style.setProperty('--y', `${button.offsetTop}px`)
-      el.style.setProperty('--w', `${button.offsetWidth}px`)
-      el.style.setProperty('--h', `${button.offsetHeight}px`)
-      el.dataset.highlight = ''
-    }
-    place()
-    const sizes = new ResizeObserver(place)
-    sizes.observe(el)
-    return () => sizes.disconnect()
-  }, [tab, lang])
-  return menu
 }
 
 export function AboutSlide({

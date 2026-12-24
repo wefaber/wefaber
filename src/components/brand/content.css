@@ -1,0 +1,261 @@
+/* What goes inside the brand pages' panel. */
+
+.brand-section,
+.brand-themes > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 20px;
+}
+
+.brand-section {
+  scroll-margin-top: 24px;
+}
+
+.brand-section[hidden] {
+  display: none;
+}
+
+.brand-section + .brand-section:not([hidden]) {
+  margin-top: 64px;
+}
+
+.mh .brand-section > h2 {
+  font-size: var(--mh-t-head);
+}
+
+.mh .brand-themes h3,
+.mh .brand-card h2 {
+  font-size: var(--mh-t-sub);
+}
+
+.mh .brand-section > p,
+.mh .brand-lead {
+  max-width: 62ch;
+  font-size: var(--mh-t-body);
+}
+
+.mh-page .brand-panel :is(p, li, dd) a:not([class]) {
+  color: inherit;
+}
+
+.mh .brand-section > .brand-word {
+  font: 700 var(--mh-t-title) / 1.05 var(--display);
+  font-stretch: 125%;
+  text-transform: uppercase;
+}
+
+.brand-word em {
+  font-style: normal;
+  color: color-mix(in srgb, #98cd00 55%, currentColor);
+}
+
+.brand-center {
+  text-align: center;
+}
+
+.brand-address {
+  margin-bottom: 24px;
+}
+
+.brand-rows,
+.brand-facts {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+.brand-rows > li,
+.brand-facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px 20px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.mh-page .mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: var(--mh-t-small);
+  overflow-wrap: anywhere;
+}
+
+.brand-panel > .brand-rows > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.mh .brand-rows h2 {
+  font-size: var(--mh-t-sub);
+}
+
+.mh .brand-rows h3 {
+  font-size: var(--mh-t-body);
+}
+
+.brand-facts dd {
+  overflow-wrap: anywhere;
+}
+
+.brand-grid,
+.brand-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.brand-files {
+  grid-template-columns: repeat(auto-fill, minmax(min(45%, 200px), 1fr));
+}
+
+.brand-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--mh-r-card);
+}
+
+.mh .brand-card img {
+  width: auto;
+  max-width: 100%;
+  max-height: 128px;
+}
+
+.mh .brand-btn {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--mh-r-pill);
+  background: var(--node);
+  color: var(--on-node);
+  cursor: pointer;
+  text-decoration: none;
+  font:
+    600 16px 'Plus Jakarta Sans',
+    sans-serif;
+}
+
+.mh .brand-btn--line {
+  border-color: currentColor;
+  background: none;
+  color: inherit;
+}
+
+.mh .brand-btn--round {
+  border-radius: var(--mh-r-pill);
+}
+
+.brand-radius {
+  width: 96px;
+  height: 96px;
+  background: var(--node);
+}
+
+.brand-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 32px;
+}
+
+.brand-swatches {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.brand-swatches li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-swatches i {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--mh-r-pill);
+}
+
+.brand-table {
+  overflow-x: auto;
+}
+
+.brand-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-table :is(th, td, caption) {
+  padding: 12px 12px 12px 0;
+  text-align: left;
+}
+
+.brand-table :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+
+.brand-table th.mono {
+  white-space: nowrap;
+}
+
+.brand-sample {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.brand-specimen {
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.brand-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- phone ---- */
+
+@media (max-width: 700px) {
+  .brand-rows > li,
+  .brand-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brand-table :is(th, td) {
+    display: block;
+    border: 0;
+    padding-block: 4px;
+  }
+
+  .brand-table tr {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding-block: 12px;
+  }
+
+  .brand-table thead {
+    display: none;
+  }
+
+  .brand-table td[data-theme-name]::before {
+    content: attr(data-theme-name) ': ';
+  }
+}

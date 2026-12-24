@@ -12,7 +12,7 @@ import {
   toolScreen,
   TRACK,
 } from '../components/home/screens'
-import { useTheme } from '../components/theme'
+import { useTheme } from '../components/home/theme'
 import { products } from '../content/products'
 import { site } from '../config/site'
 import { useLanguage } from '../i18n/language-context'
