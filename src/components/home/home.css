@@ -820,7 +820,7 @@
   overflow: hidden;
   text-align: center;
   white-space: nowrap;
-  font: 700 clamp(56px, 8vw, 140px) / 1.05 var(--display);
+  font: 700 clamp(min(56px, 13.5vw), 8vw, 140px) / 1.05 var(--display);
   font-stretch: 125%;
 }
 
