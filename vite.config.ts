@@ -5,6 +5,7 @@ import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 import { site, absoluteUrl } from './src/config/site.ts'
 import { copy } from './src/content/copy.ts'
+import { readTokens } from './scripts/read-tokens.ts'
 
 const en = copy.en
 
@@ -13,6 +14,7 @@ const tokens: Record<string, string> = {
   SITE_URL: site.url,
   SITE_NAME: site.name,
   SITE_EMAIL: site.email,
+  THEME_COLOR: site.themeColor,
   META_TITLE: en.meta.title,
   META_DESCRIPTION: en.meta.description,
   OG_LOCALE: en.meta.ogLocale,
@@ -79,15 +81,33 @@ Sitemap: ${site.url}/sitemap.xml
   }
 }
 
+/** `virtual:tokens`: the CSS tokens /design prints. A CSS edit needs a dev restart. */
+function cssTokens(): Plugin {
+  return {
+    name: 'wefaber-tokens',
+    resolveId: (id) => (id === 'virtual:tokens' ? '\0virtual:tokens' : null),
+    load: (id) =>
+      id === '\0virtual:tokens'
+        ? `export default ${JSON.stringify(readTokens())}`
+        : null,
+  }
+}
+
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(async ({ command, isPreview }) => ({
   plugins: [
+    // Dev only, and imported here: the package ships TypeScript, which Node cannot load, and the
+    // build runs on Node. Hence `bunx --bun vite` in the dev script.
+    command === 'serve' &&
+      !isPreview &&
+      (await import('@wefaber/annotate')).annotate(),
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
     seoHtml(),
+    cssTokens(),
   ],
   build: {
     target: 'es2022',
   },
-})
+}))

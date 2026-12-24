@@ -42,6 +42,10 @@ corporate site lives on at https://itica.eternum.lat (legacy, Spanish only).
 - Home, the studio and its products: https://wefaber.net/
 - Values, mission and the story behind the name: https://wefaber.net/values
 - Technology preferences, with the reason for each and what we avoid: https://wefaber.net/tech
+- Design: colour tokens, type, motion and brand files: https://wefaber.net/design/
+- Press: facts and brand files: https://wefaber.net/press/
+- Investors: what is built today: https://wefaber.net/investors/
+- Contact: https://wefaber.net/contacto/
 
 ## Founder
 

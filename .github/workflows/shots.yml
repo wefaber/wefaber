@@ -1,0 +1,42 @@
+name: Product screenshots
+
+# A product's deploy can ask for this with a `product-deployed` dispatch; the daily run covers the rest.
+on:
+  repository_dispatch:
+    types: [product-deployed]
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: product-shots
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun scripts/capture-shots.ts
+      - name: Open a pull request when a screenshot changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- public/home && exit 0
+          branch=chore/product-shots
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C "$branch"
+          git commit -m 'chore(home): refresh product screenshots' -- public/home
+          git push --force origin "$branch"
+          if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" = 0 ]; then
+            gh pr create --head "$branch" --base main --title 'chore(home): refresh product screenshots' \
+              --body 'New captures of the live product sites. Look at the image diff before merging.'
+          fi

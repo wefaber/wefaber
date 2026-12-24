@@ -1,14 +1,14 @@
 {
   "name": "wefaber",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.5.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build && bun scripts/prerender.ts",
+    "dev": "bunx --bun vite",
+    "build": "tsc -b && bun --bun vite build && bun scripts/prerender.ts",
     "typecheck": "bun check --no-script",
     "lint": "oxlint",
-    "preview": "vite preview",
+    "preview": "bun --bun vite preview",
     "assets": "bun run scripts/generate-assets.ts",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
@@ -16,7 +16,10 @@
     "check": "bun run typecheck && bun run lint && bun run format:check && bun run test"
   },
   "dependencies": {
+    "@fontsource-variable/special-gothic": "^5.3.1",
     "@tailwindcss/vite": "^4.3.3",
+    "@wefaber/orb": "^0.9.4",
+    "animejs": "^4.5.0",
     "autoprefixer": "^10.5.4",
     "lucide-react": "^1.28.0",
     "motion": "^12.43.0",
@@ -35,6 +38,7 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.4",
+    "@wefaber/annotate": "^0.5.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.75.0",
