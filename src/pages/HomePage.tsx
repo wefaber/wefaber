@@ -11,22 +11,11 @@ import {
   toolScreen,
   TRACK,
 } from '../components/home/screens'
+import { useTheme } from '../components/home/theme'
 import { products } from '../content/products'
 import { site } from '../config/site'
 import { useLanguage } from '../i18n/language-context'
 import '../components/home/home.css'
-
-const THEME_KEY = 'wefaber:theme'
-type Theme = 'light' | 'dark'
-
-function initialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light'
-  const stored = window.localStorage.getItem(THEME_KEY)
-  if (stored === 'light' || stored === 'dark') return stored
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light'
-}
 
 const nameOf = (slug: string) => products.find((p) => p.slug === slug)!.name
 
@@ -38,7 +27,7 @@ export function HomePage() {
   const { t, lang, toggle } = useLanguage()
   const rootRef = useRef<HTMLDivElement>(null)
   const morph = useRef<Morph>(null)
-  const [theme, setTheme] = useState<Theme>(initialTheme)
+  const [theme, changeTheme] = useTheme()
   const [section, setSection] = useState(0)
   const [tab, setTab] = useState(0)
   const [tool, setTool] = useState(0)
@@ -59,12 +48,6 @@ export function HomePage() {
   useEffect(() => {
     morph.current?.repaint()
   }, [theme, lang])
-
-  function changeTheme() {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    window.localStorage.setItem(THEME_KEY, next)
-    setTheme(next)
-  }
 
   function selectTab(index: number) {
     setTab(index)

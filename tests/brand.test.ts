@@ -12,22 +12,19 @@ describe('contrast', () => {
 describe('tokens /design reads from the CSS', () => {
   const tokens = readTokens()
 
-  test('both palettes and both home themes are complete', () => {
-    for (const [themes, names] of [
-      [
-        tokens.palette,
-        ['bg', 'surface', 'ink', 'muted', 'accent', 'accent-ink', 'action'],
-      ],
-      [tokens.home, ['bg', 'text', 'muted', 'node', 'on-node']],
-    ] as const)
-      for (const theme of [themes.light, themes.dark])
-        for (const name of names) expect(theme[name]).toMatch(/^#[0-9a-f]{6}$/)
+  test('both themes and every product panel are complete', () => {
+    for (const theme of [tokens.home.light, tokens.home.dark])
+      for (const name of ['bg', 'text', 'muted', 'node', 'on-node'])
+        expect(theme[name]).toMatch(/^#[0-9a-f]{6}$/)
+    for (const panel of Object.values(tokens.panels))
+      for (const name of ['base', 'fg'])
+        expect(panel[name]).toMatch(/^#[0-9a-f]{6}$/)
   })
 
   test('type, radii and motion are found', () => {
-    for (const name of ['t-h1', 't-body', 't-label', 'r-sm', 'r-btn', 'ease'])
-      expect(tokens.kit[name]).toBeTruthy()
-    for (const name of ['m-press', 'm-in', 'm-image'])
-      expect(tokens.motion[name]).toEndWith('ms')
+    for (const name of ['t-title', 't-small', 'r-card', 'r-pill', 'snap'])
+      expect(tokens.ui[name]).toBeTruthy()
+    for (const name of ['m-weight', 'm-appear', 'm-menu', 'm-travel'])
+      expect(tokens.ui[name]).toEndWith('s')
   })
 })

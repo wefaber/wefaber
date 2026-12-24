@@ -17,7 +17,7 @@ export function BrandFiles() {
       <p>{t.brand.nameRule}</p>
       <ul className="brand-grid brand-files">
         {FILES.map(([file, width, height]) => (
-          <li className="card" key={file}>
+          <li className="brand-card" key={file}>
             <img
               src={file}
               alt=""
@@ -28,7 +28,7 @@ export function BrandFiles() {
             <span className="mono">
               {file.slice(1)} · {width}×{height}
             </span>
-            <a className="btn btn--secondary btn--sm" href={file} download>
+            <a className="brand-btn brand-btn--line" href={file} download>
               {t.brand.download}
               <span className="brand-sr"> {file.slice(1)}</span>
             </a>

@@ -6,13 +6,11 @@ export interface Themes {
   readonly dark: TokenSet
 }
 
+/** All of them come from src/components/home/home.css. */
 export interface Tokens {
-  /** index.html: --p-* and --p-inv-*, used by the inner pages. */
-  readonly palette: Themes
-  /** src/components/home/home.css: the home page's two themes. */
   readonly home: Themes
-  /** public/assets/system.css */
-  readonly kit: TokenSet
-  /** public/assets/motion/motion.css */
-  readonly motion: TokenSet
+  /** Each product's own section, by slug: `base` behind `fg`. */
+  readonly panels: Readonly<Record<string, TokenSet>>
+  /** Type (`t-`), radii (`r-`), durations (`m-`) and the easing. */
+  readonly ui: TokenSet
 }

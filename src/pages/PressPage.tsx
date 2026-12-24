@@ -1,5 +1,4 @@
 import { BrandFiles } from '../components/brand/BrandFiles'
-import { BrandHero } from '../components/brand/BrandHero'
 import { Sections } from '../components/brand/Sections'
 import { products } from '../content/products'
 import { site } from '../config/site'
@@ -31,49 +30,46 @@ export function PressPage() {
   ]
 
   return (
-    <>
-      <BrandHero route="/press" />
-      <Sections
-        label={t.pages['/press'].eyebrow}
-        items={[
-          {
-            id: 'about',
-            title: p.about,
-            body: (
-              <>
-                <p className="t-lead">{p.oneLine}</p>
-                <p>{p.paragraph}</p>
-              </>
-            ),
-          },
-          {
-            id: 'facts',
-            title: p.factsTitle,
-            body: (
-              <dl className="brand-facts">
-                {facts.map(([name, value]) => (
-                  <div key={name}>
-                    <dt>{name}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            ),
-          },
-          { id: 'brand', title: b.files, body: <BrandFiles /> },
-          {
-            id: 'contact',
-            title: t.pages['/contacto'].eyebrow,
-            body: (
-              <p>
-                <a className="btn btn--primary" href={mailto(p.subject)}>
-                  {p.write}
-                </a>
-              </p>
-            ),
-          },
-        ]}
-      />
-    </>
+    <Sections
+      label={t.pages['/press'].eyebrow}
+      items={[
+        {
+          id: 'about',
+          title: p.about,
+          body: (
+            <>
+              <p className="brand-lead">{p.oneLine}</p>
+              <p>{p.paragraph}</p>
+            </>
+          ),
+        },
+        {
+          id: 'facts',
+          title: p.factsTitle,
+          body: (
+            <dl className="brand-facts">
+              {facts.map(([name, value]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          ),
+        },
+        { id: 'brand', title: b.files, body: <BrandFiles /> },
+        {
+          id: 'contact',
+          title: t.pages['/contacto'].eyebrow,
+          body: (
+            <p>
+              <a className="brand-btn" href={mailto(p.subject)}>
+                {p.write}
+              </a>
+            </p>
+          ),
+        },
+      ]}
+    />
   )
 }

@@ -20,6 +20,8 @@ function declarations(css: string, selector: string, prefix = '--') {
   )
 }
 
+const PANELS = ['jobit', 'learnit', 'mychecklist', 'ether']
+
 const only = (
   tokens: Record<string, string>,
   keep: (name: string, value: string) => boolean,
@@ -31,18 +33,19 @@ const only = (
 const isColour = (_: string, value: string) => value.startsWith('#')
 
 export function readTokens(): Tokens {
-  const page = declarations(read('index.html'), ':root {', '--p-')
   const home = read('src/components/home/home.css')
+  const light = declarations(home, '.mh {')
   return {
-    palette: {
-      light: only(page, (name) => !name.startsWith('inv-')),
-      dark: declarations(read('index.html'), ':root {', '--p-inv-'),
-    },
     home: {
-      light: only(declarations(home, '.mh {'), isColour),
+      light: only(light, isColour),
       dark: only(declarations(home, ".mh[data-theme='dark'] {"), isColour),
     },
-    kit: declarations(read('public/assets/system.css'), ':root {'),
-    motion: declarations(read('public/assets/motion/motion.css'), ':root {'),
+    panels: Object.fromEntries(
+      PANELS.map((slug) => [slug, declarations(home, `.mh-slide--${slug} {`)]),
+    ),
+    ui: {
+      ...declarations(home, '.mh {', '--mh-'),
+      snap: light.snap!,
+    },
   }
 }

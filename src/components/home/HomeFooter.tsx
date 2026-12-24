@@ -36,16 +36,17 @@ function useLetterWeight() {
   }
 }
 
-export function HomeFooter({ onGo }: { onGo: (screen: number) => void }) {
+/** Without `onGo` the footer is on another page: its links load the home at that screen. */
+export function HomeFooter({ onGo }: { onGo?: (screen: number) => void }) {
   const { t } = useLanguage()
   const { water, onPointerMove, onPointerLeave } = useLetterWeight()
 
   const jump = (hash: string) => (e: MouseEvent) => {
     e.preventDefault()
-    onGo(hashScreen(hash)!)
+    onGo!(hashScreen(hash)!)
   }
   const link = (hash: string, label: string) => (
-    <a key={hash} href={hash} onClick={jump(hash)}>
+    <a key={hash} href={onGo ? hash : `/${hash}`} onClick={onGo && jump(hash)}>
       {label}
     </a>
   )
@@ -57,7 +58,7 @@ export function HomeFooter({ onGo }: { onGo: (screen: number) => void }) {
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
-      <canvas className="mh-join" data-mh="join" aria-hidden="true" />
+      {onGo && <canvas className="mh-join" data-mh="join" aria-hidden="true" />}
       <nav className="mh-footer__links" aria-label={t.footer.sitemapLabel}>
         <div>
           <h2>{t.home.footerGroups[0]}</h2>

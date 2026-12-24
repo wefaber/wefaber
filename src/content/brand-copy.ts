@@ -10,11 +10,10 @@ export interface BrandCopy {
     readonly principles: string
     readonly color: string
     readonly colorIntro: string
+    readonly panels: string
     readonly light: string
     readonly dark: string
-    readonly homeColor: string
-    readonly pagesCaption: string
-    readonly homeCaption: string
+    readonly caption: string
     readonly pair: string
     readonly pass: string
     readonly fail: string
@@ -23,12 +22,12 @@ export interface BrandCopy {
     readonly buttons: string
     readonly primary: string
     readonly secondary: string
-    readonly small: string
+    readonly round: string
     readonly motion: string
     readonly motionIntro: string
     readonly value: string
     readonly use: string
-    /** One per DURATIONS entry in config/tokens.ts, then one for the easing. */
+    /** One per `--mh-m-*` duration in home.css, then one for the easing. */
     readonly motionUses: readonly string[]
   }
   readonly press: {
@@ -69,11 +68,10 @@ export const brandEn: BrandCopy = {
     color: 'Colour',
     colorIntro:
       'Normal text needs 4.5:1 to pass WCAG AA. Every ratio below is computed from the colours shown.',
+    panels: 'Product colour',
     light: 'Light',
     dark: 'Dark',
-    homeColor: 'Home colour',
-    pagesCaption: 'Contrast on the inner pages',
-    homeCaption: 'Contrast on the home page',
+    caption: 'Contrast in both themes',
     pair: 'Text / background',
     pass: 'AA',
     fail: 'below AA',
@@ -82,20 +80,18 @@ export const brandEn: BrandCopy = {
     buttons: 'Buttons',
     primary: 'Primary',
     secondary: 'Secondary',
-    small: 'Small',
+    round: 'Round control',
     motion: 'Motion',
     motionIntro:
-      'The durations and the easing of buttons, links, menus and photographs.',
+      'The durations and the easing of the home page and these pages.',
     value: 'Value',
     use: 'Used for',
     motionUses: [
-      'A press',
-      'Hover out',
-      'Hover in',
-      'A menu opening',
-      'An indicator moving between tabs',
-      'A photograph scaling',
-      'The easing of every interface transition',
+      'Letter weight under the pointer in the footer',
+      'A tab panel appearing',
+      'The menu highlight sliding to a section',
+      'The ring travelling between tools',
+      'The overshoot of the menu highlight and the panels',
     ],
   },
   press: {
@@ -156,11 +152,10 @@ export const brandEs: BrandCopy = {
     color: 'Color',
     colorIntro:
       'El texto normal necesita 4,5:1 para pasar WCAG AA. Cada número sale de los colores que se muestran.',
+    panels: 'Color de producto',
     light: 'Claro',
     dark: 'Oscuro',
-    homeColor: 'Color de inicio',
-    pagesCaption: 'Contraste en las páginas internas',
-    homeCaption: 'Contraste en la página de inicio',
+    caption: 'Contraste en los dos temas',
     pair: 'Texto / fondo',
     pass: 'AA',
     fail: 'no llega a AA',
@@ -169,20 +164,17 @@ export const brandEs: BrandCopy = {
     buttons: 'Botones',
     primary: 'Primario',
     secondary: 'Secundario',
-    small: 'Chico',
+    round: 'Control redondo',
     motion: 'Movimiento',
-    motionIntro:
-      'Las duraciones y la curva de botones, enlaces, menús y fotografías.',
+    motionIntro: 'Las duraciones y la curva del inicio y de estas páginas.',
     value: 'Valor',
     use: 'Se usa en',
     motionUses: [
-      'Al apretar',
-      'Al sacar el puntero',
-      'Al pasar el puntero',
-      'Al abrir un menú',
-      'Un indicador que viaja entre pestañas',
-      'Una fotografía que escala',
-      'La curva de todas las transiciones de la interfaz',
+      'El peso de las letras bajo el puntero en el footer',
+      'Un panel de pestaña que aparece',
+      'El resaltado del menú que se desliza a una sección',
+      'El anillo que viaja entre herramientas',
+      'El rebote del resaltado del menú y de los paneles',
     ],
   },
   press: {

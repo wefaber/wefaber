@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+import { useLanguage } from '../../i18n/language-context'
 import { useRouter } from '../../router/router-context'
+import { useHighlight } from '../home/highlight'
 
 export interface SectionItem {
   readonly id: string
@@ -8,8 +10,8 @@ export interface SectionItem {
 }
 
 /**
- * Left menu (tabs on a phone), one section at a time, chosen by the URL hash.
- * The prerender shows every section, so the page reads whole without JavaScript.
+ * The home's left menu (a row of pills on a phone), one section at a time, chosen by the URL
+ * hash. The prerender shows every section, so the page reads whole without JavaScript.
  */
 export function Sections({
   label,
@@ -19,37 +21,40 @@ export function Sections({
   items: readonly SectionItem[]
 }) {
   const { hash } = useRouter()
+  const { lang } = useLanguage()
   const all = typeof window === 'undefined'
-  const active = items.find((i) => `#${i.id}` === hash)?.id ?? items[0]?.id
+  const index = Math.max(
+    0,
+    items.findIndex((i) => `#${i.id}` === hash),
+  )
+  const menu = useHighlight(index, lang)
 
   return (
-    <section className="section page-auto brand-body" aria-label={label}>
-      <div className="wrap brand-sections">
-        <nav className="brand-menu" aria-label={label}>
-          {items.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              aria-current={item.id === active ? 'true' : undefined}
-            >
-              {item.title}
-            </a>
-          ))}
-        </nav>
-        <div>
-          {items.map((item) => (
-            <div
-              key={item.id}
-              id={item.id}
-              className="brand-section"
-              hidden={!all && item.id !== active}
-            >
-              <h2>{item.title}</h2>
-              {item.body}
-            </div>
-          ))}
-        </div>
+    <div className="mh-about brand-about">
+      <nav ref={menu} className="mh-about__menu" aria-label={label}>
+        {items.map((item, i) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            aria-current={i === index ? 'true' : undefined}
+          >
+            {item.title}
+          </a>
+        ))}
+      </nav>
+      <div className="mh-about__body">
+        {items.map((item, i) => (
+          <section
+            key={item.id}
+            id={item.id}
+            className="brand-section"
+            hidden={!all && i !== index}
+          >
+            <h2>{item.title}</h2>
+            {item.body}
+          </section>
+        ))}
       </div>
-    </section>
+    </div>
   )
 }

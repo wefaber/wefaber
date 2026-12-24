@@ -1,5 +1,6 @@
 import { contrastRatio } from '../../config/contrast'
-import type { Themes } from '../../config/token-types'
+import type { Themes, Tokens } from '../../config/token-types'
+import { products } from '../../content/products'
 import { useLanguage } from '../../i18n/language-context'
 
 export type Pair = readonly [text: string, background: string]
@@ -24,11 +25,10 @@ function Swatches({ theme, name }: { theme: Themes['light']; name: string }) {
   )
 }
 
-/** One theme pair: a sample, its ratio and whether normal text passes AA. */
-function Cell({ theme, pair }: { theme: Themes['light']; pair: Pair }) {
+/** The ratio of two colours and whether normal text passes AA. */
+function Ratio({ text, background }: { text: string; background: string }) {
   const { t, lang } = useLanguage()
-  const [text, background] = pair.map((name) => theme[name]!)
-  const ratio = contrastRatio(text!, background!)
+  const ratio = contrastRatio(text, background)
   const shown = ratio.toFixed(2)
 
   return (
@@ -46,29 +46,35 @@ function Cell({ theme, pair }: { theme: Themes['light']; pair: Pair }) {
 export function Colours({
   themes,
   pairs,
-  caption,
 }: {
   themes: Themes
   pairs: readonly Pair[]
-  caption: string
 }) {
   const { t } = useLanguage()
   const d = t.brand.design
+  const columns = [
+    [d.light, themes.light],
+    [d.dark, themes.dark],
+  ] as const
 
   return (
     <>
       <div className="brand-themes">
-        <Swatches theme={themes.light} name={d.light} />
-        <Swatches theme={themes.dark} name={d.dark} />
+        {columns.map(([name, theme]) => (
+          <Swatches key={name} theme={theme} name={name} />
+        ))}
       </div>
       <div className="brand-table">
         <table>
-          <caption>{caption}</caption>
+          <caption>{d.caption}</caption>
           <thead>
             <tr>
               <th scope="col">{d.pair}</th>
-              <th scope="col">{d.light}</th>
-              <th scope="col">{d.dark}</th>
+              {columns.map(([name]) => (
+                <th key={name} scope="col">
+                  {name}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
@@ -77,17 +83,38 @@ export function Colours({
                 <th scope="row" className="mono">
                   {pair.join(' / ')}
                 </th>
-                <td data-theme-name={d.light}>
-                  <Cell theme={themes.light} pair={pair} />
-                </td>
-                <td data-theme-name={d.dark}>
-                  <Cell theme={themes.dark} pair={pair} />
-                </td>
+                {columns.map(([name, theme]) => (
+                  <td key={name} data-theme-name={name}>
+                    <Ratio
+                      text={theme[pair[0]]!}
+                      background={theme[pair[1]]!}
+                    />
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
     </>
+  )
+}
+
+/** The colours each product's section has on the home. */
+export function PanelColours({ panels }: { panels: Tokens['panels'] }) {
+  return (
+    <ul className="brand-grid">
+      {Object.entries(panels).map(([slug, { base, fg }]) => (
+        <li className="brand-card" key={slug}>
+          <strong>{products.find((p) => p.slug === slug)!.name}</strong>
+          <span className="mono">
+            {base} / {fg}
+          </span>
+          <span>
+            <Ratio text={fg!} background={base!} />
+          </span>
+        </li>
+      ))}
+    </ul>
   )
 }
