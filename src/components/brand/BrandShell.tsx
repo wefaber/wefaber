@@ -1,11 +1,11 @@
 /**
- * The frame of the four brand pages, built from the home's: wordmark and pill controls, one
+ * The frame of the brand pages and the changelog, built from the home's: wordmark and pill controls, one
  * panel with the home's type and palette, and the home footer joined under it.
  */
 import type { ReactNode } from 'react'
 import { site } from '../../config/site'
 import { useLanguage } from '../../i18n/language-context'
-import { BRAND_ROUTES, type BrandRoute } from '../../router/routes'
+import { SHELL_ROUTES, type ShellRoute } from '../../router/routes'
 import { HomeFooter } from '../home/HomeFooter'
 import { useTheme } from '../home/theme'
 import '../home/home.css'
@@ -16,7 +16,7 @@ function Header({
   route,
   theme,
 }: {
-  route: BrandRoute
+  route: ShellRoute
   theme: ReturnType<typeof useTheme>
 }) {
   const { t, toggle } = useLanguage()
@@ -27,7 +27,7 @@ function Header({
         {site.name}
       </a>
       <nav className="brand-pages" aria-label={t.brand.subnavLabel}>
-        {BRAND_ROUTES.map((to) => (
+        {SHELL_ROUTES.filter((to) => to !== '/changelog').map((to) => (
           <a
             key={to}
             href={`${to}/`}
@@ -63,7 +63,7 @@ export function BrandShell({
   route,
   children,
 }: {
-  route: BrandRoute
+  route: ShellRoute
   children: ReactNode
 }) {
   const { t } = useLanguage()
