@@ -9,6 +9,7 @@ export interface HeaderElements {
   readonly heading: HTMLElement
   readonly nav: HTMLElement
   readonly tagline: HTMLElement
+  readonly backers: HTMLElement
 }
 
 export function placeNav(nav: HTMLElement, m: Layout) {
@@ -70,6 +71,15 @@ function drawTitles(els: HeaderElements, m: Layout, t: number, s: number) {
   }
 }
 
+/** The backers hold the middle of the first screen and leave with the slogan. */
+function drawBackers(el: HTMLElement, m: Layout, t: number, s: number) {
+  const show = phase(t, 6600, INTRO_END) * (1 - clamp(s * 2.5))
+  el.style.top = `${m.h * 0.59}px`
+  el.style.opacity = String(show)
+  el.style.translate = `0 ${-clamp(s) * 90}px`
+  el.style.visibility = show > 0 ? 'visible' : 'hidden'
+}
+
 /** In the last section the header carries the slogan instead of the wordmark. */
 function drawTagline(els: HeaderElements, m: Layout, s: number) {
   const swap = clamp((s - ABOUT + 0.6) / 0.5)
@@ -97,6 +107,7 @@ export function drawHeader(
   const head = ease(clamp(s))
   drawMark(els.mark, m, mark.w, mark.h, t, s)
   drawTitles(els, m, t, s)
+  drawBackers(els.backers, m, t, s)
   els.nav.style.opacity = String(head)
   els.nav.style.visibility = head > 0.05 ? 'visible' : 'hidden'
   drawTagline(els, m, s)

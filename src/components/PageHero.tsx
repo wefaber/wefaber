@@ -1,4 +1,6 @@
-/** Top band of every route other than home: eyebrow, h1 and lede. */
+import { Backers } from './Backers'
+
+/** Top of every inner page: the dark panel with eyebrow, h1 and lede, then the backers. */
 export function PageHero({
   eyebrow,
   heading,
@@ -9,14 +11,13 @@ export function PageHero({
   lede: string
 }) {
   return (
-    <section className="section page-auto page-hero" aria-labelledby="page-h">
-      <div className="wrap">
-        <div className="section-head">
-          <p className="t-label">{eyebrow}</p>
-          <h1 id="page-h">{heading}</h1>
-          <p>{lede}</p>
-        </div>
-      </div>
-    </section>
+    <>
+      <section className="pg-hero" aria-labelledby="page-h">
+        <p className="pg-eyebrow">{eyebrow}</p>
+        <h1 id="page-h">{heading}</h1>
+        <p>{lede}</p>
+      </section>
+      <Backers />
+    </>
   )
 }

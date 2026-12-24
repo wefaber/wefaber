@@ -102,6 +102,7 @@ export function startMorph(root: HTMLElement, events: MorphEvents) {
     heading: find(root, 'heading'),
     nav: find(root, 'nav'),
     tagline: find(root, 'tagline'),
+    backers: find(root, 'backers'),
   }
   const panel = find(root, 'panel')
   const footer = find(root, 'footer')

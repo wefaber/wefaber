@@ -9,7 +9,8 @@
   scroll-snap-type: y mandatory;
 }
 
-.mh {
+.mh,
+.pg {
   color-scheme: light;
   --bg: #fffadc;
   --text: #0d0f06;
@@ -18,15 +19,20 @@
   --on-node: #fffadc;
   --display: 'Special Gothic Variable', 'Plus Jakarta Sans', sans-serif;
   --snap: cubic-bezier(0.34, 1.56, 0.64, 1);
-  user-select: none;
   position: relative;
-  overflow-x: clip;
+  min-height: 100vh;
   background: var(--bg);
   color: var(--text);
   font:
     16px/1.55 'Plus Jakarta Sans',
     system-ui,
     sans-serif;
+}
+
+/* Only the home: its display text does not select, and it clips its moving parts. */
+.mh {
+  user-select: none;
+  overflow-x: clip;
 }
 
 /* Display text and controls do not select; reading text and the address do. */
@@ -44,7 +50,7 @@
 }
 
 /* Stacking order, lowest first. */
-:where(.mh) {
+:where(.mh, .pg) {
   --z-figure: 1;
   --z-panel: 2;
   --z-header: 3;
@@ -52,7 +58,7 @@
   --z-jump: 5;
 }
 
-.mh[data-theme='dark'] {
+:is(.mh, .pg)[data-theme='dark'] {
   color-scheme: dark;
   --bg: #0d0f06;
   --text: #fffadc;
@@ -66,7 +72,7 @@
   visibility: hidden;
 }
 
-:where(.mh, .mh *) {
+:where(.mh, .mh *, .pg, .pg *) {
   box-sizing: border-box;
   margin: 0;
 }
@@ -76,12 +82,12 @@
   touch-action: manipulation;
 }
 
-.mh :focus-visible {
+:is(.mh, .pg) :focus-visible {
   outline: 3px solid #98cd00;
   outline-offset: 2px;
 }
 
-.mh :is(h1, h2, h3, h4) {
+:is(.mh, .pg) :is(h1, h2, h3, h4) {
   font-family: var(--display);
   font-stretch: 125%;
   font-weight: 400;
@@ -268,6 +274,14 @@
   color: var(--muted);
   font-size: 13px;
   cursor: pointer;
+}
+
+.mh .mh-backers {
+  position: fixed;
+  z-index: var(--z-figure);
+  left: 0;
+  right: 0;
+  visibility: hidden;
 }
 
 /* ---- the panel and its sections ---- */
@@ -737,7 +751,7 @@
 
 /* ---- footer ---- */
 
-.mh .mh-footer {
+:is(.mh, .pg) .mh-footer {
   position: fixed;
   z-index: var(--z-panel);
   left: 0;
@@ -774,7 +788,7 @@
   align-items: flex-start;
 }
 
-.mh .mh-footer h2 {
+:is(.mh, .pg) .mh-footer h2 {
   margin-bottom: 6px;
   color: inherit;
   font:
@@ -801,7 +815,7 @@
   text-decoration: underline;
 }
 
-.mh .mh-footer__water p {
+:is(.mh, .pg) .mh-footer__water p {
   margin-top: 8px;
   overflow: hidden;
   text-align: center;

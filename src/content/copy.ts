@@ -30,6 +30,7 @@ export interface Copy {
     readonly ogLocale: string
   }
   readonly nav: {
+    readonly backToTop: string
     readonly label: string
     readonly links: readonly NavLink[]
     readonly contact: string
@@ -60,6 +61,7 @@ export interface Copy {
   }
   /** The scroll-driven home. */
   readonly home: {
+    readonly backers: string
     readonly slogan: readonly string[]
     readonly productsHeading: string
     readonly toolsHeading: string
@@ -145,6 +147,7 @@ const en: Copy = {
     ogLocale: 'en_US',
   },
   nav: {
+    backToTop: 'Back to top',
     label: 'Main navigation',
     links: [
       { href: '/#products', label: 'Products' },
@@ -206,6 +209,7 @@ const en: Copy = {
     contactLead: 'For a project or a collaboration:',
     tech: 'Technology',
     footerGroups: ['Products', 'Studio', 'Elsewhere'],
+    backers: 'With thanks for the support of',
     theme: 'Change theme',
     replay: 'Replay the intro',
     skip: 'Click or scroll to skip the intro',
@@ -308,6 +312,7 @@ const es: Copy = {
     ogLocale: 'es_UY',
   },
   nav: {
+    backToTop: 'Volver arriba',
     label: 'Navegación principal',
     links: [
       { href: '/#products', label: 'Productos' },
@@ -372,6 +377,7 @@ const es: Copy = {
     contactLead: 'Para un proyecto o una colaboración:',
     tech: 'Tecnología',
     footerGroups: ['Productos', 'Estudio', 'Enlaces'],
+    backers: 'Gracias por el apoyo de',
     theme: 'Cambiar tema',
     replay: 'Repetir la intro',
     skip: 'Clic o rueda para saltar la intro',

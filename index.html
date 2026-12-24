@@ -114,13 +114,6 @@
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/fonts/druk-text-wide-super.woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
       href="/fonts/plus-jakarta-sans.woff2"
       crossorigin
     />
@@ -159,13 +152,6 @@
         --ly-scale: 1;
       }
     </style>
-    <!-- the hero's entrance: set before first paint so the hero's words wait for motion.js (700ms fallback) -->
-    <script>
-      document.documentElement.classList.add('m-enter')
-      setTimeout(function () {
-        document.documentElement.classList.add('m-enter-done')
-      }, 700)
-    </script>
   </head>
   <body>
     <div id="root"></div>
