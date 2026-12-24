@@ -36,8 +36,11 @@ export function RouterProvider({
         pathname: window.location.pathname,
         hash: window.location.hash,
       })
-      window.scrollTo(0, 0)
-      focusMain()
+      // Picking a section is a hash change: the page and the focus stay where they are.
+      if (!window.location.hash) {
+        window.scrollTo(0, 0)
+        focusMain()
+      }
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
@@ -46,7 +49,13 @@ export function RouterProvider({
   // Anchors on the home page (e.g. /#products) scroll to their section once it is mounted.
   useEffect(() => {
     if (!location.hash) return
-    document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    const target = document.getElementById(location.hash.slice(1))
+    if (!target) return
+    // A section already on screen does not move the page: the reader keeps their place.
+    const { top } = target.getBoundingClientRect()
+    const seen = top >= 0 && top < window.innerHeight * 0.7
+    if (seen && target.classList.contains('brand-section')) return
+    target.scrollIntoView()
   }, [location.pathname, location.hash])
 
   const navigate = useCallback((href: string) => {

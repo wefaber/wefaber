@@ -41,6 +41,13 @@ export interface Join {
   max: number
 }
 
+/** A `#rrggbb` custom property as the shader's 0..1 channels. */
+export function readColor(el: Element, name: string): [number, number, number] {
+  const hex = getComputedStyle(el).getPropertyValue(name).trim()
+  const channel = (i: number) => parseInt(hex.slice(i, i + 2), 16) / 255
+  return [channel(1), channel(3), channel(5)]
+}
+
 /** Returns a draw function for the canvas, or a no-op where WebGL2 is missing. */
 export function createJoin(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl2', { premultipliedAlpha: true })

@@ -12,6 +12,9 @@
   --edge: clamp(12px, 11vw, 220px);
   --line: color-mix(in srgb, currentColor 18%, transparent);
   user-select: auto;
+}
+
+.brand-page {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -122,35 +125,13 @@
 .mh .brand-panel {
   position: relative;
   flex: 1;
+  /* A full screen, so the footer stays put from one section to the next. */
+  min-height: 100dvh;
   margin-inline: var(--edge);
   padding: clamp(20px, 4vw, 56px) clamp(16px, 4vw, 56px) clamp(32px, 5vw, 72px);
   border-radius: var(--mh-r-card) var(--mh-r-card) 0 0;
   background: var(--base);
   color: var(--fg);
-}
-
-/* The inverted joins between panel and footer, as on the home: the shadow of a curved
-   edge fills what the curve leaves out. */
-.brand-panel::before,
-.brand-panel::after {
-  --join: min(var(--mh-r-card), var(--edge));
-  content: '';
-  position: absolute;
-  bottom: 0;
-  width: var(--join);
-  height: calc(var(--join) * 2);
-  box-shadow: 0 var(--join) var(--node);
-  pointer-events: none;
-}
-
-.brand-panel::before {
-  right: 100%;
-  border-bottom-right-radius: var(--join);
-}
-
-.brand-panel::after {
-  left: 100%;
-  border-bottom-left-radius: var(--join);
 }
 
 .mh.mh-page .mh-footer {

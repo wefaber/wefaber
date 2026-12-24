@@ -2,9 +2,10 @@
  * The site's footer: links by section and the wordmark. On the home (`onGo`) it rises joined to
  * the panel and its links scroll; on inner pages they load the home at that section.
  */
-import { useRef, type MouseEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react'
 import { site } from '../../config/site'
 import { useLanguage } from '../../i18n/language-context'
+import { watchFooterJoin } from './footerJoin'
 import { clamp } from './math'
 import { hashScreen } from './screens'
 
@@ -43,6 +44,14 @@ export function HomeFooter({ onGo }: { onGo?: (screen: number) => void }) {
   const { t } = useLanguage()
   const { water, onPointerMove, onPointerLeave } = useLetterWeight()
 
+  const join = useRef<HTMLCanvasElement>(null)
+  // On the home the scroll engine draws the join.
+  useEffect(() => {
+    if (onGo) return
+    const canvas = join.current!
+    return watchFooterJoin(canvas.parentElement!, canvas)
+  }, [onGo])
+
   const jump = (hash: string) => (e: MouseEvent) => {
     e.preventDefault()
     onGo!(hashScreen(hash)!)
@@ -60,7 +69,12 @@ export function HomeFooter({ onGo }: { onGo?: (screen: number) => void }) {
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
-      {onGo && <canvas className="mh-join" data-mh="join" aria-hidden="true" />}
+      <canvas
+        ref={join}
+        className="mh-join"
+        data-mh="join"
+        aria-hidden="true"
+      />
       <nav className="mh-footer__links" aria-label={t.footer.sitemapLabel}>
         <div>
           <h2>{t.home.footerGroups[0]}</h2>

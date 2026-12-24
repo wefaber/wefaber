@@ -5,7 +5,7 @@
 import { isFrozen } from './freeze'
 import { drawHeader, placeNav, type HeaderElements } from './header'
 import { clamp, follow, SCREEN_SECONDS, TOUCH_SCREEN_SECONDS } from './math'
-import { createJoin } from './join'
+import { createJoin, readColor } from './join'
 import { drawPanel, panelTop } from './panel'
 import {
   ABOUT,
@@ -77,12 +77,6 @@ function measure(els: {
     dpr,
   }
   return { layout, mark: { w: mark.offsetWidth, h: mark.offsetHeight } }
-}
-
-function readColor(root: HTMLElement, name: string): [number, number, number] {
-  const hex = getComputedStyle(root).getPropertyValue(name).trim()
-  const channel = (i: number) => parseInt(hex.slice(i, i + 2), 16) / 255
-  return [channel(1), channel(3), channel(5)]
 }
 
 /** Not for a link to a section or reduced motion. */

@@ -1,4 +1,8 @@
-import { BrandFiles } from '../components/brand/BrandFiles'
+import {
+  BrandColours,
+  BrandFiles,
+  BrandType,
+} from '../components/brand/BrandFiles'
 import { Sections } from '../components/brand/Sections'
 import { products } from '../content/products'
 import { site } from '../config/site'
@@ -58,6 +62,8 @@ export function PressPage() {
           ),
         },
         { id: 'brand', title: b.files, body: <BrandFiles /> },
+        { id: 'color', title: b.design.color, body: <BrandColours /> },
+        { id: 'type', title: b.design.type, body: <BrandType /> },
         {
           id: 'contact',
           title: t.pages['/contacto'].eyebrow,

@@ -14,8 +14,8 @@ export const releases: readonly Release[] = [
   {
     version: '0.7.0',
     date: '2026-12-24',
-    en: "Every page now has the home's design, and the startup programs that support us show near the top.",
-    es: 'Todas las páginas tienen ahora el diseño de la home, y los programas de startups que nos apoyan se ven arriba.',
+    en: "Every page now has the home's design and footer, the brand kit matches it, and the startup programs that support us show near the top.",
+    es: 'Todas las páginas tienen ahora el diseño y el footer de la home, el kit de marca coincide con él, y los programas de startups que nos apoyan se ven arriba.',
   },
   {
     version: '0.6.0',

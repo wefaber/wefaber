@@ -6,6 +6,19 @@ export interface BrandCopy {
   readonly files: string
   readonly nameRule: string
   readonly download: string
+  readonly logo: {
+    readonly clearTitle: string
+    readonly clearAlt: string
+    readonly clearRule: string
+    readonly sizeTitle: string
+    readonly sizeRule: string
+    readonly avoidTitle: string
+    readonly avoid: readonly string[]
+  }
+  /** Name and use of cream, ink, forest and lime. */
+  readonly palette: readonly (readonly [name: string, use: string])[]
+  /** One per family: Special Gothic, Plus Jakarta Sans, JetBrains Mono. */
+  readonly fontUses: readonly string[]
   readonly design: {
     readonly principles: string
     readonly color: string
@@ -60,9 +73,36 @@ export interface BrandCopy {
 
 export const brandEn: BrandCopy = {
   subnavLabel: 'Brand pages',
-  files: 'Brand files',
+  files: 'Logo',
   nameRule: 'The name is written WeFaber, with a capital W and F.',
   download: 'Download',
+  logo: {
+    clearTitle: 'Clear space',
+    clearAlt:
+      'The wordmark with a square as tall as its capitals free on each side.',
+    clearRule:
+      'Leave at least one capital height free on every side of the wordmark.',
+    sizeTitle: 'Minimum size',
+    sizeRule:
+      'Wordmark: 96 px wide on screen, 20 mm in print. Square mark: 16 px.',
+    avoidTitle: 'Do not',
+    avoid: [
+      'Stretch, rotate or redraw it.',
+      'Use colours outside the palette, gradients, shadows or outlines.',
+      'Place it on a photo or a colour that leaves it hard to read.',
+    ],
+  },
+  palette: [
+    ['Cream', 'Light background, and text on forest.'],
+    ['Ink', 'Text, and the dark background.'],
+    ['Forest', 'Shapes and controls on cream. The square mark.'],
+    ['Lime', 'Shapes and controls on ink.'],
+  ],
+  fontUses: [
+    'Wordmark (bold) and headings (regular), at 125% width.',
+    'Body text and controls.',
+    'Values and code.',
+  ],
   design: {
     principles: 'Principles',
     color: 'Colour',
@@ -144,9 +184,36 @@ export const brandEn: BrandCopy = {
 
 export const brandEs: BrandCopy = {
   subnavLabel: 'Páginas de marca',
-  files: 'Archivos de marca',
+  files: 'Logo',
   nameRule: 'El nombre se escribe WeFaber, con W y F mayúsculas.',
   download: 'Descargar',
+  logo: {
+    clearTitle: 'Zona segura',
+    clearAlt:
+      'El logotipo con un cuadrado del alto de sus mayúsculas libre a cada lado.',
+    clearRule:
+      'Dejá libre al menos una altura de mayúscula en cada lado del logotipo.',
+    sizeTitle: 'Tamaño mínimo',
+    sizeRule:
+      'Logotipo: 96 px de ancho en pantalla, 20 mm impreso. Símbolo cuadrado: 16 px.',
+    avoidTitle: 'No hacer',
+    avoid: [
+      'Estirarlo, rotarlo o redibujarlo.',
+      'Usar colores fuera de la paleta, degradados, sombras o contornos.',
+      'Ponerlo sobre una foto o un color que no deje leerlo.',
+    ],
+  },
+  palette: [
+    ['Crema', 'Fondo claro, y texto sobre bosque.'],
+    ['Tinta', 'Texto, y fondo oscuro.'],
+    ['Bosque', 'Formas y controles sobre crema. El símbolo cuadrado.'],
+    ['Lima', 'Formas y controles sobre tinta.'],
+  ],
+  fontUses: [
+    'Logotipo (negrita) y títulos (regular), al 125% de ancho.',
+    'Texto y controles.',
+    'Valores y código.',
+  ],
   design: {
     principles: 'Principios',
     color: 'Color',

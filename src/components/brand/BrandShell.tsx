@@ -95,15 +95,18 @@ export function BrandShell({
       <a className="mh-jump" href="#main">
         {t.nav.skipToContent}
       </a>
-      <Header route={route} theme={theme} />
-      <main id="main" tabIndex={-1}>
-        <div className="brand-title">
-          <h1>{page.heading}</h1>
-          <p>{'lede' in page ? page.lede : page.body}</p>
-          {backed && <Backers />}
-        </div>
-        <div className="brand-panel">{children}</div>
-      </main>
+      {/* At least one screen: the footer only opens on scroll. */}
+      <div className="brand-page">
+        <Header route={route} theme={theme} />
+        <main id="main" tabIndex={-1}>
+          <div className="brand-title">
+            <h1>{page.heading}</h1>
+            <p>{'lede' in page ? page.lede : page.body}</p>
+            {backed && <Backers />}
+          </div>
+          <div className="brand-panel">{children}</div>
+        </main>
+      </div>
       <HomeFooter />
     </div>
   )
