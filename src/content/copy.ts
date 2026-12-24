@@ -1,6 +1,9 @@
 // Explicit extension: this module is also read by vite.config.ts, which is
 // type-checked under nodenext resolution.
 
+import type { ShellRoute } from '../router/routes.ts'
+import { brandEn, brandEs, type BrandCopy } from './brand-copy.ts'
+
 export type Language = 'en' | 'es'
 
 export interface Block {
@@ -60,6 +63,7 @@ export interface Copy {
   }
   /** The scroll-driven home. */
   readonly home: {
+    readonly backers: string
     readonly slogan: readonly string[]
     readonly productsHeading: string
     readonly toolsHeading: string
@@ -111,7 +115,9 @@ export interface Copy {
     readonly avoidHeading: string
     readonly avoidIntro: string
   }
-  readonly pages: Readonly<Record<'/values' | '/tech', PageCopy>>
+  readonly pages: Readonly<Record<'/values' | '/tech' | ShellRoute, PageCopy>>
+  /** Body copy of /design, /press, /investors and /contacto. */
+  readonly brand: BrandCopy
   readonly notFound: {
     readonly title: string
     readonly heading: string
@@ -206,6 +212,7 @@ const en: Copy = {
     contactLead: 'For a project or a collaboration:',
     tech: 'Technology',
     footerGroups: ['Products', 'Studio', 'Elsewhere'],
+    backers: 'With thanks for the support of',
     theme: 'Change theme',
     replay: 'Replay the intro',
     skip: 'Click or scroll to skip the intro',
@@ -263,7 +270,48 @@ const en: Copy = {
       heading: 'What we build with, and why.',
       lede: 'The stack we use for our products, the reason for each choice, and the options we ruled out.',
     },
+    '/design': {
+      title: 'Design: colours, type and motion | WeFaber',
+      description:
+        'How wefaber.net is designed: colour tokens with their contrast in light and dark, type scale, radii, buttons, motion and brand files.',
+      eyebrow: 'Design',
+      heading: 'How WeFaber is designed',
+      lede: 'The tokens this site is built with. Contrast ratios are computed from those colours.',
+    },
+    '/press': {
+      title: 'Press: facts and brand files | WeFaber',
+      description:
+        'WeFaber in one line and one paragraph, the facts about the studio and its brand files for anyone writing about it.',
+      eyebrow: 'Press',
+      heading: 'WeFaber for press',
+      lede: 'What the studio is, what it builds and the files to show it with.',
+    },
+    '/investors': {
+      title: 'Investors: what WeFaber has built | WeFaber',
+      description:
+        'What the Montevideo software studio WeFaber has online today: its products, its own tools and where to send investor enquiries.',
+      eyebrow: 'Investors',
+      heading: 'What we have built',
+      lede: 'The products and tools online today, and where to write.',
+    },
+    '/contacto': {
+      title: 'Contact: write to WeFaber | WeFaber',
+      description:
+        'Write to WeFaber at hola@wefaber.net about a project, a collaboration, press or investment. There is no form and no account.',
+      eyebrow: 'Contact',
+      heading: 'Write to us',
+      lede: 'One address. Pick a topic and the subject is filled in.',
+    },
+    '/changelog': {
+      title: 'Changelog: what changed on wefaber.net | WeFaber',
+      description:
+        'What changed on wefaber.net in each version, from the newest to the first one, with the date and a short note in plain words.',
+      eyebrow: 'Changelog',
+      heading: 'What changed',
+      lede: 'Every version of this site, newest first.',
+    },
   },
+  brand: brandEn,
   notFound: {
     title: 'Page not found | WeFaber',
     heading: 'This page does not exist.',
@@ -287,13 +335,17 @@ const en: Copy = {
         links: [
           { href: '/#products', label: 'Products' },
           { href: '/tech', label: 'Technology' },
+          { href: '/design', label: 'Design' },
+          { href: '/changelog', label: 'Changelog' },
         ],
       },
       {
         label: 'Company',
         links: [
           { href: '/values', label: 'Values' },
-          { href: '/#contact', label: 'Contact' },
+          { href: '/press', label: 'Press' },
+          { href: '/investors', label: 'Investors' },
+          { href: '/contacto', label: 'Contact' },
         ],
       },
     ],
@@ -372,6 +424,7 @@ const es: Copy = {
     contactLead: 'Para un proyecto o una colaboración:',
     tech: 'Tecnología',
     footerGroups: ['Productos', 'Estudio', 'Enlaces'],
+    backers: 'Gracias por el apoyo de',
     theme: 'Cambiar tema',
     replay: 'Repetir la intro',
     skip: 'Clic o rueda para saltar la intro',
@@ -429,7 +482,48 @@ const es: Copy = {
       heading: 'Con qué construimos, y por qué.',
       lede: 'El stack que usamos en nuestros productos, el motivo de cada elección y las opciones que descartamos.',
     },
+    '/design': {
+      title: 'Diseño: color, tipografía y movimiento | WeFaber',
+      description:
+        'Cómo está diseñado wefaber.net: colores con su contraste en claro y oscuro, tipografía, radios, botones, movimiento y archivos de marca.',
+      eyebrow: 'Diseño',
+      heading: 'Cómo está diseñado WeFaber',
+      lede: 'Los tokens con los que está hecho este sitio. El contraste se calcula a partir de esos colores.',
+    },
+    '/press': {
+      title: 'Prensa: datos y archivos de marca | WeFaber',
+      description:
+        'WeFaber en una línea y en un párrafo, los datos del estudio y sus archivos de marca para quien escriba sobre él.',
+      eyebrow: 'Prensa',
+      heading: 'WeFaber para prensa',
+      lede: 'Qué es el estudio, qué construye y los archivos para mostrarlo.',
+    },
+    '/investors': {
+      title: 'Inversores: lo que WeFaber construyó | WeFaber',
+      description:
+        'Lo que el estudio de software WeFaber, de Montevideo, tiene en línea: sus productos, sus herramientas y dónde hacer consultas.',
+      eyebrow: 'Inversores',
+      heading: 'Lo que construimos',
+      lede: 'Los productos y herramientas en línea hoy, y dónde escribir.',
+    },
+    '/contacto': {
+      title: 'Contacto: escribile a WeFaber | WeFaber',
+      description:
+        'Escribile a WeFaber a hola@wefaber.net por un proyecto, una colaboración, prensa o inversión. Sin formulario y sin cuenta.',
+      eyebrow: 'Contacto',
+      heading: 'Escribinos',
+      lede: 'Una sola dirección. Elegí el tema y el asunto ya va puesto.',
+    },
+    '/changelog': {
+      title: 'Novedades: qué cambió en wefaber.net | WeFaber',
+      description:
+        'Qué cambió en wefaber.net en cada versión, de la más nueva a la primera, con la fecha y una nota corta en palabras simples.',
+      eyebrow: 'Novedades',
+      heading: 'Qué cambió',
+      lede: 'Cada versión de este sitio, la más nueva primero.',
+    },
   },
+  brand: brandEs,
   notFound: {
     title: 'Página no encontrada | WeFaber',
     heading: 'Esta página no existe.',
@@ -453,13 +547,17 @@ const es: Copy = {
         links: [
           { href: '/#products', label: 'Productos' },
           { href: '/tech', label: 'Tecnología' },
+          { href: '/design', label: 'Diseño' },
+          { href: '/changelog', label: 'Novedades' },
         ],
       },
       {
         label: 'Empresa',
         links: [
           { href: '/values', label: 'Valores' },
-          { href: '/#contact', label: 'Contacto' },
+          { href: '/press', label: 'Prensa' },
+          { href: '/investors', label: 'Inversores' },
+          { href: '/contacto', label: 'Contacto' },
         ],
       },
     ],

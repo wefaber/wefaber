@@ -1,53 +1,59 @@
-import { useLanguage } from '../i18n/language-context'
-import { PageHero } from '../components/PageHero'
+import { Sections } from '../components/brand/Sections'
 import { techAvoid, techGroups } from '../content/tech'
+import { useLanguage } from '../i18n/language-context'
+
+function Entries({
+  items,
+}: {
+  items: readonly { readonly name: string; readonly why: string }[]
+}) {
+  return (
+    <ul className="brand-rows">
+      {items.map((item) => (
+        <li key={item.name}>
+          <h3>{item.name}</h3>
+          <p>{item.why}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export function TechPage() {
   const { t, lang } = useLanguage()
-  const page = t.pages['/tech']
 
   return (
-    <>
-      <PageHero
-        eyebrow={page.eyebrow}
-        heading={page.heading}
-        lede={page.lede}
-      />
-
-      <section className="section page-auto" aria-label={page.eyebrow}>
-        <div className="wrap">
-          <div className="page-body">
-            {techGroups.map((group) => (
-              <div className="page-block" key={group.id}>
-                <h2 id={group.id}>{group.title[lang]}</h2>
-                <ul>
-                  {group.entries.map((entry) => (
-                    <li key={entry.name}>
-                      <span className="mono">{entry.name}</span>
-                      <p className="t-body">{entry.why[lang]}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-
-            <div className="page-block">
-              <div>
-                <h2 id="avoid">{t.techPage.avoidHeading}</h2>
-                <p className="t-small">{t.techPage.avoidIntro}</p>
-              </div>
-              <ul>
-                {techAvoid.map((item) => (
-                  <li key={item.name.en}>
-                    <span className="mono">{item.name[lang]}</span>
-                    <p className="t-body">{item.why[lang]}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+    <Sections
+      label={t.pages['/tech'].eyebrow}
+      items={[
+        ...techGroups.map((group) => ({
+          id: group.id,
+          title: group.title[lang],
+          body: (
+            <Entries
+              items={group.entries.map((e) => ({
+                name: e.name,
+                why: e.why[lang],
+              }))}
+            />
+          ),
+        })),
+        {
+          id: 'avoid',
+          title: t.techPage.avoidHeading,
+          body: (
+            <>
+              <p>{t.techPage.avoidIntro}</p>
+              <Entries
+                items={techAvoid.map((item) => ({
+                  name: item.name[lang],
+                  why: item.why[lang],
+                }))}
+              />
+            </>
+          ),
+        },
+      ]}
+    />
   )
 }

@@ -1,7 +1,11 @@
-/** The footer that rises joined to the panel: links by section and the wordmark. */
-import { useRef, type MouseEvent, type PointerEvent } from 'react'
+/**
+ * The site's footer: links by section and the wordmark. On the home (`onGo`) it rises joined to
+ * the panel and its links scroll; on inner pages they load the home at that section.
+ */
+import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react'
 import { site } from '../../config/site'
 import { useLanguage } from '../../i18n/language-context'
+import { watchFooterJoin } from './footerJoin'
 import { clamp } from './math'
 import { hashScreen } from './screens'
 
@@ -12,7 +16,8 @@ const SECTIONS = [
   ['#ether', 'Ether'],
 ] as const
 
-const ABOUT = ['#about', '#values', '#name', '#investors', '#contact'] as const
+/** Home screens. Investors and contact have their own pages, linked below. */
+const ABOUT = ['#about', '#values', '#name'] as const
 
 /** Variable weight by distance to the pointer, letter by letter. */
 function useLetterWeight() {
@@ -35,16 +40,24 @@ function useLetterWeight() {
   }
 }
 
-export function HomeFooter({ onGo }: { onGo: (screen: number) => void }) {
+export function HomeFooter({ onGo }: { onGo?: (screen: number) => void }) {
   const { t } = useLanguage()
   const { water, onPointerMove, onPointerLeave } = useLetterWeight()
 
+  const join = useRef<HTMLCanvasElement>(null)
+  // On the home the scroll engine draws the join.
+  useEffect(() => {
+    if (onGo) return
+    const canvas = join.current!
+    return watchFooterJoin(canvas.parentElement!, canvas)
+  }, [onGo])
+
   const jump = (hash: string) => (e: MouseEvent) => {
     e.preventDefault()
-    onGo(hashScreen(hash)!)
+    onGo!(hashScreen(hash)!)
   }
   const link = (hash: string, label: string) => (
-    <a key={hash} href={hash} onClick={jump(hash)}>
+    <a key={hash} href={onGo ? hash : `/${hash}`} onClick={onGo && jump(hash)}>
       {label}
     </a>
   )
@@ -56,7 +69,12 @@ export function HomeFooter({ onGo }: { onGo: (screen: number) => void }) {
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
-      <canvas className="mh-join" data-mh="join" aria-hidden="true" />
+      <canvas
+        ref={join}
+        className="mh-join"
+        data-mh="join"
+        aria-hidden="true"
+      />
       <nav className="mh-footer__links" aria-label={t.footer.sitemapLabel}>
         <div>
           <h2>{t.home.footerGroups[0]}</h2>
@@ -66,6 +84,9 @@ export function HomeFooter({ onGo }: { onGo: (screen: number) => void }) {
         <div>
           <h2>{t.home.footerGroups[1]}</h2>
           {ABOUT.map((hash, i) => link(hash, t.home.tabs[i]!))}
+          <a href="/investors/">{t.pages['/investors'].eyebrow}</a>
+          <a href="/contacto/">{t.pages['/contacto'].eyebrow}</a>
+          <a href="/press/">{t.pages['/press'].eyebrow}</a>
         </div>
         <div>
           <h2>{t.home.footerGroups[2]}</h2>
@@ -85,6 +106,8 @@ export function HomeFooter({ onGo }: { onGo: (screen: number) => void }) {
             LinkedIn
           </a>
           <a href="/tech/">{t.home.tech}</a>
+          <a href="/design/">{t.pages['/design'].eyebrow}</a>
+          <a href="/changelog/">{t.pages['/changelog'].eyebrow}</a>
           <span>
             © {new Date().getFullYear()} {site.legalName}
           </span>

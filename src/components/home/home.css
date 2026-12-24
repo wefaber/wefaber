@@ -18,6 +18,19 @@
   --on-node: #fffadc;
   --display: 'Special Gothic Variable', 'Plus Jakarta Sans', sans-serif;
   --snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Type, radii and motion. /design reads them from here. */
+  --mh-t-title: clamp(30px, 4.4vw, 68px);
+  --mh-t-head: clamp(22px, 2.4vw, 34px);
+  --mh-t-sub: clamp(20px, 2vw, 28px);
+  --mh-t-body: clamp(15px, 1.3vw, 19px);
+  --mh-t-ui: 16px;
+  --mh-t-small: 14px;
+  --mh-r-card: 24px;
+  --mh-r-pill: 999px;
+  --mh-m-weight: 0.25s;
+  --mh-m-appear: 0.45s;
+  --mh-m-menu: 0.5s;
+  --mh-m-travel: 0.7s;
   user-select: none;
   position: relative;
   overflow-x: clip;
@@ -164,8 +177,8 @@
 
 :is(.mh-slogan, .mh-tagline) span {
   transition:
-    font-weight 0.45s ease,
-    letter-spacing 0.45s ease;
+    font-weight var(--mh-m-appear) ease,
+    letter-spacing var(--mh-m-appear) ease;
 }
 
 :is(.mh-slogan, .mh-tagline) span:hover {
@@ -270,6 +283,14 @@
   cursor: pointer;
 }
 
+.mh .mh-backers {
+  position: fixed;
+  z-index: var(--z-figure);
+  left: 0;
+  right: 0;
+  visibility: hidden;
+}
+
 /* ---- the panel and its sections ---- */
 
 .mh-panel {
@@ -369,7 +390,8 @@
 }
 
 .mh-slide--about,
-.mh-join {
+.mh-join,
+.brand-panel {
   --base: #f7f0cc;
   --fg: #0d0f06;
   --m1: #b6f50055;
@@ -378,7 +400,8 @@
 }
 
 .mh[data-theme='dark'] .mh-slide--about,
-.mh[data-theme='dark'] .mh-join {
+.mh[data-theme='dark'] .mh-join,
+.mh[data-theme='dark'] .brand-panel {
   --base: #191c0f;
   --fg: #fffadc;
   --m1: #5b7a0066;
@@ -387,12 +410,12 @@
 }
 
 .mh .mh-slide h3 {
-  font-size: clamp(30px, 4.4vw, 68px);
+  font-size: var(--mh-t-title);
 }
 
 .mh .mh-slide > p {
   max-width: 46ch;
-  font-size: clamp(15px, 1.3vw, 19px);
+  font-size: var(--mh-t-body);
   text-wrap: balance;
 }
 
@@ -422,7 +445,7 @@
   width: min(100%, 1040px);
   margin-top: clamp(8px, 2vh, 24px);
   overflow: hidden;
-  border-radius: 24px 24px 0 0;
+  border-radius: var(--mh-r-card) var(--mh-r-card) 0 0;
   box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
   translate: 0 var(--lift, 0);
 }
@@ -483,7 +506,7 @@
 }
 
 .mh-net {
-  --travel: 0.7s;
+  --travel: var(--mh-m-travel);
 }
 
 .mh-net::before {
@@ -595,18 +618,18 @@
 
 .mh .mh-tool h4 {
   margin-bottom: 8px;
-  font-size: clamp(22px, 2.4vw, 34px);
+  font-size: var(--mh-t-head);
 }
 
 .mh .mh-tool p {
   max-width: 46ch;
   margin: 0 auto 12px;
-  font-size: clamp(15px, 1.3vw, 19px);
+  font-size: var(--mh-t-body);
   text-wrap: balance;
 }
 
 :is(.mh-tool, .mh-about__body) [role='tabpanel']:not([hidden]) {
-  animation: mh-appear 0.45s var(--snap);
+  animation: mh-appear var(--mh-m-appear) var(--snap);
 }
 
 @keyframes mh-appear {
@@ -652,11 +675,11 @@
   background: var(--fg);
   translate: var(--x, 0) var(--y, 0);
   transition:
-    translate 0.5s var(--snap),
-    width 0.5s var(--snap);
+    translate var(--mh-m-menu) var(--snap),
+    width var(--mh-m-menu) var(--snap);
 }
 
-.mh-about__menu button {
+.mh-about__menu :is(button, a) {
   position: relative;
   min-height: 44px;
   padding: 10px 16px;
@@ -672,17 +695,18 @@
     sans-serif;
 }
 
-.mh-about__menu button[aria-selected='true'] {
+.mh-about__menu :is([aria-selected='true'], [aria-current='true']) {
   color: var(--base);
 }
 
-.mh-about__menu:not([data-highlight]) button[aria-selected='true'] {
+.mh-about__menu:not([data-highlight])
+  :is([aria-selected='true'], [aria-current='true']) {
   background: var(--fg);
 }
 
 .mh .mh-about__body h4 {
   margin-bottom: 8px;
-  font-size: clamp(20px, 2vw, 28px);
+  font-size: var(--mh-t-sub);
   line-height: 1.2;
 }
 
@@ -806,12 +830,12 @@
   overflow: hidden;
   text-align: center;
   white-space: nowrap;
-  font: 700 clamp(56px, 8vw, 140px) / 1.05 var(--display);
+  font: 700 clamp(min(56px, 13.5vw), 8vw, 140px) / 1.05 var(--display);
   font-stretch: 125%;
 }
 
 .mh-footer__water span {
-  transition: font-weight 0.25s ease;
+  transition: font-weight var(--mh-m-weight) ease;
 }
 
 /* Blurring what is behind a full panel on every frame is too slow on a phone; the rest stays. */
@@ -851,7 +875,7 @@
     gap: 2px;
   }
 
-  .mh-about__menu button {
+  .mh-about__menu :is(button, a) {
     padding: 8px 11px;
     font-size: 14px;
   }
