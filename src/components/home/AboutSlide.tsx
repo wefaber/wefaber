@@ -95,40 +95,42 @@ export function AboutSlide({
 
   return (
     <section className="mh-slide mh-slide--about" data-slide>
-      <h3>{site.name}</h3>
-      <div className="mh-about">
-        <div
-          ref={menu}
-          className="mh-about__menu"
-          role="tablist"
-          aria-label={t.home.aboutLabel}
-        >
-          {KEYS.map((key, i) => (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              id={`mh-tab-${key}`}
-              aria-controls={`mh-panel-${key}`}
-              aria-selected={tab === i}
-              onClick={() => onSelect(i)}
-            >
-              {t.home.tabs[i]}
-            </button>
-          ))}
-        </div>
-        <div className="mh-about__body">
-          {KEYS.map((key, i) => (
-            <div
-              key={key}
-              role="tabpanel"
-              id={`mh-panel-${key}`}
-              aria-labelledby={`mh-tab-${key}`}
-              hidden={tab !== i}
-            >
-              {panels[i]}
-            </div>
-          ))}
+      <div className="mh-slide__body">
+        <h3>{site.name}</h3>
+        <div className="mh-about">
+          <div
+            ref={menu}
+            className="mh-about__menu"
+            role="tablist"
+            aria-label={t.home.aboutLabel}
+          >
+            {KEYS.map((key, i) => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                id={`mh-tab-${key}`}
+                aria-controls={`mh-panel-${key}`}
+                aria-selected={tab === i}
+                onClick={() => onSelect(i)}
+              >
+                {t.home.tabs[i]}
+              </button>
+            ))}
+          </div>
+          <div className="mh-about__body">
+            {KEYS.map((key, i) => (
+              <div
+                key={key}
+                role="tabpanel"
+                id={`mh-panel-${key}`}
+                aria-labelledby={`mh-tab-${key}`}
+                hidden={tab !== i}
+              >
+                {panels[i]}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

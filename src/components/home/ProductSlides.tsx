@@ -32,23 +32,25 @@ function ShotSlide({ slug }: { slug: (typeof SHOTS)[number] }) {
   const { t } = useLanguage()
   return (
     <section className={`mh-slide mh-slide--${slug}`} data-slide>
-      <ProductHead slug={slug} />
-      <picture className="mh-shot">
-        <source
-          media="(max-width: 700px)"
-          srcSet={`/home/${slug}-m.webp`}
-          width={750}
-          height={1624}
-        />
-        <img
-          src={`/home/${slug}.webp`}
-          alt={t.home.shots[slug]}
-          width={1440}
-          height={900}
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
+      <div className="mh-slide__body">
+        <ProductHead slug={slug} />
+        <picture className="mh-shot">
+          <source
+            media="(max-width: 700px)"
+            srcSet={`/home/${slug}-m.webp`}
+            width={750}
+            height={1624}
+          />
+          <img
+            src={`/home/${slug}.webp`}
+            alt={t.home.shots[slug]}
+            width={1440}
+            height={900}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </div>
     </section>
   )
 }
@@ -61,15 +63,17 @@ export function ProductSlides({ etherSize }: { etherSize: number }) {
         <ShotSlide key={slug} slug={slug} />
       ))}
       <section className="mh-slide mh-slide--ether" data-slide>
-        <ProductHead slug="ether" />
-        <div className="mh-ether">
-          {etherSize > 0 && (
-            <Suspense fallback={null}>
-              <EtherFigure size={etherSize} label={t.home.etherHint} />
-            </Suspense>
-          )}
+        <div className="mh-slide__body">
+          <ProductHead slug="ether" />
+          <div className="mh-ether">
+            {etherSize > 0 && (
+              <Suspense fallback={null}>
+                <EtherFigure size={etherSize} label={t.home.etherHint} />
+              </Suspense>
+            )}
+          </div>
+          <span className="mh-hint">{t.home.etherHint}</span>
         </div>
-        <span className="mh-hint">{t.home.etherHint}</span>
       </section>
     </>
   )

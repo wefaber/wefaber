@@ -40,6 +40,7 @@ export interface Copy {
     readonly switchToLabel: string
     readonly skipToContent: string
     readonly menu: string
+    readonly close: string
   }
   readonly hero: {
     /** The h1: what is sold and where, 2 to 8 words. */
@@ -162,6 +163,7 @@ const en: Copy = {
     switchToLabel: 'Cambiar a español',
     skipToContent: 'Skip to content',
     menu: 'Menu',
+    close: 'Close',
   },
   hero: {
     headline: 'A software studio in Montevideo.',
@@ -371,6 +373,7 @@ const es: Copy = {
     switchToLabel: 'Switch to English',
     skipToContent: 'Ir al contenido',
     menu: 'Menú',
+    close: 'Cerrar',
   },
   hero: {
     headline: 'Un estudio de software en Montevideo.',

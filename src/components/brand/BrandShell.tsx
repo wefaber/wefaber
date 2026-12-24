@@ -9,6 +9,7 @@ import { Link } from '../../router/Link'
 import { SHELL_ROUTES, type Route } from '../../router/routes'
 import { Backers } from '../Backers'
 import { HomeFooter } from '../home/HomeFooter'
+import { SiteMenu } from '../SiteMenu'
 import { useTheme } from '../home/theme'
 import '../home/home.css'
 import './brand.css'
@@ -72,6 +73,7 @@ function Header({
         >
           {t.nav.switchTo}
         </button>
+        <SiteMenu />
       </div>
     </header>
   )

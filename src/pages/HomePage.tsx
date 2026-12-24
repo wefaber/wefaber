@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Backers } from '../components/Backers'
 import { AboutSlide } from '../components/home/AboutSlide'
 import { startMorph, type Morph } from '../components/home/engine'
+import { SiteMenu } from '../components/SiteMenu'
 import { HomeFooter } from '../components/home/HomeFooter'
 import { ProductSlides } from '../components/home/ProductSlides'
 import { ToolsSlide } from '../components/home/ToolsSlide'
@@ -49,6 +50,13 @@ export function HomePage() {
   useEffect(() => {
     morph.current?.repaint()
   }, [theme, lang])
+
+  // A section opens at its top; reading one does not carry its scroll into the next tab.
+  useEffect(() => {
+    rootRef.current
+      ?.querySelectorAll<HTMLElement>('.mh-slide__body')
+      .forEach((body) => (body.scrollTop = 0))
+  }, [section, tab, tool])
 
   function selectTab(index: number) {
     setTab(index)
@@ -136,6 +144,10 @@ export function HomePage() {
         >
           {t.nav.switchTo}
         </button>
+        <SiteMenu
+          className="mh-round"
+          onGo={(screen) => morph.current?.goto(screen, true)}
+        />
       </nav>
 
       <main id="main" tabIndex={-1}>
