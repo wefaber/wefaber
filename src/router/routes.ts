@@ -1,14 +1,12 @@
 /** Every public route. Each one is prerendered to its own static HTML file. */
-export const BRAND_ROUTES = [
-  '/design',
-  '/press',
-  '/investors',
-  '/contacto',
-] as const
+const BRAND_ROUTES = ['/design', '/press', '/investors', '/contacto'] as const
 
-export type BrandRoute = (typeof BRAND_ROUTES)[number]
+/** Pages drawn in BrandShell: the four brand pages, plus those its sub-nav does not list. */
+export const SHELL_ROUTES = [...BRAND_ROUTES, '/changelog'] as const
 
-export const ROUTES = ['/', '/values', '/tech', ...BRAND_ROUTES] as const
+export type ShellRoute = (typeof SHELL_ROUTES)[number]
+
+export const ROUTES = ['/', '/values', '/tech', ...SHELL_ROUTES] as const
 
 export type Route = (typeof ROUTES)[number]
 

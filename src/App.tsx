@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { useRouter } from './router/router-context'
-import { BRAND_ROUTES, type Route } from './router/routes'
+import { SHELL_ROUTES, type Route } from './router/routes'
 import { SEO } from './components/SEO'
 import { Nav } from './components/Nav'
 import { Footer } from './components/sections/Footer'
@@ -12,6 +12,7 @@ import { DesignPage } from './pages/DesignPage'
 import { PressPage } from './pages/PressPage'
 import { InvestorsPage } from './pages/InvestorsPage'
 import { ContactPage } from './pages/ContactPage'
+import { ChangelogPage } from './pages/ChangelogPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
 function renderPage(route: Exclude<Route, '/'> | null): ReactNode {
@@ -28,6 +29,8 @@ function renderPage(route: Exclude<Route, '/'> | null): ReactNode {
       return <InvestorsPage />
     case '/contacto':
       return <ContactPage />
+    case '/changelog':
+      return <ChangelogPage />
     case null:
       return <NotFoundPage />
   }
@@ -58,9 +61,9 @@ function loadKit() {
 export default function App() {
   const { route } = useRouter()
 
-  // The home and the brand pages have their own shells; the kit drives the rest.
+  // The home and the BrandShell pages have their own shells; the kit drives the rest.
   const home = route === '/'
-  const brand = BRAND_ROUTES.find((r) => r === route)
+  const brand = SHELL_ROUTES.find((r) => r === route)
   useEffect(() => {
     if (!home && !brand) loadKit()
   }, [home, brand])

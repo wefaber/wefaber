@@ -2,7 +2,7 @@ import { site } from '../config/site.ts'
 import { copy } from '../content/copy.ts'
 import { products } from '../content/products.ts'
 import { techAvoid, techGroups } from '../content/tech.ts'
-import { BRAND_ROUTES, canonicalPath } from '../router/routes.ts'
+import { SHELL_ROUTES, canonicalPath } from '../router/routes.ts'
 
 const LISTED_STATUSES = new Set(['live', 'beta'])
 
@@ -75,7 +75,7 @@ export function buildLlmsFull(): string {
   lines.push(`- Home: ${site.url}/`)
   lines.push(`- Values: ${site.url}/values/`)
   lines.push(`- Technology: ${site.url}/tech/`)
-  for (const route of BRAND_ROUTES)
+  for (const route of SHELL_ROUTES)
     lines.push(
       `- ${en.pages[route].eyebrow}: ${site.url}${canonicalPath(route)}`,
     )

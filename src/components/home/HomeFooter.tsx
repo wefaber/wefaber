@@ -91,6 +91,7 @@ export function HomeFooter({ onGo }: { onGo?: (screen: number) => void }) {
           </a>
           <a href="/tech/">{t.home.tech}</a>
           <a href="/design/">{t.pages['/design'].eyebrow}</a>
+          <a href="/changelog/">{t.pages['/changelog'].eyebrow}</a>
           <span>
             © {new Date().getFullYear()} {site.legalName}
           </span>

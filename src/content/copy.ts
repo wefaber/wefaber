@@ -1,7 +1,7 @@
 // Explicit extension: this module is also read by vite.config.ts, which is
 // type-checked under nodenext resolution.
 
-import type { BrandRoute } from '../router/routes.ts'
+import type { ShellRoute } from '../router/routes.ts'
 import { brandEn, brandEs, type BrandCopy } from './brand-copy.ts'
 
 export type Language = 'en' | 'es'
@@ -114,7 +114,7 @@ export interface Copy {
     readonly avoidHeading: string
     readonly avoidIntro: string
   }
-  readonly pages: Readonly<Record<'/values' | '/tech' | BrandRoute, PageCopy>>
+  readonly pages: Readonly<Record<'/values' | '/tech' | ShellRoute, PageCopy>>
   /** Body copy of /design, /press, /investors and /contacto. */
   readonly brand: BrandCopy
   readonly notFound: {
@@ -300,6 +300,14 @@ const en: Copy = {
       heading: 'Write to us',
       lede: 'One address. Pick a topic and the subject is filled in.',
     },
+    '/changelog': {
+      title: 'Changelog: what changed on wefaber.net | WeFaber',
+      description:
+        'What changed on wefaber.net in each version, from the newest to the first one, with the date and a short note in plain words.',
+      eyebrow: 'Changelog',
+      heading: 'What changed',
+      lede: 'Every version of this site, newest first.',
+    },
   },
   brand: brandEn,
   notFound: {
@@ -326,6 +334,7 @@ const en: Copy = {
           { href: '/#products', label: 'Products' },
           { href: '/tech', label: 'Technology' },
           { href: '/design', label: 'Design' },
+          { href: '/changelog', label: 'Changelog' },
         ],
       },
       {
@@ -502,6 +511,14 @@ const es: Copy = {
       heading: 'Escribinos',
       lede: 'Una sola dirección. Elegí el tema y el asunto ya va puesto.',
     },
+    '/changelog': {
+      title: 'Novedades: qué cambió en wefaber.net | WeFaber',
+      description:
+        'Qué cambió en wefaber.net en cada versión, de la más nueva a la primera, con la fecha y una nota corta en palabras simples.',
+      eyebrow: 'Novedades',
+      heading: 'Qué cambió',
+      lede: 'Cada versión de este sitio, la más nueva primero.',
+    },
   },
   brand: brandEs,
   notFound: {
@@ -528,6 +545,7 @@ const es: Copy = {
           { href: '/#products', label: 'Productos' },
           { href: '/tech', label: 'Tecnología' },
           { href: '/design', label: 'Diseño' },
+          { href: '/changelog', label: 'Novedades' },
         ],
       },
       {

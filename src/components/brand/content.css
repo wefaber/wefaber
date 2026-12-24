@@ -66,6 +66,15 @@
   overflow-wrap: anywhere;
 }
 
+.brand-panel > .brand-rows > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.mh .brand-rows h2 {
+  font-size: var(--mh-t-sub);
+}
+
 .brand-facts dd {
   overflow-wrap: anywhere;
 }
