@@ -12,3 +12,4 @@
 
 - [x] Long sections scroll inside the section instead of switching section, #60
 - [x] Header menu for press, brand and the other pages that were only in the footer, #59
+- [x] Center the Menu icon inside its round header button on inner pages, #64
