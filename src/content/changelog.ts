@@ -12,6 +12,12 @@ export interface Release {
 
 export const releases: readonly Release[] = [
   {
+    version: '0.7.2',
+    date: '2026-12-24',
+    en: "Pages now change through the home's intro transition, with the destination's name in the central bar.",
+    es: 'Las páginas ahora cambian con la transición de la intro de la home, con el nombre del destino en la barra central.',
+  },
+  {
     version: '0.7.1',
     date: '2026-12-24',
     en: 'On phones, long sections scroll inside the section. A menu in the header reaches press, brand and the other pages that were only in the footer.',

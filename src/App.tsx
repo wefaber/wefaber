@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useRouter } from './router/router-context'
 import type { Route } from './router/routes'
 import { SEO } from './components/SEO'
+import { PageTransition } from './components/PageTransition'
 import { BrandShell } from './components/brand/BrandShell'
 import { HomePage } from './pages/HomePage'
 import { ValuesPage } from './pages/ValuesPage'
@@ -45,6 +46,7 @@ export default function App() {
       ) : (
         <BrandShell route={route}>{renderPage(route)}</BrandShell>
       )}
+      <PageTransition />
     </>
   )
 }

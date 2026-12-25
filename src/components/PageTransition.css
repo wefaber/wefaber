@@ -1,0 +1,40 @@
+/*
+ * The page transition: the intro's canvas (mesh and central bar) over the page's own palette,
+ * with the destination's name inside the bar.
+ */
+
+.mh.pt {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: var(--bg);
+  opacity: 0;
+}
+
+.mh.pt .pt-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mh.pt .pt-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  max-width: calc(100vw - 32px);
+  margin-inline: auto;
+  overflow: hidden;
+  color: var(--on-node);
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  translate: 0 -50%;
+  opacity: 0;
+}

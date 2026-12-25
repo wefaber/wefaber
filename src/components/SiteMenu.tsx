@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { site } from '../config/site'
 import { useLanguage } from '../i18n/language-context'
 import { hashScreen } from './home/screens'
+import { lockScroll, unlockScroll } from './scroll-lock'
 
 export function SiteMenu({
   className,
@@ -22,10 +23,8 @@ export function SiteMenu({
 
   useEffect(() => {
     if (!open) return
-    const root = document.documentElement
-    const overflow = root.style.overflow
     const trigger = button.current
-    root.style.overflow = 'hidden'
+    lockScroll()
     close.current?.focus()
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false)
@@ -33,18 +32,21 @@ export function SiteMenu({
     window.addEventListener('keydown', onKey)
     return () => {
       window.removeEventListener('keydown', onKey)
-      root.style.overflow = overflow
+      unlockScroll()
       if (trigger?.isConnected) trigger.focus()
     }
   }, [open])
 
   function follow(event: MouseEvent<HTMLAnchorElement>, href: string) {
-    if (!onGo || !href.startsWith('/#')) return
-    const screen = hashScreen(href.slice(1))
-    if (screen === null) return
-    event.preventDefault()
+    if (onGo && href.startsWith('/#')) {
+      const screen = hashScreen(href.slice(1))
+      if (screen === null) return
+      event.preventDefault()
+      setOpen(false)
+      onGo(screen)
+      return
+    }
     setOpen(false)
-    onGo(screen)
   }
 
   return (

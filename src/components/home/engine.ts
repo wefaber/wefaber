@@ -6,6 +6,7 @@ import { isFrozen } from './freeze'
 import { drawHeader, placeNav, type HeaderElements } from './header'
 import { clamp, follow, SCREEN_SECONDS, TOUCH_SCREEN_SECONDS } from './math'
 import { createJoin, readColor } from './join'
+import { measureLayout } from './layout'
 import { drawPanel, panelTop } from './panel'
 import {
   ABOUT,
@@ -16,7 +17,7 @@ import {
   TOOLS,
   TOOLS_AT,
 } from './screens'
-import { createShape, INTRO_END, type Layout, type Palette } from './shape'
+import { createShape, INTRO_END, type Palette } from './shape'
 import { createTransitions } from './transitions'
 
 /** Once per page load: coming back from another page of the site does not replay it. */
@@ -48,34 +49,8 @@ function measure(els: {
   footer: HTMLElement
 }) {
   const { mark, canvas, footer } = els
-  const w = window.innerWidth
-  const h = window.innerHeight
-  const portrait = w < h
-  const kx = w / 1920
-  const ky = h / 1080
-  const k = portrait ? w / 700 : Math.min(kx, ky)
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-  canvas.width = w * dpr
-  canvas.height = h * dpr
-  // Exactly what was measured: on iOS 100vh is taller than the window, which stretches the drawing.
-  canvas.style.width = `${w}px`
-  canvas.style.height = `${h}px`
   mark.style.fontSize = '100px'
-  const layout: Layout = {
-    w,
-    h,
-    portrait,
-    kx,
-    ky,
-    k,
-    header: portrait ? 132 : 201 * ky,
-    band: 102 * k,
-    circle: Math.min(308 * k, w * 0.44),
-    px: portrait ? 10 : 207 * kx,
-    panelTop: portrait ? h * 0.84 : 950 * ky,
-    foot: footer.offsetHeight,
-    dpr,
-  }
+  const layout = measureLayout(canvas, footer.offsetHeight)
   return { layout, mark: { w: mark.offsetWidth, h: mark.offsetHeight } }
 }
 
