@@ -8,9 +8,6 @@ The site lists the products that are live or in public beta, the values and
 mission and the technology preferences. Proofs of concept are not
 listed.
 
-The name is the public face of the Itica-to-WeFaber rebrand; the previous
-corporate site lives on at https://itica.eternum.lat (legacy, Spanish only).
-
 ## Products and lines
 
 - **JobIt** (https://jobit.wefaber.net, app at https://jobs.wefaber.net): job

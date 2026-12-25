@@ -8,7 +8,6 @@ export interface SiteConfig {
   readonly url: string
   readonly name: string
   readonly legalName: string
-  readonly formerName: string
   readonly email: string
   /** Browser chrome colour; matches --p-bg (cream). */
   readonly themeColor: string
@@ -29,7 +28,6 @@ export const site: SiteConfig = {
   url: 'https://wefaber.net',
   name: 'WeFaber',
   legalName: 'WeFaber',
-  formerName: 'Itica',
   email: 'hola@wefaber.net',
   themeColor: '#fffadc',
   foundingLocation: 'Montevideo',
