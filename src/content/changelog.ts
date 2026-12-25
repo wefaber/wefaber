@@ -12,6 +12,12 @@ export interface Release {
 
 export const releases: readonly Release[] = [
   {
+    version: '0.7.1',
+    date: '2026-12-24',
+    en: 'On phones, long sections scroll inside the section. A menu in the header reaches press, brand and the other pages that were only in the footer.',
+    es: 'En el teléfono, las secciones largas se scrollean dentro de la sección. Un menú en el header lleva a prensa, marca y las demás páginas que antes solo estaban en el footer.',
+  },
+  {
     version: '0.7.0',
     date: '2026-12-24',
     en: "Every page now has the home's design and footer, the brand kit matches it, and the startup programs that support us show near the top.",

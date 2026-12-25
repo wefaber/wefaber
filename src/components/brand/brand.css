@@ -79,6 +79,8 @@
 
 .brand-controls button,
 .mh .brand-btn--round {
+  display: grid;
+  place-items: center;
   width: 52px;
   height: 52px;
   padding: 0;

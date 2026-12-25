@@ -41,54 +41,56 @@ export function ToolsSlide({
 
   return (
     <section className="mh-slide mh-slide--tools" data-slide>
-      <h3>{t.home.toolsHeading}</h3>
-      <p>{t.home.toolsIntro}</p>
-      <div
-        className="mh-net"
-        role="tablist"
-        aria-label={t.home.toolsHeading}
-        style={{ '--i': tool } as CSSProperties}
-      >
-        {TOOLS.map(([slug, name], i) => (
-          <button
-            key={slug}
-            type="button"
-            role="tab"
-            id={`mh-tool-${slug}`}
-            aria-controls={`mh-about-${slug}`}
-            aria-selected={tool === i}
-            onClick={() => onSelect(i)}
-          >
-            <Node left={i > 0} right={i < TOOLS.length - 1} />
-            <span>{name}</span>
-          </button>
-        ))}
-        {/* Keyed so the shrink and grow replay on every move. */}
-        <i className="mh-net__marker" aria-hidden="true">
-          <Node key={`swell-${tool}`} left right />
-          <b key={`ring-${tool}`} />
-        </i>
-      </div>
-      <div className="mh-tool">
-        {TOOLS.map(([slug, name], i) => (
-          <div
-            key={slug}
-            role="tabpanel"
-            id={`mh-about-${slug}`}
-            aria-labelledby={`mh-tool-${slug}`}
-            hidden={tool !== i}
-          >
-            <h4>{name}</h4>
-            <p>{bySlug(slug).summary[lang]}</p>
-            <a
-              href={bySlug(slug).url}
-              target="_blank"
-              rel="noopener noreferrer"
+      <div className="mh-slide__body">
+        <h3>{t.home.toolsHeading}</h3>
+        <p>{t.home.toolsIntro}</p>
+        <div
+          className="mh-net"
+          role="tablist"
+          aria-label={t.home.toolsHeading}
+          style={{ '--i': tool } as CSSProperties}
+        >
+          {TOOLS.map(([slug, name], i) => (
+            <button
+              key={slug}
+              type="button"
+              role="tab"
+              id={`mh-tool-${slug}`}
+              aria-controls={`mh-about-${slug}`}
+              aria-selected={tool === i}
+              onClick={() => onSelect(i)}
             >
-              {t.products.open} {name}
-            </a>
-          </div>
-        ))}
+              <Node left={i > 0} right={i < TOOLS.length - 1} />
+              <span>{name}</span>
+            </button>
+          ))}
+          {/* Keyed so the shrink and grow replay on every move. */}
+          <i className="mh-net__marker" aria-hidden="true">
+            <Node key={`swell-${tool}`} left right />
+            <b key={`ring-${tool}`} />
+          </i>
+        </div>
+        <div className="mh-tool">
+          {TOOLS.map(([slug, name], i) => (
+            <div
+              key={slug}
+              role="tabpanel"
+              id={`mh-about-${slug}`}
+              aria-labelledby={`mh-tool-${slug}`}
+              hidden={tool !== i}
+            >
+              <h4>{name}</h4>
+              <p>{bySlug(slug).summary[lang]}</p>
+              <a
+                href={bySlug(slug).url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.products.open} {name}
+              </a>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )

@@ -14,8 +14,13 @@ export interface HeaderElements {
 
 export function placeNav(nav: HTMLElement, m: Layout) {
   const nh = clamp(54 * m.k, m.portrait ? 36 : 40, 54)
+  // The strand gives way so the five items fit a 320px phone with a side margin.
+  const gap = Math.min(12, Math.max(6, m.w * 0.024))
+  const sw = m.portrait
+    ? Math.min(150, Math.max(104, m.w - 26 - 4 * nh - 4 * gap))
+    : 190
   nav.style.setProperty('--nh', `${nh}px`)
-  nav.style.setProperty('--sw', `${m.portrait ? 150 : 190}px`)
+  nav.style.setProperty('--sw', `${sw}px`)
   nav.style.right = `${m.portrait ? 14 : 315 * m.kx}px`
   nav.style.top = `${m.portrait ? 72 : 111 * m.ky - nh / 2}px`
 }
