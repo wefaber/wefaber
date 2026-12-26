@@ -11,6 +11,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency:
   group: product-shots
@@ -36,7 +37,13 @@ jobs:
           git switch -C "$branch"
           git commit -m 'chore(home): refresh product screenshots' -- public/home
           git push --force origin "$branch"
-          if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" = 0 ]; then
-            gh pr create --head "$branch" --base main --title 'chore(home): refresh product screenshots' \
-              --body 'New captures of the live product sites. Look at the image diff before merging.'
+          if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" != 0 ]; then exit 0; fi
+          # La org no permite que GITHUB_TOKEN cree PRs: si falla, avisar con un issue (uno solo).
+          if ! gh pr create --head "$branch" --base main --title 'chore(home): refresh product screenshots' \
+            --body 'New captures of the live product sites. Look at the image diff before merging.'; then
+            issue='chore(home): screenshots nuevos en chore/product-shots'
+            if [ "$(gh issue list --state open --search 'screenshots nuevos en chore/product-shots in:title' --json number --jq length)" = 0 ]; then
+              gh issue create --title "$issue" \
+                --body "El workflow de capturas no pudo abrir el PR: GitHub Actions no tiene permiso para crear PRs en la org. La rama \`$branch\` tiene las capturas nuevas; abrilo o mergeala a mano."
+            fi
           fi
