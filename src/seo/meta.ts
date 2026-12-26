@@ -71,7 +71,6 @@ export function siteGraph(lang: Language) {
         '@id': ORGANIZATION_ID,
         name: site.name,
         legalName: site.legalName,
-        alternateName: site.formerName,
         url: site.url,
         logo: absoluteUrl('/favicon.png'),
         image: absoluteUrl(site.ogImage),
