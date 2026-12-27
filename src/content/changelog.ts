@@ -12,6 +12,12 @@ export interface Release {
 
 export const releases: readonly Release[] = [
   {
+    version: '0.7.3',
+    date: '2026-12-27',
+    en: 'robots.txt no longer names Google-Extended, so Gemini can read the site again.',
+    es: 'robots.txt ya no nombra Google-Extended, así Gemini puede volver a leer el sitio.',
+  },
+  {
     version: '0.7.2',
     date: '2026-12-24',
     en: "Pages now change through the home's intro transition, with the destination's name in the central bar.",
