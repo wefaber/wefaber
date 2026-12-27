@@ -59,7 +59,6 @@ function seoHtml(): Plugin {
         'Claude-User',
         'PerplexityBot',
         'Perplexity-User',
-        'Google-Extended',
         'Applebot',
         'Applebot-Extended',
         'CCBot',
